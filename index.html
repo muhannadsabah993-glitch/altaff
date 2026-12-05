@@ -162,6 +162,15 @@
         <section id="home-dashboard" class="w-full my-auto">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
 
+                <!-- التبويب الأول المنفصل: عرض السعر (استعلام سريع للسعر بحجم كبير) -->
+                <button type="button" data-section="priceLookup" class="dashboard-card dark-pink-surface border-2 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[190px] sm:min-h-[230px] shadow-xl group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-pink-900/60 border border-pink-400/35 flex items-center justify-center text-4xl sm:text-5xl mb-3 sm:mb-4 group-hover:scale-110 transition">
+                        🏷️
+                    </div>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-pink-200 group-hover:text-pink-300 transition">عرض السعر</h2>
+                    <p class="text-pink-100/70 text-sm sm:text-base font-bold mt-1.5">معرفة سعر الصور وتفاصيل جلسات التصوير فوراً</p>
+                </button>
+
                 <button type="button" data-section="printOrders" class="dashboard-card dark-pink-surface border-2 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[190px] sm:min-h-[230px] shadow-xl group">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-pink-900/60 border border-pink-400/35 flex items-center justify-center text-4xl sm:text-5xl mb-3 sm:mb-4 group-hover:scale-110 transition">
                         🖼️
@@ -210,6 +219,57 @@
                     <p class="text-pink-100/70 text-sm sm:text-base font-bold mt-1.5">تسليم المعدات للمصورين ومتابعة إعادتها</p>
                 </button>
 
+            </div>
+        </section>
+
+        <!-- تبويب منفصل: عرض السعر (اختيار نوع الصور أو تفاصيل جلسات التصوير وعرض السعر مباشرة بحجم كبير) -->
+        <section id="tab-priceLookup" class="tab-content hidden space-y-5 sm:space-y-6 w-full">
+            <div class="dark-pink-surface border-2 rounded-3xl p-5 sm:p-8 shadow-xl">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-6 border-b border-pink-500/20 pb-4">
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-pink-300 flex items-center gap-2">
+                        <span>🏷️</span> عرض السعر
+                    </h2>
+                    <button type="button" data-go-home class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-4 py-2 rounded-2xl font-bold text-sm sm:text-base">
+                        ⬅️ رجوع للرئيسية
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <div>
+                            <label for="quickPriceSelect" class="block text-pink-200 font-black mb-2 text-base sm:text-lg">
+                                اختر نوع الصور أو تفصيل جلسة التصوير
+                            </label>
+                            <select id="quickPriceSelect" class="dark-pink-input w-full border-2 rounded-2xl px-4 py-3.5 text-base sm:text-xl font-black">
+                                <option value="">-- اختر من القائمة --</option>
+                            </select>
+                        </div>
+
+                        <div id="quickPriceTierBox" class="hidden">
+                            <label for="quickPriceTier" class="block text-pink-200 font-bold mb-2 text-sm sm:text-base">
+                                فئة السعر (للمواد والصور)
+                            </label>
+                            <select id="quickPriceTier" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 text-base font-bold">
+                                <option value="client">سعر الزبون</option>
+                                <option value="delegate">سعر المندوب</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <div class="bg-[#18060f] border-2 border-pink-400/40 rounded-3xl p-6 sm:p-8 text-center flex flex-col items-center justify-center min-h-[220px] shadow-inner">
+                            <span id="quickPriceCategoryBadge" class="px-4 py-1 rounded-full bg-pink-950/90 text-pink-200 border border-pink-500/30 text-sm sm:text-base font-black mb-3">
+                                اختر عنصراً من القائمة
+                            </span>
+                            <p id="quickPriceSelectedTitle" class="text-lg sm:text-2xl font-black text-pink-100 mb-3">
+                                لم يتم الاختيار بعد
+                            </p>
+                            <div id="quickPriceBigDisplay" class="text-4xl sm:text-6xl md:text-7xl font-black text-pink-300 tracking-tight leading-none my-2">
+                                ---
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -990,6 +1050,87 @@
             return Number(num || 0).toLocaleString('en-US') + ' د.ع';
         }
 
+        function populateQuickPriceSelect() {
+            const select = document.getElementById('quickPriceSelect');
+            if (!select) return;
+            const prevValue = select.value;
+
+            select.innerHTML = `<option value="">-- اختر نوع الصور أو تفصيل جلسة التصوير --</option>`;
+
+            const photoGroup = document.createElement('optgroup');
+            photoGroup.label = 'أنواع الصور ومواد المخزن';
+            db.inventory.forEach((item) => {
+                const opt = document.createElement('option');
+                opt.value = `inv:${item.id}`;
+                opt.textContent = `🖼️ ${item.name}`;
+                photoGroup.appendChild(opt);
+            });
+            select.appendChild(photoGroup);
+
+            const sessionGroup = document.createElement('optgroup');
+            sessionGroup.label = 'تفاصيل جلسات التصوير والباقات';
+            DEFAULT_SESSION_PACKAGES.forEach((pkg, idx) => {
+                const opt = document.createElement('option');
+                opt.value = `ses:${idx}`;
+                opt.textContent = `💍 ${pkg.label}`;
+                sessionGroup.appendChild(opt);
+            });
+            select.appendChild(sessionGroup);
+
+            if (prevValue && Array.from(select.options).some(o => o.value === prevValue)) {
+                select.value = prevValue;
+            }
+            updateQuickPriceDisplay();
+        }
+
+        function updateQuickPriceDisplay() {
+            const select = document.getElementById('quickPriceSelect');
+            const tierSelect = document.getElementById('quickPriceTier');
+            const tierBox = document.getElementById('quickPriceTierBox');
+            const badge = document.getElementById('quickPriceCategoryBadge');
+            const titleEl = document.getElementById('quickPriceSelectedTitle');
+            const priceEl = document.getElementById('quickPriceBigDisplay');
+
+            if (!select || !priceEl) return;
+            const val = select.value;
+
+            if (!val) {
+                tierBox?.classList.add('hidden');
+                if (badge) badge.textContent = 'اختر عنصراً من القائمة';
+                if (titleEl) titleEl.textContent = 'لم يتم الاختيار بعد';
+                priceEl.textContent = '---';
+                return;
+            }
+
+            if (val.startsWith('inv:')) {
+                const id = val.slice(4);
+                const item = db.inventory.find(i => i.id === id);
+                if (!item) return;
+
+                tierBox?.classList.remove('hidden');
+                const tier = tierSelect?.value === 'delegate' ? 'delegate' : 'client';
+                const price = tier === 'delegate' ? item.delegatePrice : item.clientPrice;
+
+                if (badge) {
+                    badge.textContent = tier === 'delegate' ? 'صور / مخزن — سعر المندوب' : 'صور / مخزن — سعر الزبون';
+                }
+                if (titleEl) titleEl.textContent = item.name;
+                priceEl.textContent = formatMoney(price);
+                return;
+            }
+
+            if (val.startsWith('ses:')) {
+                const idx = Number(val.slice(4));
+                const pkg = DEFAULT_SESSION_PACKAGES[idx];
+                if (!pkg) return;
+
+                tierBox?.classList.add('hidden');
+                if (badge) badge.textContent = 'تفصيل جلسة تصوير';
+                if (titleEl) titleEl.textContent = pkg.label;
+                priceEl.textContent = formatMoney(pkg.price);
+            }
+        }
+
         function openSection(sectionId) {
             const home = document.getElementById('home-dashboard');
             const target = document.getElementById('tab-' + sectionId);
@@ -1003,6 +1144,9 @@
                 backBtn.classList.add('inline-flex');
             }
 
+            if (sectionId === 'priceLookup') {
+                populateQuickPriceSelect();
+            }
             if (sectionId === 'printOrders') {
                 populatePoInventoryDropdown();
                 onPoItemSelectChange();
@@ -2019,6 +2163,7 @@
             bindDynamicRowActions(tbody);
             populatePoInventoryDropdown();
             refreshQuoteInventoryDatalist();
+            populateQuickPriceSelect();
         }
 
         function saveEquipmentLog(e) {
@@ -2105,6 +2250,7 @@
             renderInventory();
             renderEquipment();
             renderQuotePreview();
+            populateQuickPriceSelect();
         }
 
         function bindStaticEvents() {
@@ -2117,6 +2263,9 @@
                     if (sec) openSection(sec);
                 });
             });
+
+            document.getElementById('quickPriceSelect')?.addEventListener('change', updateQuickPriceDisplay);
+            document.getElementById('quickPriceTier')?.addEventListener('change', updateQuickPriceDisplay);
 
             document.getElementById('poClientType')?.addEventListener('change', togglePoDelegate);
             document.getElementById('poItemSelect')?.addEventListener('change', onPoItemSelectChange);
