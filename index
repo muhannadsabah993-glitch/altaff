@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استوديو الطف</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #1f0914;
+            background-image:
+                radial-gradient(at 15% 10%, rgba(190, 24, 93, 0.24) 0px, transparent 55%),
+                radial-gradient(at 85% 20%, rgba(157, 23, 77, 0.22) 0px, transparent 55%),
+                radial-gradient(at 50% 95%, rgba(131, 24, 67, 0.25) 0px, transparent 60%);
+            color: #ffe4ef;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+        @media (min-width: 768px) {
+            body {
+                font-size: 18px;
+            }
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #290b1a; }
+        ::-webkit-scrollbar-thumb { background: #9d174d; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #db2777; }
+
+        .dark-pink-surface {
+            background-color: rgba(45, 13, 29, 0.92);
+            border-color: rgba(244, 114, 182, 0.24);
+        }
+
+        .dark-pink-input {
+            background-color: #1b0711;
+            border-color: rgba(244, 114, 182, 0.28);
+            color: #fff1f6;
+        }
+        .dark-pink-input:focus {
+            border-color: #f472b6;
+            outline: none;
+        }
+
+        .dashboard-card {
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            border-color: #f472b6;
+            box-shadow: 0 14px 30px -8px rgba(219, 39, 119, 0.35);
+        }
+
+        .a5-sheet {
+            width: 148mm;
+            min-height: 202mm;
+            max-width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            color: #000000;
+            padding: 3.5mm;
+            box-sizing: border-box;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        #print-area-wrapper {
+            display: none;
+        }
+
+        @media print {
+            @page {
+                size: A5 portrait;
+                margin: 3mm;
+            }
+            html, body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 142mm !important;
+                height: 202mm !important;
+                overflow: hidden !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #print-area-wrapper {
+                display: block !important;
+                position: relative !important;
+                width: 142mm !important;
+                height: 202mm !important;
+                overflow: hidden !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .print-a5, .print-a5 .a5-sheet {
+                width: 142mm !important;
+                min-height: 201mm !important;
+                height: 201mm !important;
+                max-height: 201mm !important;
+                padding: 2.5mm !important;
+                margin: 0 auto !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                box-shadow: none !important;
+                overflow: hidden !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+            }
+            .print-thermal {
+                width: 74mm !important;
+                padding: 2mm !important;
+                margin: 0 auto !important;
+                font-size: 11px !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            table, th, td {
+                border-color: #000000 !important;
+                color: #000000 !important;
+            }
+            img.print-logo {
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <main class="no-print flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-6 sm:py-8 flex flex-col justify-center">
+
+        <div class="text-center mb-6 sm:mb-8 flex flex-col items-center gap-3">
+            <h1 id="studioTitle" class="cursor-pointer text-3xl sm:text-4xl md:text-5xl font-black text-pink-300 tracking-wide">
+                استوديو الطف
+            </h1>
+            <button type="button" id="btnBackHome" class="hidden bg-pink-700 hover:bg-pink-600 text-white px-5 py-2 rounded-2xl font-black text-sm sm:text-base shadow-md transition items-center gap-1.5">
+                <span>🏠</span> القائمة الرئيسية
+            </button>
+        </div>
+
+        <section id="home-dashboard" class="w-full my-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+
+                <button type="button" data-section="printOrders" class="dashboard-card dark-pink-surface border-2 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[190px] sm:min-h-[230px] shadow-xl group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-pink-900/60 border border-pink-400/35 flex items-center justify-center text-4xl sm:text-5xl mb-3 sm:mb-4 group-hover:scale-110 transition">
+                        🖼️
+                    </div>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-pink-200 group-hover:text-pink-300 transition">حجز طباعة صور</h2>
+                    <p class="text-pink-100/70 text-sm sm:text-base font-bold mt-1.5">اختيار مواد متعددة من المخزن مع طباعة الوصل</p>
+                </button>
+
+                <button type="button" data-section="sessions" class="dashboard-card dark-pink-surface border-2 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[190px] sm:min-h-[230px] shadow-xl group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-rose-900/60 border border-rose-400/35 flex items-center justify-center text-4xl sm:text-5xl mb-3 sm:mb-4 group-hover:scale-110 transition">
+                        💍
+                    </div>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-rose-200 group-hover:text-rose-300 transition">حجز جلسة تصوير</h2>
+                    <p class="text-pink-100/70 text-sm sm:text-base font-bold mt-1.5">إضافة فقرات الباقة والأسعار مع وصل الحجز</p>
+                </button>
+
+                <button type="button" data-section="quotes" class="dashboard-card dark-pink-surface border-2 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[190px] sm:min-h-[230px] shadow-xl group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-fuchsia-900/60 border border-fuchsia-400/35 flex items-center justify-center text-4xl sm:text-5xl mb-3 sm:mb-4 group-hover:scale-110 transition">
+                        📄
+                    </div>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-fuchsia-200 group-hover:text-fuchsia-300 transition">عرض الأسعار</h2>
+                    <p class="text-pink-100/70 text-sm sm:text-base font-bold mt-1.5">عرض سعر للمندوب أو الزبون وطباعته</p>
+                </button>
+
+                <button type="button" data-section="delegates" class="dashboard-card dark-pink-surface border-2 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[190px] sm:min-h-[230px] shadow-xl group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-pink-950/80 border border-pink-500/35 flex items-center justify-center text-4xl sm:text-5xl mb-3 sm:mb-4 group-hover:scale-110 transition">
+                        🤝
+                    </div>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-pink-200 group-hover:text-pink-300 transition">المندوبين</h2>
+                    <p class="text-pink-100/70 text-sm sm:text-base font-bold mt-1.5">كارتات الحسابات والأرباح والتسديدات</p>
+                </button>
+
+                <button type="button" data-section="inventory" class="dashboard-card dark-pink-surface border-2 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[190px] sm:min-h-[230px] shadow-xl group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-rose-950/80 border border-rose-500/35 flex items-center justify-center text-4xl sm:text-5xl mb-3 sm:mb-4 group-hover:scale-110 transition">
+                        📦
+                    </div>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-rose-200 group-hover:text-rose-300 transition">المخزن</h2>
+                    <p class="text-pink-100/70 text-sm sm:text-base font-bold mt-1.5">سعر التكلفة والمندوب والزبون والكميات</p>
+                </button>
+
+                <button type="button" data-section="equipment" class="dashboard-card dark-pink-surface border-2 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[190px] sm:min-h-[230px] shadow-xl group">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-fuchsia-950/80 border border-fuchsia-500/35 flex items-center justify-center text-4xl sm:text-5xl mb-3 sm:mb-4 group-hover:scale-110 transition">
+                        🎥
+                    </div>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-fuchsia-200 group-hover:text-fuchsia-300 transition">المواد المسلمة</h2>
+                    <p class="text-pink-100/70 text-sm sm:text-base font-bold mt-1.5">تسليم المعدات للمصورين ومتابعة إعادتها</p>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- 1. قسم حجز طباعة صور -->
+        <section id="tab-printOrders" class="tab-content hidden space-y-5 sm:space-y-6 w-full">
+            <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-5 border-b border-pink-500/20 pb-4">
+                    <h2 class="text-xl sm:text-2xl font-black text-pink-300 flex items-center gap-2">
+                        <span>🖼️</span> حجز طباعة صور / ألبومات
+                    </h2>
+                    <button type="button" data-go-home class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-4 py-2 rounded-2xl font-bold text-sm sm:text-base">
+                        ⬅️ رجوع للرئيسية
+                    </button>
+                </div>
+
+                <form id="formPrintOrder" class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">نوع العميل</label>
+                            <select id="poClientType" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                                <option value="زبون">زبون مباشر</option>
+                                <option value="مندوب">مندوب</option>
+                            </select>
+                        </div>
+                        <div id="poClientNameBox">
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اسم الزبون</label>
+                            <input type="text" id="poClientName" required placeholder="اكتب اسم الزبون..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                        <div id="poDelegateSelectBox" class="hidden">
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اختر المندوب</label>
+                            <select id="poDelegateSelect" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-pink-300"></select>
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">رقم الهاتف</label>
+                            <input type="text" id="poPhone" placeholder="07XXXXXXXXX" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                    </div>
+
+                    <div class="bg-[#18060f] border-2 border-pink-500/30 rounded-3xl p-4 sm:p-5 space-y-4">
+                        <h3 class="text-lg sm:text-xl font-black text-pink-300 flex items-center gap-2">
+                            <span>📋</span> تفاصيل الطباعة (اختر المواد من المخزن وأضفها للطلب)
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 items-end">
+                            <div class="sm:col-span-2 md:col-span-5">
+                                <label class="block text-pink-200 text-xs sm:text-sm font-bold mb-1">اسم المادة (من المخزن)</label>
+                                <select id="poItemSelect" class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold"></select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-pink-200 text-xs sm:text-sm font-bold mb-1">الكمية</label>
+                                <input type="number" id="poItemQty" value="1" min="1" class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold text-center">
+                            </div>
+                            <div class="md:col-span-3">
+                                <label class="block text-pink-200 text-xs sm:text-sm font-bold mb-1">سعر المفرد (د.ع)</label>
+                                <input type="number" id="poItemPrice" value="0" min="0" class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold text-pink-300">
+                            </div>
+                            <div class="sm:col-span-2 md:col-span-2">
+                                <button type="button" id="btnAddPoItem" class="w-full bg-pink-600 hover:bg-pink-500 text-white font-black py-2.5 rounded-2xl text-sm sm:text-base shadow transition">
+                                    ➕ إضافة مادة
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto border border-pink-500/25 rounded-2xl">
+                            <table class="w-full min-w-[540px] text-right border-collapse">
+                                <thead>
+                                    <tr class="bg-pink-950/90 text-pink-200 text-xs sm:text-sm">
+                                        <th class="p-3">#</th>
+                                        <th class="p-3">اسم المادة</th>
+                                        <th class="p-3 text-center">الكمية</th>
+                                        <th class="p-3 text-center">سعر المفرد</th>
+                                        <th class="p-3 text-center">الإجمالي</th>
+                                        <th class="p-3 text-center">حذف</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="poCurrentItemsTable" class="divide-y divide-pink-500/15 text-sm sm:text-base font-bold">
+                                    <tr><td colspan="6" class="p-4 text-center text-pink-300/50">لم يتم إضافة أي مادة بعد.. اختر مادة من القائمة أعلاه واضغط (إضافة مادة)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">المجموع قبل الخصم (د.ع)</label>
+                            <input type="number" id="poSubtotal" readonly value="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-black text-pink-300">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">الخصم (د.ع)</label>
+                            <input type="number" id="poDiscount" value="0" min="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-rose-300">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">المبلغ الكلي الصافي (د.ع)</label>
+                            <input type="number" id="poTotal" readonly value="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-black text-pink-200">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">المبلغ المسلم / الواصل (د.ع)</label>
+                            <input type="number" id="poPaid" value="0" min="0" required class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-fuchsia-300">
+                        </div>
+
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">المتبقي (د.ع)</label>
+                            <input type="text" id="poRemaining" readonly value="0 د.ع" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-black text-rose-300">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">موعد التسليم</label>
+                            <input type="date" id="poDeliveryDate" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">ملاحظات إضافية</label>
+                            <input type="text" id="poNotes" placeholder="أي ملاحظات خاصة بالتصميم أو الاستلام..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+                        <button type="submit" data-auto-print="false" class="bg-pink-600 hover:bg-pink-500 text-white font-black text-base sm:text-xl px-6 sm:px-8 py-3 rounded-2xl shadow-lg transition">
+                            ✅ حفظ الطلب فقط
+                        </button>
+                        <button type="submit" data-auto-print="true" class="bg-rose-600 hover:bg-rose-500 text-white font-black text-base sm:text-xl px-6 sm:px-8 py-3 rounded-2xl shadow-lg transition">
+                            🖨️ حفظ وطباعة الوصل (A5)
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4">
+                    <h3 class="text-lg sm:text-xl font-black text-pink-200">سجل طلبات طباعة الصور</h3>
+                    <input type="text" id="searchPo" placeholder="🔍 بحث بالاسم أو التفاصيل..." class="dark-pink-input border rounded-2xl px-4 py-2 text-sm sm:text-base font-bold w-full sm:w-72">
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[680px] text-right border-collapse">
+                        <thead>
+                            <tr class="bg-pink-950/90 text-pink-300 text-xs sm:text-sm">
+                                <th class="p-3 rounded-tr-2xl">#</th>
+                                <th class="p-3">النوع</th>
+                                <th class="p-3">الاسم</th>
+                                <th class="p-3">المواد المطلوبة</th>
+                                <th class="p-3">الخصم</th>
+                                <th class="p-3">الكلي</th>
+                                <th class="p-3">المسلم</th>
+                                <th class="p-3">المتبقي</th>
+                                <th class="p-3 rounded-tl-2xl text-center">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablePrintOrders" class="divide-y divide-pink-500/15 text-sm sm:text-base font-bold"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. قسم حجز جلسة تصوير -->
+        <section id="tab-sessions" class="tab-content hidden space-y-5 sm:space-y-6 w-full">
+            <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-5 border-b border-pink-500/20 pb-4">
+                    <h2 class="text-xl sm:text-2xl font-black text-rose-300 flex items-center gap-2">
+                        <span>💍</span> حجز جلسة تصوير (أعراس / عقد قران / مناسبات)
+                    </h2>
+                    <button type="button" data-go-home class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-4 py-2 rounded-2xl font-bold text-sm sm:text-base">
+                        ⬅️ رجوع للرئيسية
+                    </button>
+                </div>
+
+                <form id="formSession" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اسم الزبون / العريس</label>
+                            <input type="text" id="sesClient" required placeholder="الاسم الكامل..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">رقم الهاتف</label>
+                            <input type="text" id="sesPhone" required placeholder="07XXXXXXXXX" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                        <div class="sm:col-span-2 md:col-span-1">
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">نوع المناسبة</label>
+                            <select id="sesType" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                                <option value="حفل زفاف">حفل زفاف</option>
+                                <option value="عقد قران">عقد قران</option>
+                                <option value="حنة">حنة</option>
+                                <option value="تخرج">تخرج</option>
+                                <option value="أطفال / عائلي">أطفال / عائلي</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">تاريخ الجلسة</label>
+                            <input type="date" id="sesDate" required class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">الوقت</label>
+                            <input type="time" id="sesTime" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                        <div class="sm:col-span-2 md:col-span-1">
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">مكان التصوير / القاعة</label>
+                            <input type="text" id="sesLocation" placeholder="داخل الاستوديو / اسم القاعة..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                    </div>
+
+                    <div class="bg-[#18060f] border-2 border-rose-500/30 rounded-3xl p-4 sm:p-5 space-y-4">
+                        <h3 class="text-lg sm:text-xl font-black text-rose-300 flex items-center gap-2">
+                            <span>✨</span> تفاصيل الباقة (اختر كل تفصيل مع سعره وأضفه للجلسة)
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 items-end">
+                            <div class="sm:col-span-2 md:col-span-5">
+                                <label class="block text-pink-200 text-xs sm:text-sm font-bold mb-1">اختر تفصيل الباقة من القائمة</label>
+                                <select id="sesPkgSelect" class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold"></select>
+                            </div>
+                            <div id="sesCustomPkgBox" class="sm:col-span-2 md:col-span-4 hidden">
+                                <label class="block text-pink-200 text-xs sm:text-sm font-bold mb-1">اكتب اسم التفصيل المخصص</label>
+                                <input type="text" id="sesCustomPkgText" placeholder="اكتب اسم الخدمة..." class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold">
+                            </div>
+                            <div id="sesPriceCol" class="md:col-span-4">
+                                <label class="block text-pink-200 text-xs sm:text-sm font-bold mb-1">سعر التفصيل (د.ع)</label>
+                                <input type="number" id="sesPkgPrice" value="150000" min="0" class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold text-pink-300">
+                            </div>
+                            <div class="sm:col-span-2 md:col-span-3">
+                                <button type="button" id="btnAddSessionPkg" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-black py-2.5 rounded-2xl text-sm sm:text-base shadow transition">
+                                    ➕ إضافة للباقة
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto border border-pink-500/25 rounded-2xl">
+                            <table class="w-full min-w-[460px] text-right border-collapse">
+                                <thead>
+                                    <tr class="bg-pink-950/90 text-rose-200 text-xs sm:text-sm">
+                                        <th class="p-3">#</th>
+                                        <th class="p-3">تفصيل الباقة / الخدمة</th>
+                                        <th class="p-3 text-center">السعر (د.ع)</th>
+                                        <th class="p-3 text-center">حذف</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sesCurrentPkgTable" class="divide-y divide-pink-500/15 text-sm sm:text-base font-bold">
+                                    <tr><td colspan="4" class="p-4 text-center text-pink-300/50">لم يتم إضافة تفاصيل للباقة بعد.. اختر من القائمة أعلاه واضغط (إضافة للباقة)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">المجموع قبل الخصم (د.ع)</label>
+                            <input type="number" id="sesSubtotal" readonly value="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-black text-pink-300">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">الخصم (د.ع)</label>
+                            <input type="number" id="sesDiscount" value="0" min="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-rose-300">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">المبلغ الكلي للجلسة (د.ع)</label>
+                            <input type="number" id="sesTotal" readonly value="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-black text-pink-200">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">المبلغ المقدمة (د.ع)</label>
+                            <input type="number" id="sesAdvance" value="0" min="0" required class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-fuchsia-300">
+                        </div>
+                        <div class="sm:col-span-2 md:col-span-4">
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">المبلغ الباقي (د.ع)</label>
+                            <input type="text" id="sesRemaining" readonly value="0 د.ع" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-lg sm:text-xl font-black text-rose-300">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+                        <button type="submit" data-auto-print="false" class="bg-rose-600 hover:bg-rose-500 text-white font-black text-base sm:text-xl px-6 sm:px-8 py-3 rounded-2xl shadow-lg transition">
+                            ✅ تثبيت الحجز فقط
+                        </button>
+                        <button type="submit" data-auto-print="true" class="bg-pink-600 hover:bg-pink-500 text-white font-black text-base sm:text-xl px-6 sm:px-8 py-3 rounded-2xl shadow-lg transition">
+                            🖨️ تثبيت وطباعة وصل الحجز (A5)
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <h3 class="text-lg sm:text-xl font-black text-pink-200 mb-4">جدول جلسات التصوير المحجوزة</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[740px] text-right border-collapse">
+                        <thead>
+                            <tr class="bg-pink-950/90 text-rose-300 text-xs sm:text-sm">
+                                <th class="p-3 rounded-tr-2xl">#</th>
+                                <th class="p-3">الزبون</th>
+                                <th class="p-3">المناسبة</th>
+                                <th class="p-3">التاريخ والمكان</th>
+                                <th class="p-3">تفاصيل الباقة</th>
+                                <th class="p-3">الخصم</th>
+                                <th class="p-3">الكلي</th>
+                                <th class="p-3">المقدمة</th>
+                                <th class="p-3">الباقي</th>
+                                <th class="p-3 rounded-tl-2xl text-center">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableSessions" class="divide-y divide-pink-500/15 text-sm sm:text-base font-bold"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. قسم عرض الأسعار -->
+        <section id="tab-quotes" class="tab-content hidden space-y-5 sm:space-y-6 w-full">
+            <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-5 border-b border-pink-500/20 pb-4">
+                    <h2 class="text-xl sm:text-2xl font-black text-fuchsia-300 flex items-center gap-2">
+                        <span>📄</span> إنشاء وطباعة عرض سعر (A5 صفحة واحدة)
+                    </h2>
+                    <button type="button" data-go-home class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-4 py-2 rounded-2xl font-bold text-sm sm:text-base">
+                        ⬅️ رجوع للرئيسية
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div>
+                        <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">عرض السعر موجه إلى</label>
+                        <select id="qTargetType" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                            <option value="زبون">زبون</option>
+                            <option value="مندوب">مندوب</option>
+                        </select>
+                    </div>
+                    <div id="qClientBox">
+                        <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اسم الزبون</label>
+                        <input type="text" id="qClientName" placeholder="اكتب اسم الزبون..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                    </div>
+                    <div id="qDelegateBox" class="hidden">
+                        <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اختر المندوب</label>
+                        <select id="qDelegateSelect" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-pink-300"></select>
+                    </div>
+                    <div>
+                        <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">الخصم (د.ع)</label>
+                        <input type="number" id="qDiscount" value="0" min="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-rose-300">
+                    </div>
+                    <div class="sm:col-span-2 md:col-span-1 flex items-end">
+                        <button type="button" id="btnPrintQuote" class="w-full bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-black py-2.5 sm:py-3 px-4 rounded-2xl text-base sm:text-lg shadow-lg">
+                            🖨️ طباعة عرض السعر (A5)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-[#18060f] p-4 rounded-3xl border border-pink-500/25 mb-6">
+                    <h4 class="font-bold text-fuchsia-300 mb-3 text-sm sm:text-base">إضافة فقرات / مواد إلى عرض السعر:</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 items-end">
+                        <div id="qDescCol" class="sm:col-span-2 md:col-span-4">
+                            <label class="block text-pink-200 text-xs font-bold mb-1">اسم المادة أو الباقة</label>
+                            <input type="text" id="qItemDesc" placeholder="اكتب أو اختر من المخزن..." list="inventoryDatalist" class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold">
+                            <datalist id="inventoryDatalist"></datalist>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-pink-200 text-xs font-bold mb-1">الكمية</label>
+                            <input type="number" id="qItemQty" value="1" min="1" class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold text-center">
+                        </div>
+                        <div id="qDelegatePriceInputBox" class="md:col-span-2 hidden">
+                            <label class="block text-pink-300 text-xs font-bold mb-1">سعر المندوب</label>
+                            <input type="number" id="qItemDelegatePrice" value="0" min="0" class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold text-pink-300">
+                        </div>
+                        <div id="qClientPriceInputCol" class="md:col-span-2">
+                            <label class="block text-rose-300 text-xs font-bold mb-1">سعر الزبون</label>
+                            <input type="number" id="qItemClientPrice" value="0" min="0" class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold text-rose-200">
+                        </div>
+                        <div class="sm:col-span-2 md:col-span-2">
+                            <button type="button" id="btnAddQuoteItem" class="w-full bg-pink-600 hover:bg-pink-500 text-white font-black py-2.5 rounded-2xl text-sm sm:text-base shadow">
+                                ➕ إضافة للعرض
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#18060f] border border-pink-500/20 p-3 sm:p-6 rounded-3xl flex justify-center overflow-x-auto">
+                    <div id="quotePreviewBox" class="w-full flex justify-center"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. قسم المندوبين -->
+        <section id="tab-delegates" class="tab-content hidden space-y-5 sm:space-y-6 w-full">
+            <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-5 border-b border-pink-500/20 pb-4">
+                    <h2 class="text-xl sm:text-2xl font-black text-pink-300 flex items-center gap-2">
+                        <span>🤝</span> إدارة المندوبين والحسابات
+                    </h2>
+                    <button type="button" data-go-home class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-4 py-2 rounded-2xl font-bold text-sm sm:text-base">
+                        ⬅️ رجوع للرئيسية
+                    </button>
+                </div>
+
+                <form id="formAddDelegate" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-end">
+                    <div>
+                        <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اسم المندوب</label>
+                        <input type="text" id="delName" required placeholder="اسم المندوب..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">رقم الهاتف</label>
+                        <input type="text" id="delPhone" placeholder="07XXXXXXXXX" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">ملاحظات / المنطقة</label>
+                        <input type="text" id="delNotes" placeholder="ملاحظات..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                    </div>
+                    <button type="submit" class="bg-pink-600 hover:bg-pink-500 text-white font-black py-3 px-6 rounded-2xl text-base sm:text-lg shadow-lg">
+                        ➕ تسجيل المندوب
+                    </button>
+                </form>
+            </div>
+
+            <div id="delegatesCardsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- 5. قسم المخزن -->
+        <section id="tab-inventory" class="tab-content hidden space-y-5 sm:space-y-6 w-full">
+            <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-5 border-b border-pink-500/20 pb-4">
+                    <h2 class="text-xl sm:text-2xl font-black text-rose-300 flex items-center gap-2">
+                        <span>📦</span> مخزن الاستوديو
+                    </h2>
+                    <button type="button" data-go-home class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-4 py-2 rounded-2xl font-bold text-sm sm:text-base">
+                        ⬅️ رجوع للرئيسية
+                    </button>
+                </div>
+
+                <form id="formInventory" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اسم المادة / المنتج</label>
+                            <input type="text" id="invName" required placeholder="مثال: ورق طباعة 13x18، ألبوم جلد..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">الكمية المتوفرة</label>
+                            <input type="number" id="invQty" required min="0" placeholder="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">سعر التكلفة (د.ع)</label>
+                            <input type="number" id="invCostPrice" required min="0" placeholder="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-fuchsia-300">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">سعر المندوب (د.ع)</label>
+                            <input type="number" id="invDelegatePrice" required min="0" placeholder="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-pink-300">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">سعر الزبون (د.ع)</label>
+                            <input type="number" id="invClientPrice" required min="0" placeholder="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-rose-200">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="submit" class="w-full sm:w-auto bg-rose-600 hover:bg-rose-500 text-white font-black py-3 px-8 rounded-2xl text-base sm:text-lg shadow-lg">
+                            ✅ حفظ المادة في المخزن
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <h3 class="text-lg sm:text-xl font-black text-pink-200 mb-4">جرد المواد المتوفرة في الاستوديو</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[680px] text-right border-collapse">
+                        <thead>
+                            <tr class="bg-pink-950/90 text-rose-300 text-xs sm:text-sm">
+                                <th class="p-3 rounded-tr-2xl">#</th>
+                                <th class="p-3">اسم المادة</th>
+                                <th class="p-3">الكمية المتوفرة</th>
+                                <th class="p-3">سعر التكلفة</th>
+                                <th class="p-3">سعر المندوب</th>
+                                <th class="p-3">سعر الزبون</th>
+                                <th class="p-3">الحالة</th>
+                                <th class="p-3 rounded-tl-2xl text-center">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableInventory" class="divide-y divide-pink-500/15 text-sm sm:text-base font-bold"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. قسم المواد المسلمة -->
+        <section id="tab-equipment" class="tab-content hidden space-y-5 sm:space-y-6 w-full">
+            <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-5 border-b border-pink-500/20 pb-4">
+                    <h2 class="text-xl sm:text-2xl font-black text-fuchsia-300 flex items-center gap-2">
+                        <span>🎥</span> المواد المسلمة للمصورين
+                    </h2>
+                    <button type="button" data-go-home class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-4 py-2 rounded-2xl font-bold text-sm sm:text-base">
+                        ⬅️ رجوع للرئيسية
+                    </button>
+                </div>
+
+                <form id="formEquipment" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اسم المصور المستلم</label>
+                        <input type="text" id="eqPhotographer" required placeholder="اسم المصور..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">المعدات المسلمة بالتفصيل (كاميرا، عدسات، فلاش، بطاريات)</label>
+                        <input type="text" id="eqItems" required placeholder="مثال: كاميرا Nikon D610 + عدسة 85mm + فلاش Godox V1 + 2 بطارية..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">المناسبة / الموقع</label>
+                        <input type="text" id="eqEvent" placeholder="حفل زفاف / قاعة..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">ملاحظات الحالة عند التسليم</label>
+                        <input type="text" id="eqNotes" placeholder="سليمة بالكامل..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                    </div>
+                    <div class="sm:col-span-2 md:col-span-3 flex justify-end">
+                        <button type="submit" class="w-full sm:w-auto bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-black py-3 px-8 rounded-2xl text-base sm:text-lg shadow-lg">
+                            📤 تسجيل تسليم المعدات
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <h3 class="text-lg sm:text-xl font-black text-pink-200 mb-4">سجل حركة المعدات (المسلمة والمعادة)</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[680px] text-right border-collapse">
+                        <thead>
+                            <tr class="bg-pink-950/90 text-fuchsia-300 text-xs sm:text-sm">
+                                <th class="p-3 rounded-tr-2xl">#</th>
+                                <th class="p-3">المصور</th>
+                                <th class="p-3">المعدات المسلمة</th>
+                                <th class="p-3">وقت الخروج</th>
+                                <th class="p-3">وقت الإعادة</th>
+                                <th class="p-3">الحالة</th>
+                                <th class="p-3 rounded-tl-2xl text-center">إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableEquipment" class="divide-y divide-pink-500/15 text-sm sm:text-base font-bold"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="receiptModal" class="no-print fixed inset-0 bg-[#14040c]/85 backdrop-blur-xs hidden items-center justify-center z-50 p-3 sm:p-4 overflow-y-auto">
+        <div class="dark-pink-surface border-2 border-pink-400/50 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl my-auto">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-4 border-b border-pink-500/20 pb-3">
+                <h3 class="text-lg sm:text-2xl font-black text-pink-300">معاينة الوصل (A5 صفحة واحدة)</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btnPrintReceiptA5" class="bg-pink-600 hover:bg-pink-500 text-white font-black px-4 py-2 rounded-2xl text-xs sm:text-sm shadow">
+                        🖨️ طباعة A5
+                    </button>
+                    <button type="button" id="btnPrintReceiptThermal" class="bg-rose-600 hover:bg-rose-500 text-white font-black px-4 py-2 rounded-2xl text-xs sm:text-sm shadow">
+                        🧾 حراري
+                    </button>
+                    <button type="button" id="btnCloseReceiptModal" class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 font-black px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+                        ✖ إغلاق
+                    </button>
+                </div>
+            </div>
+            <div class="bg-[#18060f] border border-pink-500/20 p-3 sm:p-4 rounded-2xl overflow-x-auto max-h-[75vh] flex justify-center">
+                <div id="receiptModalContent" class="w-full flex justify-center"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="delegateModal" class="no-print fixed inset-0 bg-[#14040c]/85 backdrop-blur-xs hidden items-center justify-center z-50 p-3 sm:p-4">
+        <div class="dark-pink-surface border-2 border-pink-400/50 rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-4 border-b border-pink-500/20 pb-3">
+                <h3 class="text-lg sm:text-2xl font-black text-pink-300" id="modalDelegateTitle">إضافة حركة / تسديد للمندوب</h3>
+                <button type="button" id="btnCloseDelegateModal" class="text-pink-300 hover:text-white text-2xl font-black">✖</button>
+            </div>
+            <form id="formDelegateTx" class="space-y-4">
+                <input type="hidden" id="modalDelegateId">
+                <div>
+                    <label class="block text-pink-200 font-bold mb-1 text-sm sm:text-base">نوع الطلب / الحركة</label>
+                    <select id="txType" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        <option value="طلب طباعة صور / ألبوم">طلب طباعة صور / ألبوم (نطلبه)</option>
+                        <option value="تسديد دفعة من المندوب">تسديد دفعة من المندوب (واصل لنا)</option>
+                        <option value="أرباح / عمولة للمندوب">أرباح / عمولة مستحقة للمندوب (يطلبنا)</option>
+                        <option value="تسليم أرباح للمندوب">تسليم أرباح نقدية للمندوب</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-pink-200 font-bold mb-1 text-sm sm:text-base">مبلغ الطلب / التسديد (د.ع)</label>
+                        <input type="number" id="txAmount" required min="0" value="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-pink-200">
+                    </div>
+                    <div>
+                        <label class="block text-pink-200 font-bold mb-1 text-sm sm:text-base">الأرباح في هذا الطلب (د.ع)</label>
+                        <input type="number" id="txProfit" min="0" value="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-rose-300">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-pink-200 font-bold mb-1 text-sm sm:text-base">حالة التسديد</label>
+                    <select id="txStatus" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        <option value="تم التسديد بالكامل">✅ تم التسديد بالكامل</option>
+                        <option value="تسديد جزئي">⏳ تسديد جزئي</option>
+                        <option value="آجل / بالذمة">📌 آجل / بالذمة</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-pink-200 font-bold mb-1 text-sm sm:text-base">التفاصيل والملاحظات</label>
+                    <input type="text" id="txNotes" required placeholder="تفاصيل الطلب أو رقم الوصل أو الملاحظات..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" id="btnCancelDelegateTx" class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 font-bold px-5 py-2.5 rounded-2xl">إلغاء</button>
+                    <button type="submit" class="bg-pink-600 hover:bg-pink-500 text-white font-black px-7 py-2.5 rounded-2xl shadow-lg">💾 حفظ الحركة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="print-area-wrapper"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+        import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBqboWyXvh_Dhbx0EfCRc2bSTcrX2X0hqw",
+            authDomain: "studio-f3068.firebaseapp.com",
+            databaseURL: "https://studio-f3068-default-rtdb.firebaseio.com",
+            projectId: "studio-f3068",
+            storageBucket: "studio-f3068.firebasestorage.app",
+            messagingSenderId: "188433777643",
+            appId: "1:188433777643:web:0618c0b2bc03107429cfae",
+            measurementId: "G-0WQ6JE1T6H"
+        };
+
+        const app = initializeApp(firebaseConfig);
+
+        if (typeof window !== "undefined") {
+            isSupported().then((ok) => {
+                if (ok) getAnalytics(app);
+            }).catch(() => {});
+        }
+
+        const rtdb = getDatabase(app);
+        const studioDbRef = ref(rtdb, "altaf_studio_db");
+
+        const DB_KEY = 'AltafStudioDB_v12';
+        let isApplyingRemoteUpdate = false;
+
+        let db = {
+            printOrders: [],
+            sessions: [],
+            delegates: [],
+            inventory: [],
+            equipment: []
+        };
+
+        const DEFAULT_SESSION_PACKAGES = [
+            { value: 'تصوير فوتوغرافي احترافي (كاميرا فل فريم)', label: 'تصوير فوتوغرافي احترافي (كاميرا فل فريم)', price: 150000 },
+            { value: 'تصوير فيديو سينمائي 4K مع مونتاج كامل', label: 'تصوير فيديو سينمائي 4K مع مونتاج كامل', price: 250000 },
+            { value: 'تصوير جوي بالدرون (Drone)', label: 'تصوير جوي بالدرون (Drone)', price: 100000 },
+            { value: 'تصوير 360 درجة (Insta360)', label: 'تصوير 360 درجة (Insta360)', price: 75000 },
+            { value: 'ألبوم جلد حراري فاخر مع حقيبة', label: 'ألبوم جلد حراري فاخر مع حقيبة', price: 120000 },
+            { value: 'صورة جدارية كبيرة مؤطرة 60x90', label: 'صورة جدارية كبيرة مؤطرة 60x90', price: 50000 },
+            { value: 'جلسة تصوير خارجية (قبل أو بعد الحفل)', label: 'جلسة تصوير خارجية (قبل أو بعد الحفل)', price: 100000 },
+            { value: 'بث مباشر على شاشات القاعة', label: 'بث مباشر على شاشات القاعة', price: 150000 }
+        ];
+
+        let currentPoItems = [];
+        let currentSessionPkgItems = [];
+        let quoteItems = [];
+        let autoPrintFlag = false;
+
+        const STUDIO_LOGO_SRC = 'unnamedN copyصص_3.jpg';
+        const FALLBACK_LOGO_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+                <defs>
+                    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f5d076"/>
+                        <stop offset="50%" stop-color="#c8963e"/>
+                        <stop offset="100%" stop-color="#8f621b"/>
+                    </linearGradient>
+                </defs>
+                <path d="M100 12 C100 12 40 88 40 130 C40 163 67 188 100 188 C133 188 160 163 160 130 C160 88 100 12 100 12 Z" fill="none" stroke="url(#gold)" stroke-width="6"/>
+                <text x="100" y="102" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="24" font-weight="900" fill="#9a6b21">ستوديو</text>
+                <text x="100" y="138" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="34" font-weight="900" fill="#7c5212">الطف</text>
+            </svg>
+        `);
+
+        function getTopCenteredLogoHTML() {
+            return `
+                <div class="flex flex-col items-center justify-center text-center mb-1">
+                    <img
+                        src="${STUDIO_LOGO_SRC}"
+                        alt="شعار استوديو الطف"
+                        class="print-logo w-20 h-20 object-contain bg-white select-none pointer-events-none"
+                        onerror="if(this.src !== FALLBACK_LOGO_SVG){ this.src = FALLBACK_LOGO_SVG; }"
+                    >
+                </div>
+            `;
+        }
+
+        function normalizeDB(raw) {
+            const d = raw || {};
+            return {
+                printOrders: Array.isArray(d.printOrders) ? d.printOrders : [],
+                sessions: Array.isArray(d.sessions) ? d.sessions : [],
+                delegates: Array.isArray(d.delegates) ? d.delegates.map(del => Object.assign({ transactions: [] }, del, {
+                    transactions: Array.isArray(del.transactions) ? del.transactions : []
+                })) : [],
+                inventory: Array.isArray(d.inventory) ? d.inventory : [],
+                equipment: Array.isArray(d.equipment) ? d.equipment : []
+            };
+        }
+
+        function getDefaultSeedDB() {
+            return {
+                delegates: [
+                    {
+                        id: 'del_1',
+                        name: 'علي الكربلائي (مندوب)',
+                        phone: '07800000000',
+                        notes: 'مندوب قاعات الأعراس',
+                        transactions: [
+                            {
+                                id: 'tx_1',
+                                date: new Date().toLocaleDateString('ar-IQ'),
+                                type: 'طلب طباعة صور / ألبوم',
+                                amount: 150000,
+                                profit: 35000,
+                                status: 'آجل / بالذمة',
+                                notes: 'ألبوم زفاف عدد 2'
+                            }
+                        ]
+                    }
+                ],
+                inventory: [
+                    { id: 'inv_1', name: 'ألبوم جلد حراري 30x40', qty: 15, costPrice: 40000, delegatePrice: 65000, clientPrice: 85000 },
+                    { id: 'inv_2', name: 'طباعة صورة قياس 13x18', qty: 500, costPrice: 250, delegatePrice: 500, clientPrice: 1000 },
+                    { id: 'inv_3', name: 'إطار خشبي فاخر 50x70', qty: 8, costPrice: 15000, delegatePrice: 25000, clientPrice: 35000 },
+                    { id: 'inv_4', name: 'ألبوم زفاف ملكي 40x60', qty: 10, costPrice: 65000, delegatePrice: 95000, clientPrice: 125000 }
+                ],
+                printOrders: [],
+                sessions: [],
+                equipment: []
+            };
+        }
+
+        function loadDB() {
+            try {
+                const saved = localStorage.getItem(DB_KEY);
+                if (saved) {
+                    db = normalizeDB(JSON.parse(saved));
+                } else {
+                    db = getDefaultSeedDB();
+                    localStorage.setItem(DB_KEY, JSON.stringify(db));
+                }
+            } catch (err) {
+                console.error('Error loading local DB:', err);
+                db = getDefaultSeedDB();
+            }
+        }
+
+        function initFirebaseSync() {
+            if (!studioDbRef) return;
+            onValue(studioDbRef, (snapshot) => {
+                const val = snapshot.val();
+                isApplyingRemoteUpdate = true;
+                if (val) {
+                    db = normalizeDB(val);
+                    localStorage.setItem(DB_KEY, JSON.stringify(db));
+                } else {
+                    set(studioDbRef, db).catch((err) => console.error('Firebase seed error:', err));
+                }
+                refreshAllUI();
+                isApplyingRemoteUpdate = false;
+            }, (err) => {
+                console.error('Firebase read error:', err);
+            });
+        }
+
+        function saveDB() {
+            localStorage.setItem(DB_KEY, JSON.stringify(db));
+            if (studioDbRef && !isApplyingRemoteUpdate) {
+                set(studioDbRef, db).catch((err) => console.error('Firebase write error:', err));
+            }
+            refreshAllUI();
+        }
+
+        function formatMoney(num) {
+            return Number(num || 0).toLocaleString('en-US') + ' د.ع';
+        }
+
+        function openSection(sectionId) {
+            const home = document.getElementById('home-dashboard');
+            const target = document.getElementById('tab-' + sectionId);
+            const backBtn = document.getElementById('btnBackHome');
+
+            if (home) home.classList.add('hidden');
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            if (target) target.classList.remove('hidden');
+            if (backBtn) {
+                backBtn.classList.remove('hidden');
+                backBtn.classList.add('inline-flex');
+            }
+
+            if (sectionId === 'printOrders') {
+                populatePoInventoryDropdown();
+                onPoItemSelectChange();
+            }
+            if (sectionId === 'sessions') {
+                populateSessionPackageDropdown();
+                onSesPkgSelectChange();
+            }
+            if (sectionId === 'quotes') {
+                refreshQuoteInventoryDatalist();
+                toggleQuoteTarget();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const home = document.getElementById('home-dashboard');
+            const backBtn = document.getElementById('btnBackHome');
+            if (home) home.classList.remove('hidden');
+            if (backBtn) {
+                backBtn.classList.add('hidden');
+                backBtn.classList.remove('inline-flex');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function populatePoInventoryDropdown() {
+            const select = document.getElementById('poItemSelect');
+            if (!select) return;
+            select.innerHTML = '';
+
+            const selectedIds = new Set(currentPoItems.map(i => i.invId));
+            const availableItems = db.inventory.filter(item => !selectedIds.has(item.id));
+
+            if (availableItems.length === 0) {
+                select.innerHTML = `<option value="">${db.inventory.length === 0 ? 'لا توجد مواد في المخزن حالياً' : 'تمت إضافة جميع المواد المتوفرة للطلب'}</option>`;
+                document.getElementById('poItemPrice').value = 0;
+                return;
+            }
+
+            availableItems.forEach(item => {
+                select.innerHTML += `<option value="${item.id}">${item.name} (المتوفر: ${item.qty})</option>`;
+            });
+            onPoItemSelectChange();
+        }
+
+        function onPoItemSelectChange() {
+            const invSelect = document.getElementById('poItemSelect');
+            const typeSelect = document.getElementById('poClientType');
+            const priceInput = document.getElementById('poItemPrice');
+            if (!invSelect || !typeSelect || !priceInput) return;
+
+            const item = db.inventory.find(i => i.id === invSelect.value);
+            if (item) {
+                priceInput.value = typeSelect.value === 'مندوب' ? item.delegatePrice : item.clientPrice;
+            } else {
+                priceInput.value = 0;
+            }
+        }
+
+        function togglePoDelegate() {
+            const type = document.getElementById('poClientType').value;
+            const nameBox = document.getElementById('poClientNameBox');
+            const delBox = document.getElementById('poDelegateSelectBox');
+            const nameInput = document.getElementById('poClientName');
+
+            if (type === 'مندوب') {
+                nameBox.classList.add('hidden');
+                delBox.classList.remove('hidden');
+                nameInput.removeAttribute('required');
+            } else {
+                nameBox.classList.remove('hidden');
+                delBox.classList.add('hidden');
+                nameInput.setAttribute('required', 'true');
+            }
+            onPoItemSelectChange();
+        }
+
+        function addPoItem() {
+            const invId = document.getElementById('poItemSelect').value;
+            const item = db.inventory.find(i => i.id === invId);
+            if (!item) return alert('يرجى اختيار مادة من القائمة أولاً!');
+
+            const qty = Number(document.getElementById('poItemQty').value) || 1;
+            const price = Number(document.getElementById('poItemPrice').value) || 0;
+
+            currentPoItems.push({
+                invId: item.id,
+                name: item.name,
+                qty: qty,
+                price: price,
+                total: qty * price
+            });
+
+            document.getElementById('poItemQty').value = 1;
+            populatePoInventoryDropdown();
+            renderCurrentPoItems();
+        }
+
+        function removePoItem(index) {
+            currentPoItems.splice(index, 1);
+            populatePoInventoryDropdown();
+            renderCurrentPoItems();
+        }
+
+        function renderCurrentPoItems() {
+            const tbody = document.getElementById('poCurrentItemsTable');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (currentPoItems.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-pink-300/50">لم يتم إضافة أي مادة بعد.. اختر مادة من القائمة أعلاه واضغط (إضافة مادة)</td></tr>`;
+                document.getElementById('poSubtotal').value = 0;
+                calcPoRemaining();
+                return;
+            }
+
+            let subtotal = 0;
+            currentPoItems.forEach((item, idx) => {
+                subtotal += item.total;
+                tbody.innerHTML += `
+                    <tr class="hover:bg-pink-950/40">
+                        <td class="p-3 text-pink-400">${idx + 1}</td>
+                        <td class="p-3 text-pink-100 font-black">${item.name}</td>
+                        <td class="p-3 text-center text-pink-300">${item.qty}</td>
+                        <td class="p-3 text-center text-pink-200/80">${item.price.toLocaleString()} د.ع</td>
+                        <td class="p-3 text-center text-rose-300 font-black">${item.total.toLocaleString()} د.ع</td>
+                        <td class="p-3 text-center">
+                            <button type="button" data-remove-po="${idx}" class="bg-rose-600/85 hover:bg-rose-600 text-white px-2.5 py-1 rounded-xl text-sm">✖</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.querySelectorAll('[data-remove-po]').forEach(btn => {
+                btn.addEventListener('click', () => removePoItem(Number(btn.getAttribute('data-remove-po'))));
+            });
+
+            document.getElementById('poSubtotal').value = subtotal;
+            calcPoRemaining();
+        }
+
+        function calcPoRemaining() {
+            const subtotal = Number(document.getElementById('poSubtotal').value) || 0;
+            const discount = Number(document.getElementById('poDiscount').value) || 0;
+            const total = Math.max(0, subtotal - discount);
+            document.getElementById('poTotal').value = total;
+
+            const paid = Number(document.getElementById('poPaid').value) || 0;
+            document.getElementById('poRemaining').value = formatMoney(total - paid);
+        }
+
+        function savePrintOrder(e) {
+            e.preventDefault();
+            if (currentPoItems.length === 0) {
+                return alert('يرجى إضافة مادة واحدة على الأقل إلى تفاصيل الطباعة!');
+            }
+
+            const type = document.getElementById('poClientType').value;
+            let clientName = document.getElementById('poClientName').value;
+            let delegateId = null;
+
+            if (type === 'مندوب') {
+                delegateId = document.getElementById('poDelegateSelect').value;
+                const del = db.delegates.find(d => d.id === delegateId);
+                if (!del) return alert('يرجى إضافة مندوب أولاً من قسم المندوبين!');
+                clientName = del.name;
+            }
+
+            const subtotal = Number(document.getElementById('poSubtotal').value) || 0;
+            const discount = Number(document.getElementById('poDiscount').value) || 0;
+            const total = Number(document.getElementById('poTotal').value) || 0;
+            const paid = Number(document.getElementById('poPaid').value) || 0;
+            const remaining = total - paid;
+            const summaryText = currentPoItems.map(i => `${i.name} (${i.qty})`).join(' + ');
+
+            const order = {
+                id: 'PO-' + Date.now().toString().slice(-5),
+                date: new Date().toLocaleDateString('ar-IQ'),
+                clientType: type,
+                clientName,
+                delegateId,
+                phone: document.getElementById('poPhone').value,
+                items: [...currentPoItems],
+                details: summaryText,
+                subtotal,
+                discount,
+                total,
+                paid,
+                remaining,
+                deliveryDate: document.getElementById('poDeliveryDate').value || 'غير محدد',
+                notes: document.getElementById('poNotes').value
+            };
+
+            currentPoItems.forEach(orderedItem => {
+                const invItem = db.inventory.find(i => i.id === orderedItem.invId);
+                if (invItem) {
+                    invItem.qty = Math.max(0, invItem.qty - orderedItem.qty);
+                }
+            });
+
+            db.printOrders.unshift(order);
+
+            if (type === 'مندوب' && delegateId) {
+                const del = db.delegates.find(d => d.id === delegateId);
+                if (del) {
+                    del.transactions.unshift({
+                        id: 'tx_' + Date.now(),
+                        date: order.date,
+                        type: 'طلب طباعة صور / ألبوم',
+                        amount: remaining,
+                        profit: 0,
+                        status: remaining === 0 ? 'تم التسديد بالكامل' : (paid > 0 ? 'تسديد جزئي' : 'آجل / بالذمة'),
+                        notes: `وصل ${order.id}: ${summaryText} (الصافي: ${total.toLocaleString()} - الواصل: ${paid.toLocaleString()})`
+                    });
+                }
+            }
+
+            currentPoItems = [];
+            saveDB();
+            e.target.reset();
+            togglePoDelegate();
+            populatePoInventoryDropdown();
+            renderCurrentPoItems();
+
+            if (autoPrintFlag) {
+                openReceiptModal('print', order.id);
+            } else {
+                alert('✅ تم حفظ طلب الطباعة وخصم المواد من المخزن بنجاح!');
+            }
+        }
+
+        function renderPrintOrders() {
+            const q = (document.getElementById('searchPo')?.value || '').toLowerCase();
+            const tbody = document.getElementById('tablePrintOrders');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            db.printOrders
+                .filter(o => o.clientName.toLowerCase().includes(q) || o.details.toLowerCase().includes(q) || o.id.toLowerCase().includes(q))
+                .forEach(o => {
+                    tbody.innerHTML += `
+                        <tr class="hover:bg-pink-950/35 transition">
+                            <td class="p-3 text-pink-300 font-black">${o.id}</td>
+                            <td class="p-3"><span class="px-2.5 py-1 rounded-xl text-xs sm:text-sm ${o.clientType === 'مندوب' ? 'bg-fuchsia-900/70 text-fuchsia-200' : 'bg-pink-900/70 text-pink-200'}">${o.clientType}</span></td>
+                            <td class="p-3 text-pink-100">${o.clientName}</td>
+                            <td class="p-3 text-pink-200/80">${o.details}</td>
+                            <td class="p-3 text-rose-300">${formatMoney(o.discount)}</td>
+                            <td class="p-3 text-pink-200">${formatMoney(o.total)}</td>
+                            <td class="p-3 text-fuchsia-300">${formatMoney(o.paid)}</td>
+                            <td class="p-3 text-rose-300 font-black">${formatMoney(o.remaining)}</td>
+                            <td class="p-3 text-center flex justify-center gap-2">
+                                <button type="button" data-receipt-type="print" data-receipt-id="${o.id}" class="bg-pink-600 hover:bg-pink-500 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black shadow">🖨️ وصل</button>
+                                <button type="button" data-delete-col="printOrders" data-delete-id="${o.id}" class="bg-rose-600/85 hover:bg-rose-600 text-white px-2.5 py-1.5 rounded-xl text-xs sm:text-sm">🗑️</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+            bindDynamicRowActions(tbody);
+        }
+
+        function populateSessionPackageDropdown() {
+            const select = document.getElementById('sesPkgSelect');
+            if (!select) return;
+            select.innerHTML = '';
+
+            const usedTitles = new Set(currentSessionPkgItems.map(p => p.desc));
+            const remainingPkgs = DEFAULT_SESSION_PACKAGES.filter(pkg => !usedTitles.has(pkg.value));
+
+            remainingPkgs.forEach(pkg => {
+                select.innerHTML += `<option value="${pkg.value}" data-price="${pkg.price}">${pkg.label}</option>`;
+            });
+            select.innerHTML += `<option value="custom" data-price="0">➕ كتابة تفصيل / خدمة مخصصة...</option>`;
+        }
+
+        function onSesPkgSelectChange() {
+            const select = document.getElementById('sesPkgSelect');
+            if (!select || select.options.length === 0) return;
+            const selectedOption = select.options[select.selectedIndex];
+            const val = select.value;
+
+            if (val === 'custom') {
+                document.getElementById('sesCustomPkgBox').classList.remove('hidden');
+                document.getElementById('sesPriceCol').classList.remove('md:col-span-4');
+                document.getElementById('sesPriceCol').classList.add('md:col-span-3');
+                document.getElementById('sesPkgPrice').value = 0;
+            } else {
+                document.getElementById('sesCustomPkgBox').classList.add('hidden');
+                document.getElementById('sesPriceCol').classList.remove('md:col-span-3');
+                document.getElementById('sesPriceCol').classList.add('md:col-span-4');
+                document.getElementById('sesPkgPrice').value = selectedOption.getAttribute('data-price') || 0;
+            }
+        }
+
+        function addSessionPkgItem() {
+            const select = document.getElementById('sesPkgSelect');
+            let title = select.value;
+            if (title === 'custom') {
+                title = document.getElementById('sesCustomPkgText').value.trim();
+                if (!title) return alert('يرجى كتابة اسم التفصيل المخصص!');
+            }
+
+            const price = Number(document.getElementById('sesPkgPrice').value) || 0;
+            currentSessionPkgItems.push({ desc: title, price: price });
+            document.getElementById('sesCustomPkgText').value = '';
+            populateSessionPackageDropdown();
+            onSesPkgSelectChange();
+            renderCurrentSessionPkgItems();
+        }
+
+        function removeSessionPkgItem(index) {
+            currentSessionPkgItems.splice(index, 1);
+            populateSessionPackageDropdown();
+            onSesPkgSelectChange();
+            renderCurrentSessionPkgItems();
+        }
+
+        function renderCurrentSessionPkgItems() {
+            const tbody = document.getElementById('sesCurrentPkgTable');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (currentSessionPkgItems.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-pink-300/50">لم يتم إضافة تفاصيل للباقة بعد.. اختر من القائمة أعلاه واضغط (إضافة للباقة)</td></tr>`;
+                document.getElementById('sesSubtotal').value = 0;
+                calcSesRemaining();
+                return;
+            }
+
+            let subtotal = 0;
+            currentSessionPkgItems.forEach((item, idx) => {
+                subtotal += item.price;
+                tbody.innerHTML += `
+                    <tr class="hover:bg-pink-950/40">
+                        <td class="p-3 text-pink-400">${idx + 1}</td>
+                        <td class="p-3 text-pink-100 font-black">${item.desc}</td>
+                        <td class="p-3 text-center text-rose-300 font-black">${item.price.toLocaleString()} د.ع</td>
+                        <td class="p-3 text-center">
+                            <button type="button" data-remove-pkg="${idx}" class="bg-rose-600/85 hover:bg-rose-600 text-white px-2.5 py-1 rounded-xl text-sm">✖</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.querySelectorAll('[data-remove-pkg]').forEach(btn => {
+                btn.addEventListener('click', () => removeSessionPkgItem(Number(btn.getAttribute('data-remove-pkg'))));
+            });
+
+            document.getElementById('sesSubtotal').value = subtotal;
+            calcSesRemaining();
+        }
+
+        function calcSesRemaining() {
+            const subtotal = Number(document.getElementById('sesSubtotal').value) || 0;
+            const discount = Number(document.getElementById('sesDiscount').value) || 0;
+            const total = Math.max(0, subtotal - discount);
+            document.getElementById('sesTotal').value = total;
+
+            const adv = Number(document.getElementById('sesAdvance').value) || 0;
+            document.getElementById('sesRemaining').value = formatMoney(total - adv);
+        }
+
+        function saveSession(e) {
+            e.preventDefault();
+            if (currentSessionPkgItems.length === 0) {
+                return alert('يرجى إضافة تفصيل واحد على الأقل إلى الباقة!');
+            }
+
+            const subtotal = Number(document.getElementById('sesSubtotal').value) || 0;
+            const discount = Number(document.getElementById('sesDiscount').value) || 0;
+            const total = Number(document.getElementById('sesTotal').value) || 0;
+            const advance = Number(document.getElementById('sesAdvance').value) || 0;
+            const summaryText = currentSessionPkgItems.map(p => p.desc).join(' + ');
+
+            const ses = {
+                id: 'SES-' + Date.now().toString().slice(-5),
+                createdAt: new Date().toLocaleDateString('ar-IQ'),
+                client: document.getElementById('sesClient').value,
+                phone: document.getElementById('sesPhone').value,
+                type: document.getElementById('sesType').value,
+                date: document.getElementById('sesDate').value,
+                time: document.getElementById('sesTime').value || 'غير محدد',
+                location: document.getElementById('sesLocation').value || 'الاستوديو',
+                pkgItems: [...currentSessionPkgItems],
+                details: summaryText,
+                subtotal,
+                discount,
+                total,
+                advance,
+                remaining: total - advance
+            };
+
+            db.sessions.unshift(ses);
+            currentSessionPkgItems = [];
+            saveDB();
+            e.target.reset();
+            populateSessionPackageDropdown();
+            onSesPkgSelectChange();
+            renderCurrentSessionPkgItems();
+
+            if (autoPrintFlag) {
+                openReceiptModal('session', ses.id);
+            } else {
+                alert('✅ تم تثبيت حجز جلسة التصوير بنجاح!');
+            }
+        }
+
+        function renderSessions() {
+            const tbody = document.getElementById('tableSessions');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            db.sessions.forEach(s => {
+                tbody.innerHTML += `
+                    <tr class="hover:bg-pink-950/35 transition">
+                        <td class="p-3 text-rose-300 font-black">${s.id}</td>
+                        <td class="p-3 text-pink-100">${s.client}<br><span class="text-xs sm:text-sm text-pink-300/60">${s.phone}</span></td>
+                        <td class="p-3"><span class="bg-rose-900/70 text-rose-200 px-3 py-1 rounded-xl text-xs sm:text-sm">${s.type}</span></td>
+                        <td class="p-3 text-pink-100">${s.date} (${s.time})<br><span class="text-xs sm:text-sm text-pink-300/70">📍 ${s.location}</span></td>
+                        <td class="p-3 text-pink-200/80">${s.details}</td>
+                        <td class="p-3 text-rose-300">${formatMoney(s.discount)}</td>
+                        <td class="p-3 text-pink-200">${formatMoney(s.total)}</td>
+                        <td class="p-3 text-fuchsia-300">${formatMoney(s.advance)}</td>
+                        <td class="p-3 text-rose-300 font-black">${formatMoney(s.remaining)}</td>
+                        <td class="p-3 text-center flex justify-center gap-2">
+                            <button type="button" data-receipt-type="session" data-receipt-id="${s.id}" class="bg-rose-600 hover:bg-rose-500 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black shadow">🖨️ وصل</button>
+                            <button type="button" data-delete-col="sessions" data-delete-id="${s.id}" class="bg-rose-700/85 hover:bg-rose-600 text-white px-2.5 py-1.5 rounded-xl text-xs sm:text-sm">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            bindDynamicRowActions(tbody);
+        }
+
+        function openReceiptModal(sourceType, id) {
+            const contentBox = document.getElementById('receiptModalContent');
+            if (!contentBox) return;
+
+            if (sourceType === 'print') {
+                const o = db.printOrders.find(x => x.id === id);
+                if (!o) return;
+                const rows = (o.items && o.items.length > 0)
+                    ? o.items.map(i => ({ desc: i.name, qty: i.qty, total: i.total }))
+                    : [{ desc: o.details, qty: 1, total: o.subtotal || o.total }];
+
+                contentBox.innerHTML = buildReceiptHTML({
+                    voucherNo: o.id,
+                    printDate: new Date().toLocaleDateString('ar-IQ'),
+                    clientName: o.clientName,
+                    rows: rows,
+                    subtotal: o.subtotal || o.total,
+                    discount: o.discount || 0,
+                    total: o.total,
+                    paid: o.paid,
+                    remaining: o.remaining,
+                    extraLine: `${o.clientType === 'مندوب' ? 'مندوب' : 'زبون'} • هاتف: ${o.phone || '-'} • التسليم: ${o.deliveryDate}`,
+                    notes: o.notes
+                });
+            } else {
+                const s = db.sessions.find(x => x.id === id);
+                if (!s) return;
+                const rows = (s.pkgItems && s.pkgItems.length > 0)
+                    ? s.pkgItems.map(p => ({ desc: p.desc, qty: 1, total: p.price }))
+                    : [{ desc: s.details, qty: 1, total: s.subtotal || s.total }];
+
+                contentBox.innerHTML = buildReceiptHTML({
+                    voucherNo: s.id,
+                    printDate: new Date().toLocaleDateString('ar-IQ'),
+                    clientName: s.client,
+                    rows: rows,
+                    subtotal: s.subtotal || s.total,
+                    discount: s.discount || 0,
+                    total: s.total,
+                    paid: s.advance,
+                    remaining: s.remaining,
+                    extraLine: `مناسبة: ${s.type} • موعد الجلسة: ${s.date} (${s.time}) • المكان: ${s.location}`,
+                    notes: `هاتف الزبون: ${s.phone}`
+                });
+            }
+
+            document.getElementById('receiptModal').classList.remove('hidden');
+            document.getElementById('receiptModal').classList.add('flex');
+        }
+
+        function closeReceiptModal() {
+            document.getElementById('receiptModal').classList.add('hidden');
+            document.getElementById('receiptModal').classList.remove('flex');
+        }
+
+        function buildReceiptHTML(data) {
+            let rowsHtml = data.rows.map((r, idx) => `
+                <tr>
+                    <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">${idx + 1}</td>
+                    <td class="border border-black px-1.5 py-1 font-bold text-[11px] leading-snug">${r.desc}</td>
+                    <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">${r.qty}</td>
+                    <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">${Number(r.total).toLocaleString()} د.ع</td>
+                </tr>
+            `).join('');
+
+            return `
+                <div class="a5-sheet border-2 border-black text-black bg-white flex flex-col justify-between">
+                    <div>
+                        <div class="border-b-2 border-black pb-1.5 mb-1.5 text-center">
+                            ${getTopCenteredLogoHTML()}
+                            <h1 class="text-lg font-black leading-none">استوديو الطف</h1>
+                            <p class="text-[11px] font-black mt-0.5 leading-tight">لتصوير المناسبات لتصوير كافة أنواع المناسبات</p>
+                            <p class="text-[10px] font-bold mt-0.5 leading-tight">زفاف • أطفال • عقد زواج • تخرج • طباعة ألبومات وإطارات وباقي التفاصيل</p>
+                            <div class="inline-block border border-black px-2.5 py-0.5 mt-1 bg-gray-100">
+                                <span class="text-[11px] font-black">وصل رسمي</span>
+                                <span class="text-[10px] font-bold mr-2">رقم الوصل: ${data.voucherNo}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-between items-center gap-1.5 mb-1.5 text-[11px] font-bold bg-gray-50 px-2 py-1 border border-black">
+                            <div>اسم الزبون: <span class="font-black text-xs">${data.clientName}</span></div>
+                            <div>تاريخ الطباعة: <span class="font-black">${data.printDate}</span></div>
+                        </div>
+
+                        ${data.extraLine ? `<div class="text-[10px] font-bold mb-1.5 px-1 leading-tight">${data.extraLine}</div>` : ''}
+
+                        <table class="w-full border-collapse border border-black mb-1.5 text-[11px]">
+                            <thead>
+                                <tr class="bg-gray-200">
+                                    <th class="border border-black px-1 py-1 w-10 text-center">التسلسل</th>
+                                    <th class="border border-black px-1.5 py-1 text-right">اسم المادة</th>
+                                    <th class="border border-black px-1 py-1 w-14 text-center">الكمية</th>
+                                    <th class="border border-black px-1.5 py-1 w-22 text-center">السعر</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+
+                        <div class="border-2 border-black px-2 py-1.5 bg-gray-100 mb-1.5 space-y-1 text-[11px] font-bold">
+                            <div class="flex justify-between items-center border-b border-black pb-1 text-xs font-black">
+                                <span>المجموع:</span>
+                                <span>${Number(data.subtotal).toLocaleString()} د.ع</span>
+                            </div>
+                            <div class="flex justify-between items-center text-[11px] font-black">
+                                <span>الخصم:</span>
+                                <span>${Number(data.discount).toLocaleString()} د.ع</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1 pt-1 border-t border-black text-[10px] font-black">
+                                <div>الصافي: ${Number(data.total).toLocaleString()}</div>
+                                <div>الواصل: ${Number(data.paid).toLocaleString()}</div>
+                                <div>المتبقي: ${Number(data.remaining).toLocaleString()}</div>
+                            </div>
+                        </div>
+
+                        ${data.notes ? `<p class="text-[10px] font-bold mb-1 leading-tight">ملاحظات: ${data.notes}</p>` : ''}
+                    </div>
+
+                    <div class="border-t-2 border-black pt-1.5 text-center space-y-0.5">
+                        <p class="text-[11px] font-black leading-tight">للاستفسار والتواصل مع الاستوديو واتساب أو هاتف 07860001700 - 07733890993</p>
+                        <p class="text-[9px] font-bold leading-tight">مع تمنياتنا لكم بأجمل اللحظات • استوديو الطف لتصوير المناسبات</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function triggerPrintWithImages(htmlContent, sizeClass) {
+            const wrapper = document.getElementById('print-area-wrapper');
+            wrapper.innerHTML = `<div class="${sizeClass}">${htmlContent}</div>`;
+
+            const imgs = Array.from(wrapper.querySelectorAll('img'));
+            const waitImages = imgs.map(img => {
+                if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+                return new Promise(resolve => {
+                    img.addEventListener('load', resolve, { once: true });
+                    img.addEventListener('error', () => {
+                        if (img.src !== FALLBACK_LOGO_SVG) {
+                            img.src = FALLBACK_LOGO_SVG;
+                            img.addEventListener('load', resolve, { once: true });
+                            img.addEventListener('error', resolve, { once: true });
+                        } else {
+                            resolve();
+                        }
+                    }, { once: true });
+                });
+            });
+
+            Promise.all(waitImages).then(() => {
+                setTimeout(() => {
+                    window.print();
+                }, 100);
+            });
+        }
+
+        function executeReceiptPrint(size) {
+            const content = document.getElementById('receiptModalContent').innerHTML;
+            triggerPrintWithImages(content, size === 'a5' ? 'print-a5' : 'print-thermal');
+        }
+
+        function refreshQuoteInventoryDatalist() {
+            const datalist = document.getElementById('inventoryDatalist');
+            if (!datalist) return;
+            datalist.innerHTML = '';
+            const addedDescs = new Set(quoteItems.map(i => i.desc));
+            db.inventory.forEach(item => {
+                if (!addedDescs.has(item.name)) {
+                    datalist.innerHTML += `<option value="${item.name}">`;
+                }
+            });
+        }
+
+        function toggleQuoteTarget() {
+            const typeSelect = document.getElementById('qTargetType');
+            if (!typeSelect) return;
+            const type = typeSelect.value;
+            const delInputBox = document.getElementById('qDelegatePriceInputBox');
+            const descCol = document.getElementById('qDescCol');
+
+            if (type === 'مندوب') {
+                document.getElementById('qClientBox').classList.add('hidden');
+                document.getElementById('qDelegateBox').classList.remove('hidden');
+                delInputBox.classList.remove('hidden');
+                descCol.classList.remove('md:col-span-4');
+                descCol.classList.add('md:col-span-3');
+            } else {
+                document.getElementById('qClientBox').classList.remove('hidden');
+                document.getElementById('qDelegateBox').classList.add('hidden');
+                delInputBox.classList.add('hidden');
+                descCol.classList.remove('md:col-span-3');
+                descCol.classList.add('md:col-span-4');
+            }
+            autoFillQuotePrice();
+            renderQuotePreview();
+        }
+
+        function autoFillQuotePrice() {
+            const val = document.getElementById('qItemDesc')?.value;
+            const found = db.inventory.find(i => i.name === val);
+            if (found) {
+                document.getElementById('qItemDelegatePrice').value = found.delegatePrice;
+                document.getElementById('qItemClientPrice').value = found.clientPrice;
+            }
+        }
+
+        function addQuoteItem() {
+            const desc = document.getElementById('qItemDesc').value.trim();
+            const qty = Number(document.getElementById('qItemQty').value) || 1;
+            const delegatePrice = Number(document.getElementById('qItemDelegatePrice').value) || 0;
+            const clientPrice = Number(document.getElementById('qItemClientPrice').value) || 0;
+
+            if (!desc) return alert('اكتب وصف المادة أو الباقة');
+
+            quoteItems.push({
+                desc,
+                qty,
+                delegatePrice,
+                clientPrice,
+                totalDelegate: qty * delegatePrice,
+                totalClient: qty * clientPrice
+            });
+
+            document.getElementById('qItemDesc').value = '';
+            document.getElementById('qItemQty').value = 1;
+            document.getElementById('qItemDelegatePrice').value = 0;
+            document.getElementById('qItemClientPrice').value = 0;
+            refreshQuoteInventoryDatalist();
+            renderQuotePreview();
+        }
+
+        function removeQuoteItem(index) {
+            quoteItems.splice(index, 1);
+            refreshQuoteInventoryDatalist();
+            renderQuotePreview();
+        }
+
+        function renderQuotePreview() {
+            const box = document.getElementById('quotePreviewBox');
+            const typeSelect = document.getElementById('qTargetType');
+            if (!box || !typeSelect) return;
+
+            const targetType = typeSelect.value;
+            const isDelegate = targetType === 'مندوب';
+
+            let targetName = document.getElementById('qClientName')?.value || 'زبون كريم';
+            if (isDelegate) {
+                const delId = document.getElementById('qDelegateSelect')?.value;
+                const del = db.delegates.find(d => d.id === delId);
+                targetName = del ? del.name : 'مندوب';
+            }
+
+            const discount = Number(document.getElementById('qDiscount')?.value) || 0;
+            const subtotal = quoteItems.reduce((sum, item) => sum + (isDelegate ? item.totalDelegate : item.totalClient), 0);
+            const grandTotal = Math.max(0, subtotal - discount);
+
+            let tableHead = isDelegate
+                ? `
+                    <tr class="bg-gray-200">
+                        <th class="border border-black px-1 py-1 w-9 text-center">ت</th>
+                        <th class="border border-black px-1.5 py-1 text-right">اسم المادة</th>
+                        <th class="border border-black px-1 py-1 w-11 text-center">الكمية</th>
+                        <th class="border border-black px-1 py-1 w-18 text-center">المندوب</th>
+                        <th class="border border-black px-1 py-1 w-18 text-center">الزبون</th>
+                        <th class="border border-black px-1.5 py-1 w-22 text-center">الإجمالي</th>
+                    </tr>
+                `
+                : `
+                    <tr class="bg-gray-200">
+                        <th class="border border-black px-1 py-1 w-10 text-center">التسلسل</th>
+                        <th class="border border-black px-1.5 py-1 text-right">اسم المادة</th>
+                        <th class="border border-black px-1 py-1 w-14 text-center">الكمية</th>
+                        <th class="border border-black px-1 py-1 w-18 text-center">السعر</th>
+                        <th class="border border-black px-1.5 py-1 w-22 text-center">الإجمالي</th>
+                    </tr>
+                `;
+
+            let colSpanEmpty = isDelegate ? 6 : 5;
+
+            let rowsHtml = quoteItems.length === 0
+                ? `<tr><td colspan="${colSpanEmpty}" class="border border-black p-3 text-center text-gray-500 text-[11px]">لم يتم إضافة فقرات لعرض السعر بعد</td></tr>`
+                : quoteItems.map((item, idx) => {
+                    const rowTotal = isDelegate ? item.totalDelegate : item.totalClient;
+                    if (isDelegate) {
+                        return `
+                            <tr>
+                                <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">${idx + 1}</td>
+                                <td class="border border-black px-1.5 py-1 font-bold text-[11px] leading-snug">${item.desc}</td>
+                                <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">${item.qty}</td>
+                                <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">${item.delegatePrice.toLocaleString()}</td>
+                                <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">${item.clientPrice.toLocaleString()}</td>
+                                <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">
+                                    ${rowTotal.toLocaleString()}
+                                    <button type="button" data-remove-quote="${idx}" class="no-print text-red-600 font-black mr-1">✖</button>
+                                </td>
+                            </tr>
+                        `;
+                    } else {
+                        return `
+                            <tr>
+                                <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">${idx + 1}</td>
+                                <td class="border border-black px-1.5 py-1 font-bold text-[11px] leading-snug">${item.desc}</td>
+                                <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">${item.qty}</td>
+                                <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">${item.clientPrice.toLocaleString()}</td>
+                                <td class="border border-black px-1.5 py-1 text-center font-bold text-[11px] leading-snug">
+                                    ${rowTotal.toLocaleString()}
+                                    <button type="button" data-remove-quote="${idx}" class="no-print text-red-600 font-black mr-1">✖</button>
+                                </td>
+                            </tr>
+                        `;
+                    }
+                }).join('');
+
+            box.innerHTML = `
+                <div class="a5-sheet border-2 border-black text-black bg-white flex flex-col justify-between">
+                    <div>
+                        <div class="border-b-2 border-black pb-1.5 mb-1.5 text-center">
+                            ${getTopCenteredLogoHTML()}
+                            <h1 class="text-lg font-black leading-none">استوديو الطف</h1>
+                            <p class="text-[11px] font-black mt-0.5 leading-tight">لتصوير المناسبات لتصوير كافة أنواع المناسبات</p>
+                            <p class="text-[10px] font-bold mt-0.5 leading-tight">زفاف • أطفال • عقد زواج • تخرج • طباعة وباقي التفاصيل</p>
+                            <div class="inline-block border border-black px-3 py-0.5 mt-1 bg-gray-100">
+                                <span class="text-xs font-black">عـرض سعـر</span>
+                                <span class="text-[10px] font-bold mr-2">التاريخ: ${new Date().toLocaleDateString('ar-IQ')}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-between items-center gap-1.5 mb-1.5 text-[11px] font-bold bg-gray-50 px-2 py-1 border border-black">
+                            <div>الجهة (${targetType}): <span class="font-black">${targetName}</span></div>
+                            <div>تاريخ الإصدار: <span class="font-black">${new Date().toLocaleDateString('ar-IQ')}</span></div>
+                        </div>
+
+                        <table class="w-full border-collapse border border-black mb-1.5 text-[11px]">
+                            <thead>${tableHead}</thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+
+                        <div class="border-2 border-black px-2 py-1.5 bg-gray-100 mb-1.5 space-y-1 text-[11px] font-black">
+                            <div class="flex justify-between">
+                                <span>المجموع:</span>
+                                <span>${subtotal.toLocaleString()} د.ع</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>الخصم:</span>
+                                <span>${discount.toLocaleString()} د.ع</span>
+                            </div>
+                            <div class="flex justify-between border-t border-black pt-1 text-xs">
+                                <span>الصافي النهائي:</span>
+                                <span>${grandTotal.toLocaleString()} د.ع</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t-2 border-black pt-1.5 text-center space-y-0.5">
+                        <p class="text-[11px] font-black leading-tight">للاستفسار والتواصل مع الاستوديو واتساب أو هاتف 07860001700 - 07733890993</p>
+                        <p class="text-[9px] font-bold leading-tight">هذا العرض لا يعتبر وصل قبض • استوديو الطف لتصوير المناسبات</p>
+                    </div>
+                </div>
+            `;
+
+            box.querySelectorAll('[data-remove-quote]').forEach(btn => {
+                btn.addEventListener('click', () => removeQuoteItem(Number(btn.getAttribute('data-remove-quote'))));
+            });
+        }
+
+        function printQuote() {
+            const content = document.getElementById('quotePreviewBox').innerHTML;
+            triggerPrintWithImages(content, 'print-a5');
+        }
+
+        function addDelegate(e) {
+            e.preventDefault();
+            db.delegates.push({
+                id: 'del_' + Date.now(),
+                name: document.getElementById('delName').value,
+                phone: document.getElementById('delPhone').value,
+                notes: document.getElementById('delNotes').value,
+                transactions: []
+            });
+            saveDB();
+            e.target.reset();
+        }
+
+        function openDelegateModal(delId) {
+            const del = db.delegates.find(d => d.id === delId);
+            if (!del) return;
+            document.getElementById('modalDelegateId').value = delId;
+            document.getElementById('modalDelegateTitle').innerText = `حركة مالية جديدة: ${del.name}`;
+            document.getElementById('delegateModal').classList.remove('hidden');
+            document.getElementById('delegateModal').classList.add('flex');
+        }
+
+        function closeDelegateModal() {
+            document.getElementById('delegateModal').classList.add('hidden');
+            document.getElementById('delegateModal').classList.remove('flex');
+        }
+
+        function saveDelegateTransaction(e) {
+            e.preventDefault();
+            const delId = document.getElementById('modalDelegateId').value;
+            const del = db.delegates.find(d => d.id === delId);
+            if (!del) return;
+
+            del.transactions.unshift({
+                id: 'tx_' + Date.now(),
+                date: new Date().toLocaleDateString('ar-IQ'),
+                type: document.getElementById('txType').value,
+                amount: Number(document.getElementById('txAmount').value) || 0,
+                profit: Number(document.getElementById('txProfit').value) || 0,
+                status: document.getElementById('txStatus').value,
+                notes: document.getElementById('txNotes').value
+            });
+
+            saveDB();
+            e.target.reset();
+            closeDelegateModal();
+        }
+
+        function renderDelegates() {
+            const container = document.getElementById('delegatesCardsContainer');
+            const poSelect = document.getElementById('poDelegateSelect');
+            const qSelect = document.getElementById('qDelegateSelect');
+            if (!container || !poSelect || !qSelect) return;
+
+            container.innerHTML = '';
+            poSelect.innerHTML = '';
+            qSelect.innerHTML = '';
+
+            db.delegates.forEach(del => {
+                poSelect.innerHTML += `<option value="${del.id}">${del.name}</option>`;
+                qSelect.innerHTML += `<option value="${del.id}">${del.name}</option>`;
+
+                let balance = 0;
+                let totalProfits = 0;
+
+                (del.transactions || []).forEach(tx => {
+                    totalProfits += Number(tx.profit || 0);
+                    if (tx.type === 'طلب طباعة صور / ألبوم') {
+                        balance += Number(tx.amount || 0);
+                    } else if (tx.type === 'تسديد دفعة من المندوب') {
+                        balance -= Number(tx.amount || 0);
+                    } else if (tx.type === 'أرباح / عمولة للمندوب') {
+                        balance -= Number(tx.amount || 0);
+                    } else if (tx.type === 'تسليم أرباح للمندوب') {
+                        balance += Number(tx.amount || 0);
+                    }
+                });
+
+                let statusBadge = '';
+                if (balance > 0) {
+                    statusBadge = `<span class="bg-rose-950/90 text-rose-300 border border-rose-500/40 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-black">نطلبه: ${formatMoney(balance)}</span>`;
+                } else if (balance < 0) {
+                    statusBadge = `<span class="bg-pink-950/90 text-pink-200 border border-pink-400/40 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-black">يطلبنا: ${formatMoney(Math.abs(balance))}</span>`;
+                } else {
+                    statusBadge = `<span class="bg-fuchsia-950/90 text-fuchsia-200 border border-fuchsia-500/35 px-3.5 py-1.5 rounded-2xl text-sm sm:text-base font-black">الحساب خالص (0)</span>`;
+                }
+
+                let txRows = (!del.transactions || del.transactions.length === 0)
+                    ? `<tr><td colspan="5" class="p-4 text-center text-pink-300/50">لا توجد حركات مسجلة لهذا المندوب</td></tr>`
+                    : del.transactions.map(tx => `
+                        <tr class="border-t border-pink-500/15 text-xs sm:text-sm">
+                            <td class="p-2.5 text-pink-300/70">${tx.date}</td>
+                            <td class="p-2.5 font-bold text-pink-200">${tx.type}<br><span class="text-xs text-rose-300/80">${tx.notes}</span></td>
+                            <td class="p-2.5 font-black text-pink-100">${formatMoney(tx.amount)}</td>
+                            <td class="p-2.5 text-rose-300">${formatMoney(tx.profit)}</td>
+                            <td class="p-2.5"><span class="px-2 py-0.5 rounded-lg bg-pink-950 text-pink-200 text-xs">${tx.status}</span></td>
+                        </tr>
+                    `).join('');
+
+                container.innerHTML += `
+                    <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap justify-between items-start gap-3 border-b border-pink-500/20 pb-4 mb-4">
+                                <div>
+                                    <h3 class="text-xl sm:text-2xl font-black text-pink-100">${del.name}</h3>
+                                    <p class="text-pink-300/70 text-xs sm:text-sm font-bold mt-0.5">📞 ${del.phone || 'بدون رقم'} | ${del.notes || ''}</p>
+                                </div>
+                                <div>${statusBadge}</div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 bg-[#18060f] p-3 rounded-2xl border border-pink-500/20 text-sm sm:text-base font-bold">
+                                <div>إجمالي الأرباح المسجلة: <span class="text-pink-300 font-black">${formatMoney(totalProfits)}</span></div>
+                                <div>عدد الحركات: <span class="text-rose-300 font-black">${(del.transactions || []).length}</span></div>
+                            </div>
+
+                            <div class="max-h-64 overflow-y-auto overflow-x-auto border border-pink-500/20 rounded-2xl mb-4 bg-[#18060f]">
+                                <table class="w-full min-w-[460px] text-right">
+                                    <thead class="bg-pink-950/90 text-pink-200 text-xs">
+                                        <tr>
+                                            <th class="p-2">التاريخ</th>
+                                            <th class="p-2">نوع الطلب والملاحظات</th>
+                                            <th class="p-2">المبلغ</th>
+                                            <th class="p-2">الأرباح</th>
+                                            <th class="p-2">الحالة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>${txRows}</tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
+                            <button type="button" data-open-del-modal="${del.id}" class="bg-pink-600 hover:bg-pink-500 text-white font-black px-4 sm:px-5 py-2.5 rounded-2xl text-sm sm:text-base shadow">
+                                ➕ إضافة تسديد / طلب
+                            </button>
+                            <button type="button" data-delete-col="delegates" data-delete-id="${del.id}" class="text-rose-300 hover:text-rose-200 text-xs sm:text-sm font-bold">
+                                🗑️ حذف المندوب
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.querySelectorAll('[data-open-del-modal]').forEach(btn => {
+                btn.addEventListener('click', () => openDelegateModal(btn.getAttribute('data-open-del-modal')));
+            });
+            bindDynamicRowActions(container);
+        }
+
+        function saveInventoryItem(e) {
+            e.preventDefault();
+            db.inventory.unshift({
+                id: 'inv_' + Date.now(),
+                name: document.getElementById('invName').value,
+                qty: Number(document.getElementById('invQty').value) || 0,
+                costPrice: Number(document.getElementById('invCostPrice').value) || 0,
+                delegatePrice: Number(document.getElementById('invDelegatePrice').value) || 0,
+                clientPrice: Number(document.getElementById('invClientPrice').value) || 0
+            });
+            saveDB();
+            e.target.reset();
+        }
+
+        function updateInvQty(id, delta) {
+            const item = db.inventory.find(i => i.id === id);
+            if (item) {
+                item.qty = Math.max(0, item.qty + delta);
+                saveDB();
+            }
+        }
+
+        function renderInventory() {
+            const tbody = document.getElementById('tableInventory');
+            if (!tbody) return;
+
+            tbody.innerHTML = '';
+
+            db.inventory.forEach((item, idx) => {
+                const lowStock = item.qty <= 5;
+                tbody.innerHTML += `
+                    <tr class="hover:bg-pink-950/35 transition">
+                        <td class="p-3 text-pink-400">${idx + 1}</td>
+                        <td class="p-3 text-pink-100 font-black">${item.name}</td>
+                        <td class="p-3">
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-inv-qty="${item.id}" data-delta="-1" class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-2.5 py-0.5 rounded-lg font-black">-</button>
+                                <span class="text-lg sm:text-xl font-black ${lowStock ? 'text-rose-300' : 'text-pink-200'}">${item.qty}</span>
+                                <button type="button" data-inv-qty="${item.id}" data-delta="1" class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-2.5 py-0.5 rounded-lg font-black">+</button>
+                            </div>
+                        </td>
+                        <td class="p-3 text-fuchsia-300">${formatMoney(item.costPrice)}</td>
+                        <td class="p-3 text-pink-300">${formatMoney(item.delegatePrice)}</td>
+                        <td class="p-3 text-rose-200">${formatMoney(item.clientPrice)}</td>
+                        <td class="p-3">
+                            ${lowStock
+                                ? '<span class="bg-rose-950/90 text-rose-300 border border-rose-500/35 px-3 py-1 rounded-xl text-xs sm:text-sm">⚠️ كمية منخفضة</span>'
+                                : '<span class="bg-pink-950/90 text-pink-200 border border-pink-400/35 px-3 py-1 rounded-xl text-xs sm:text-sm">✅ متوفر</span>'}
+                        </td>
+                        <td class="p-3 text-center">
+                            <button type="button" data-delete-col="inventory" data-delete-id="${item.id}" class="bg-rose-600/85 hover:bg-rose-600 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.querySelectorAll('[data-inv-qty]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    updateInvQty(btn.getAttribute('data-inv-qty'), Number(btn.getAttribute('data-delta')));
+                });
+            });
+            bindDynamicRowActions(tbody);
+            populatePoInventoryDropdown();
+            refreshQuoteInventoryDatalist();
+        }
+
+        function saveEquipmentLog(e) {
+            e.preventDefault();
+            db.equipment.unshift({
+                id: 'eq_' + Date.now(),
+                photographer: document.getElementById('eqPhotographer').value,
+                items: document.getElementById('eqItems').value,
+                event: document.getElementById('eqEvent').value || '-',
+                notes: document.getElementById('eqNotes').value || '-',
+                outTime: new Date().toLocaleString('ar-IQ'),
+                returnTime: null,
+                returned: false
+            });
+            saveDB();
+            e.target.reset();
+        }
+
+        function markEquipmentReturned(id) {
+            const log = db.equipment.find(x => x.id === id);
+            if (log) {
+                log.returned = true;
+                log.returnTime = new Date().toLocaleString('ar-IQ');
+                saveDB();
+            }
+        }
+
+        function renderEquipment() {
+            const tbody = document.getElementById('tableEquipment');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            db.equipment.forEach((eq, idx) => {
+                tbody.innerHTML += `
+                    <tr class="hover:bg-pink-950/35 transition">
+                        <td class="p-3 text-pink-400">${idx + 1}</td>
+                        <td class="p-3 text-pink-100 font-black">${eq.photographer}<br><span class="text-xs text-rose-300">${eq.event}</span></td>
+                        <td class="p-3 text-pink-200">${eq.items}<br><span class="text-xs text-pink-300/60">${eq.notes}</span></td>
+                        <td class="p-3 text-pink-200/80 text-xs sm:text-sm">${eq.outTime}</td>
+                        <td class="p-3 text-pink-200/80 text-xs sm:text-sm">${eq.returnTime || '---'}</td>
+                        <td class="p-3">
+                            ${eq.returned
+                                ? '<span class="bg-pink-950/90 text-pink-200 border border-pink-400/35 px-3 py-1 rounded-xl text-xs sm:text-sm">✅ تمت الإعادة</span>'
+                                : '<span class="bg-rose-950/90 text-rose-300 border border-rose-500/35 px-3 py-1 rounded-xl text-xs sm:text-sm">⏳ بذمة المصور</span>'}
+                        </td>
+                        <td class="p-3 text-center flex justify-center gap-2">
+                            ${!eq.returned ? `<button type="button" data-return-eq="${eq.id}" class="bg-pink-600 hover:bg-pink-500 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm">↩️ تأكيد الإعادة</button>` : ''}
+                            <button type="button" data-delete-col="equipment" data-delete-id="${eq.id}" class="bg-rose-600/85 hover:bg-rose-600 text-white px-2.5 py-1.5 rounded-xl text-xs sm:text-sm">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.querySelectorAll('[data-return-eq]').forEach(btn => {
+                btn.addEventListener('click', () => markEquipmentReturned(btn.getAttribute('data-return-eq')));
+            });
+            bindDynamicRowActions(tbody);
+        }
+
+        function deleteItem(collection, id) {
+            if (!confirm('هل أنت متأكد من الحذف؟')) return;
+            db[collection] = db[collection].filter(item => item.id !== id);
+            saveDB();
+        }
+
+        function bindDynamicRowActions(container) {
+            if (!container) return;
+            container.querySelectorAll('[data-receipt-type]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    openReceiptModal(btn.getAttribute('data-receipt-type'), btn.getAttribute('data-receipt-id'));
+                });
+            });
+            container.querySelectorAll('[data-delete-col]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    deleteItem(btn.getAttribute('data-delete-col'), btn.getAttribute('data-delete-id'));
+                });
+            });
+        }
+
+        function refreshAllUI() {
+            renderPrintOrders();
+            renderSessions();
+            renderDelegates();
+            renderInventory();
+            renderEquipment();
+            renderQuotePreview();
+        }
+
+        function bindStaticEvents() {
+            document.getElementById('studioTitle')?.addEventListener('click', goHome);
+            document.getElementById('btnBackHome')?.addEventListener('click', goHome);
+            document.querySelectorAll('[data-go-home]').forEach(btn => btn.addEventListener('click', goHome));
+            document.querySelectorAll('[data-section]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const sec = btn.getAttribute('data-section');
+                    if (sec) openSection(sec);
+                });
+            });
+
+            document.getElementById('poClientType')?.addEventListener('change', togglePoDelegate);
+            document.getElementById('poItemSelect')?.addEventListener('change', onPoItemSelectChange);
+            document.getElementById('btnAddPoItem')?.addEventListener('click', addPoItem);
+            document.getElementById('poDiscount')?.addEventListener('input', calcPoRemaining);
+            document.getElementById('poPaid')?.addEventListener('input', calcPoRemaining);
+            document.getElementById('searchPo')?.addEventListener('input', renderPrintOrders);
+            document.querySelectorAll('#formPrintOrder button[type="submit"]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    autoPrintFlag = btn.getAttribute('data-auto-print') === 'true';
+                });
+            });
+            document.getElementById('formPrintOrder')?.addEventListener('submit', savePrintOrder);
+
+            document.getElementById('sesPkgSelect')?.addEventListener('change', onSesPkgSelectChange);
+            document.getElementById('btnAddSessionPkg')?.addEventListener('click', addSessionPkgItem);
+            document.getElementById('sesDiscount')?.addEventListener('input', calcSesRemaining);
+            document.getElementById('sesAdvance')?.addEventListener('input', calcSesRemaining);
+            document.querySelectorAll('#formSession button[type="submit"]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    autoPrintFlag = btn.getAttribute('data-auto-print') === 'true';
+                });
+            });
+            document.getElementById('formSession')?.addEventListener('submit', saveSession);
+
+            document.getElementById('qTargetType')?.addEventListener('change', toggleQuoteTarget);
+            document.getElementById('qClientName')?.addEventListener('input', renderQuotePreview);
+            document.getElementById('qDelegateSelect')?.addEventListener('change', renderQuotePreview);
+            document.getElementById('qDiscount')?.addEventListener('input', renderQuotePreview);
+            document.getElementById('qItemDesc')?.addEventListener('change', autoFillQuotePrice);
+            document.getElementById('btnAddQuoteItem')?.addEventListener('click', addQuoteItem);
+            document.getElementById('btnPrintQuote')?.addEventListener('click', printQuote);
+
+            document.getElementById('formAddDelegate')?.addEventListener('submit', addDelegate);
+            document.getElementById('formDelegateTx')?.addEventListener('submit', saveDelegateTransaction);
+            document.getElementById('btnCloseDelegateModal')?.addEventListener('click', closeDelegateModal);
+            document.getElementById('btnCancelDelegateTx')?.addEventListener('click', closeDelegateModal);
+
+            document.getElementById('formInventory')?.addEventListener('submit', saveInventoryItem);
+            document.getElementById('formEquipment')?.addEventListener('submit', saveEquipmentLog);
+
+            document.getElementById('btnPrintReceiptA5')?.addEventListener('click', () => executeReceiptPrint('a5'));
+            document.getElementById('btnPrintReceiptThermal')?.addEventListener('click', () => executeReceiptPrint('thermal'));
+            document.getElementById('btnCloseReceiptModal')?.addEventListener('click', closeReceiptModal);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            bindStaticEvents();
+            loadDB();
+            populateSessionPackageDropdown();
+            onSesPkgSelectChange();
+            refreshAllUI();
+            initFirebaseSync();
+        });
+    </script>
+</body>
+</html>
