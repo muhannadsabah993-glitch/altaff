@@ -294,17 +294,38 @@
                                 <option value="مندوب">مندوب</option>
                             </select>
                         </div>
-                        <div id="poClientNameBox">
-                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اسم الزبون</label>
-                            <input type="text" id="poClientName" required placeholder="اكتب اسم الزبون..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
-                        </div>
+
                         <div id="poDelegateSelectBox" class="hidden">
                             <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اختر المندوب</label>
                             <select id="poDelegateSelect" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-pink-300"></select>
                         </div>
+
+                        <div id="poClientNameBox">
+                            <label id="poClientNameLabel" class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اسم الزبون</label>
+                            <input type="text" id="poClientName" required placeholder="اكتب اسم الزبون..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+
                         <div>
                             <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">رقم الهاتف</label>
                             <input type="text" id="poPhone" placeholder="07XXXXXXXXX" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                    </div>
+
+                    <!-- شريط مخفي بناءً على طلب إخفاء سعر المندوب وسعر الزبون والأرباح التلقائية -->
+                    <div id="poDelegateProfitBanner" class="hidden bg-[#18060f] border-2 border-fuchsia-500/35 rounded-3xl p-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center font-bold">
+                            <div class="bg-pink-950/45 border border-pink-500/20 rounded-2xl p-3">
+                                <div class="text-xs text-pink-200/80 mb-1">سعر المندوب للمادة الحالية</div>
+                                <div id="poBannerDelegatePrice" class="text-lg font-black text-pink-300">0 د.ع</div>
+                            </div>
+                            <div class="bg-pink-950/45 border border-pink-500/20 rounded-2xl p-3">
+                                <div class="text-xs text-rose-200/80 mb-1">سعر الزبون (يظهر بالوصل)</div>
+                                <div id="poBannerClientPrice" class="text-lg font-black text-rose-300">0 د.ع</div>
+                            </div>
+                            <div class="bg-fuchsia-950/50 border border-fuchsia-400/30 rounded-2xl p-3">
+                                <div class="text-xs text-fuchsia-200/80 mb-1">الربح التلقائي للزبون</div>
+                                <div id="poBannerItemProfit" class="text-lg font-black text-fuchsia-300">0 د.ع</div>
+                            </div>
                         </div>
                     </div>
 
@@ -323,7 +344,7 @@
                                 <input type="number" id="poItemQty" value="1" min="1" class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold text-center">
                             </div>
                             <div class="md:col-span-3">
-                                <label class="block text-pink-200 text-xs sm:text-sm font-bold mb-1">سعر المفرد (د.ع)</label>
+                                <label id="poItemPriceLabel" class="block text-pink-200 text-xs sm:text-sm font-bold mb-1">سعر المفرد (د.ع)</label>
                                 <input type="number" id="poItemPrice" value="0" min="0" class="dark-pink-input w-full border rounded-2xl px-3 py-2.5 text-sm sm:text-base font-bold text-pink-300">
                             </div>
                             <div class="sm:col-span-2 md:col-span-2">
@@ -334,7 +355,7 @@
                         </div>
 
                         <div class="overflow-x-auto border border-pink-500/25 rounded-2xl">
-                            <table class="w-full min-w-[540px] text-right border-collapse">
+                            <table class="w-full min-w-[620px] text-right border-collapse">
                                 <thead>
                                     <tr class="bg-pink-950/90 text-pink-200 text-xs sm:text-sm">
                                         <th class="p-3">#</th>
@@ -342,6 +363,7 @@
                                         <th class="p-3 text-center">الكمية</th>
                                         <th class="p-3 text-center">سعر المفرد</th>
                                         <th class="p-3 text-center">الإجمالي</th>
+                                        <th id="poThProfit" class="p-3 text-center hidden">الربح التلقائي</th>
                                         <th class="p-3 text-center">حذف</th>
                                     </tr>
                                 </thead>
@@ -374,11 +396,15 @@
                             <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">المتبقي (د.ع)</label>
                             <input type="text" id="poRemaining" readonly value="0 د.ع" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-black text-rose-300">
                         </div>
+                        <div id="poAutoProfitBox" class="hidden">
+                            <label class="block text-fuchsia-200 font-bold mb-1.5 text-sm sm:text-base">إجمالي الأرباح المحولة للزبون</label>
+                            <input type="text" id="poAutoProfitDisplay" readonly value="0 د.ع" class="dark-pink-input w-full border border-fuchsia-400/40 rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-black text-fuchsia-300">
+                        </div>
                         <div>
                             <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">موعد التسليم</label>
                             <input type="date" id="poDeliveryDate" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
                         </div>
-                        <div class="sm:col-span-2">
+                        <div id="poNotesCol" class="sm:col-span-2 md:col-span-2">
                             <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">ملاحظات إضافية</label>
                             <input type="text" id="poNotes" placeholder="أي ملاحظات خاصة بالتصميم أو الاستلام..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
                         </div>
@@ -401,12 +427,12 @@
                     <input type="text" id="searchPo" placeholder="🔍 بحث بالاسم أو التفاصيل..." class="dark-pink-input border rounded-2xl px-4 py-2 text-sm sm:text-base font-bold w-full sm:w-72">
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="w-full min-w-[680px] text-right border-collapse">
+                    <table class="w-full min-w-[740px] text-right border-collapse">
                         <thead>
                             <tr class="bg-pink-950/90 text-pink-300 text-xs sm:text-sm">
                                 <th class="p-3 rounded-tr-2xl">#</th>
                                 <th class="p-3">النوع</th>
-                                <th class="p-3">الاسم</th>
+                                <th class="p-3">الاسم / المندوب والزبون</th>
                                 <th class="p-3">المواد المطلوبة</th>
                                 <th class="p-3">الخصم</th>
                                 <th class="p-3">الكلي</th>
@@ -418,6 +444,17 @@
                         <tbody id="tablePrintOrders" class="divide-y divide-pink-500/15 text-sm sm:text-base font-bold"></tbody>
                     </table>
                 </div>
+            </div>
+
+            <!-- صفحة / سجل حسابات وأرباح الزبائن (مخفية بناءً على طلب الإلغاء) -->
+            <div class="hidden dark-pink-surface border-2 border-fuchsia-400/35 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                    <h3 class="text-lg sm:text-xl font-black text-fuchsia-300 flex items-center gap-2">
+                        <span>👤</span> صفحة الزبون (الأرباح المحولة تلقائياً من طلبات المندوبين)
+                    </h3>
+                    <input type="text" id="searchClientProfits" placeholder="🔍 بحث باسم الزبون أو المندوب..." class="dark-pink-input border rounded-2xl px-4 py-2 text-sm sm:text-base font-bold w-full sm:w-72">
+                </div>
+                <div id="clientProfitsPageContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
         </section>
 
@@ -689,21 +726,26 @@
                 </div>
 
                 <form id="formInventory" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
                             <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">اسم المادة / المنتج</label>
                             <input type="text" id="invName" required placeholder="مثال: ورق طباعة 13x18، ألبوم جلد..." class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
                         </div>
                         <div>
                             <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">الكمية المتوفرة</label>
-                            <input type="number" id="invQty" required min="0" placeholder="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                            <input type="number" id="invQty" required min="0" value="1" placeholder="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">السعر الإجمالي للكمية (د.ع)</label>
+                            <input type="number" id="invTotalBatchPrice" min="0" value="0" placeholder="أدخل السعر ليظهر سعر الكلفة..." class="dark-pink-input w-full border border-fuchsia-400/40 rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-fuchsia-200">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">سعر التكلفة (د.ع)</label>
-                            <input type="number" id="invCostPrice" required min="0" placeholder="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-bold text-fuchsia-300">
+                            <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">سعر الكلفة للقطعة (د.ع)</label>
+                            <input type="number" id="invCostPrice" required min="0" placeholder="0" class="dark-pink-input w-full border rounded-2xl px-4 py-2.5 sm:py-3 text-base sm:text-lg font-black text-fuchsia-300">
+                            <p id="invCostHint" class="text-xs text-fuchsia-200/80 font-bold mt-1">يُحسب تلقائياً عند إدخال الكمية والسعر (السعر ÷ الكمية)</p>
                         </div>
                         <div>
                             <label class="block text-pink-200 font-bold mb-1.5 text-sm sm:text-base">سعر المندوب (د.ع)</label>
@@ -732,7 +774,7 @@
                                 <th class="p-3 rounded-tr-2xl">#</th>
                                 <th class="p-3">اسم المادة</th>
                                 <th class="p-3">الكمية المتوفرة</th>
-                                <th class="p-3">سعر التكلفة</th>
+                                <th class="p-3">سعر الكلفة</th>
                                 <th class="p-3">سعر المندوب</th>
                                 <th class="p-3">سعر الزبون</th>
                                 <th class="p-3">الحالة</th>
@@ -911,7 +953,8 @@
             sessions: [],
             delegates: [],
             inventory: [],
-            equipment: []
+            equipment: [],
+            clientAccounts: []
         };
 
         const DEFAULT_SESSION_PACKAGES = [
@@ -968,7 +1011,8 @@
                     transactions: Array.isArray(del.transactions) ? del.transactions : []
                 })) : [],
                 inventory: Array.isArray(d.inventory) ? d.inventory : [],
-                equipment: Array.isArray(d.equipment) ? d.equipment : []
+                equipment: Array.isArray(d.equipment) ? d.equipment : [],
+                clientAccounts: Array.isArray(d.clientAccounts) ? d.clientAccounts : []
             };
         }
 
@@ -1001,7 +1045,8 @@
                 ],
                 printOrders: [],
                 sessions: [],
-                equipment: []
+                equipment: [],
+                clientAccounts: []
             };
         }
 
@@ -1048,6 +1093,33 @@
 
         function formatMoney(num) {
             return Number(num || 0).toLocaleString('en-US') + ' د.ع';
+        }
+
+        // حساب سعر الكلفة تلقائياً عند إدخال الكمية والسعر في المخزن
+        function calculateInventoryCostFromBatch() {
+            const qtyInput = document.getElementById('invQty');
+            const totalPriceInput = document.getElementById('invTotalBatchPrice');
+            const costInput = document.getElementById('invCostPrice');
+            const hintEl = document.getElementById('invCostHint');
+            if (!qtyInput || !totalPriceInput || !costInput) return;
+
+            const qty = Number(qtyInput.value) || 0;
+            const totalPrice = Number(totalPriceInput.value) || 0;
+
+            if (totalPrice > 0 && qty > 0) {
+                const unitCost = Math.round(totalPrice / qty);
+                costInput.value = unitCost;
+                if (hintEl) {
+                    hintEl.textContent = `سعر الكلفة: ${unitCost.toLocaleString()} د.ع للقطعة (إجمالي السعر ${totalPrice.toLocaleString()} ÷ الكمية ${qty})`;
+                }
+            } else {
+                if (totalPrice === 0 && qty > 0 && Number(totalPriceInput.dataset.touched || '0') === 1) {
+                    costInput.value = 0;
+                }
+                if (hintEl) {
+                    hintEl.textContent = 'يُحسب تلقائياً عند إدخال الكمية والسعر (السعر ÷ الكمية)';
+                }
+            }
         }
 
         function populateQuickPriceSelect() {
@@ -1148,8 +1220,10 @@
                 populateQuickPriceSelect();
             }
             if (sectionId === 'printOrders') {
+                togglePoDelegate();
                 populatePoInventoryDropdown();
                 onPoItemSelectChange();
+                renderClientProfitsPage();
             }
             if (sectionId === 'sessions') {
                 populateSessionPackageDropdown();
@@ -1185,6 +1259,7 @@
             if (availableItems.length === 0) {
                 select.innerHTML = `<option value="">${db.inventory.length === 0 ? 'لا توجد مواد في المخزن حالياً' : 'تمت إضافة جميع المواد المتوفرة للطلب'}</option>`;
                 document.getElementById('poItemPrice').value = 0;
+                updatePoDelegateLiveBanner();
                 return;
             }
 
@@ -1192,6 +1267,11 @@
                 select.innerHTML += `<option value="${item.id}">${item.name} (المتوفر: ${item.qty})</option>`;
             });
             onPoItemSelectChange();
+        }
+
+        function updatePoDelegateLiveBanner() {
+            const banner = document.getElementById('poDelegateProfitBanner');
+            if (banner) banner.classList.add('hidden');
         }
 
         function onPoItemSelectChange() {
@@ -1202,28 +1282,54 @@
 
             const item = db.inventory.find(i => i.id === invSelect.value);
             if (item) {
-                priceInput.value = typeSelect.value === 'مندوب' ? item.delegatePrice : item.clientPrice;
+                // عند اختيار مندوب يظهر سعر الزبون كسعر افتراضي للوصل ويُحسب الفرق مع سعر المندوب كربح تلقائي للزبون
+                priceInput.value = item.clientPrice;
             } else {
                 priceInput.value = 0;
             }
+            updatePoDelegateLiveBanner();
         }
 
         function togglePoDelegate() {
             const type = document.getElementById('poClientType').value;
             const nameBox = document.getElementById('poClientNameBox');
-            const delBox = document.getElementById('poDelegateSelectBox');
+            const nameLabel = document.getElementById('poClientNameLabel');
             const nameInput = document.getElementById('poClientName');
+            const delBox = document.getElementById('poDelegateSelectBox');
+            const profitTh = document.getElementById('poThProfit');
+            const autoProfitBox = document.getElementById('poAutoProfitBox');
+            const notesCol = document.getElementById('poNotesCol');
+            const itemPriceLabel = document.getElementById('poItemPriceLabel');
 
             if (type === 'مندوب') {
-                nameBox.classList.add('hidden');
                 delBox.classList.remove('hidden');
-                nameInput.removeAttribute('required');
-            } else {
                 nameBox.classList.remove('hidden');
+                if (nameLabel) nameLabel.textContent = 'اسم الزبون';
+                if (nameInput) {
+                    nameInput.placeholder = 'اكتب اسم الزبون...';
+                    nameInput.setAttribute('required', 'true');
+                }
+                if (itemPriceLabel) itemPriceLabel.textContent = 'سعر المفرد (د.ع)';
+                profitTh?.classList.add('hidden');
+                autoProfitBox?.classList.add('hidden');
+                notesCol?.classList.remove('md:col-span-1');
+                notesCol?.classList.add('md:col-span-2');
+            } else {
                 delBox.classList.add('hidden');
-                nameInput.setAttribute('required', 'true');
+                nameBox.classList.remove('hidden');
+                if (nameLabel) nameLabel.textContent = 'اسم الزبون';
+                if (nameInput) {
+                    nameInput.placeholder = 'اكتب اسم الزبون...';
+                    nameInput.setAttribute('required', 'true');
+                }
+                if (itemPriceLabel) itemPriceLabel.textContent = 'سعر المفرد (د.ع)';
+                profitTh?.classList.add('hidden');
+                autoProfitBox?.classList.add('hidden');
+                notesCol?.classList.remove('md:col-span-1');
+                notesCol?.classList.add('md:col-span-2');
             }
             onPoItemSelectChange();
+            renderCurrentPoItems();
         }
 
         function addPoItem() {
@@ -1231,15 +1337,20 @@
             const item = db.inventory.find(i => i.id === invId);
             if (!item) return alert('يرجى اختيار مادة من القائمة أولاً!');
 
+            const type = document.getElementById('poClientType').value;
             const qty = Number(document.getElementById('poItemQty').value) || 1;
-            const price = Number(document.getElementById('poItemPrice').value) || 0;
+            const clientUnitPrice = Number(document.getElementById('poItemPrice').value) || 0;
+            const delegateUnitPrice = Number(item.delegatePrice) || 0;
+            const autoProfit = type === 'مندوب' ? Math.max(0, (clientUnitPrice - delegateUnitPrice) * qty) : 0;
 
             currentPoItems.push({
                 invId: item.id,
                 name: item.name,
                 qty: qty,
-                price: price,
-                total: qty * price
+                price: clientUnitPrice,
+                delegateUnitPrice: delegateUnitPrice,
+                autoProfit: autoProfit,
+                total: qty * clientUnitPrice
             });
 
             document.getElementById('poItemQty').value = 1;
@@ -1256,18 +1367,24 @@
         function renderCurrentPoItems() {
             const tbody = document.getElementById('poCurrentItemsTable');
             if (!tbody) return;
+            const isDelegateOrder = false;
+            const colSpanEmpty = 6;
             tbody.innerHTML = '';
 
             if (currentPoItems.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-pink-300/50">لم يتم إضافة أي مادة بعد.. اختر مادة من القائمة أعلاه واضغط (إضافة مادة)</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${colSpanEmpty}" class="p-4 text-center text-pink-300/50">لم يتم إضافة أي مادة بعد.. اختر مادة من القائمة أعلاه واضغط (إضافة مادة)</td></tr>`;
                 document.getElementById('poSubtotal').value = 0;
+                const autoProfitEl = document.getElementById('poAutoProfitDisplay');
+                if (autoProfitEl) autoProfitEl.value = formatMoney(0);
                 calcPoRemaining();
                 return;
             }
 
             let subtotal = 0;
+            let totalAutoProfit = 0;
             currentPoItems.forEach((item, idx) => {
                 subtotal += item.total;
+
                 tbody.innerHTML += `
                     <tr class="hover:bg-pink-950/40">
                         <td class="p-3 text-pink-400">${idx + 1}</td>
@@ -1287,6 +1404,8 @@
             });
 
             document.getElementById('poSubtotal').value = subtotal;
+            const autoProfitEl = document.getElementById('poAutoProfitDisplay');
+            if (autoProfitEl) autoProfitEl.value = formatMoney(totalAutoProfit);
             calcPoRemaining();
         }
 
@@ -1300,6 +1419,31 @@
             document.getElementById('poRemaining').value = formatMoney(total - paid);
         }
 
+        function recordClientAutoProfit(clientName, delegateName, orderId, profitAmount, dateStr, summaryText) {
+            if (!clientName || profitAmount <= 0) return;
+            if (!Array.isArray(db.clientAccounts)) db.clientAccounts = [];
+
+            const normalizedName = clientName.trim();
+            let account = db.clientAccounts.find(c => (c.name || '').trim() === normalizedName);
+            if (!account) {
+                account = {
+                    id: 'cli_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    name: normalizedName,
+                    entries: []
+                };
+                db.clientAccounts.unshift(account);
+            }
+
+            account.entries.unshift({
+                id: 'cprofit_' + Date.now(),
+                date: dateStr,
+                orderId: orderId,
+                delegateName: delegateName,
+                profit: profitAmount,
+                notes: `${summaryText} (عن طريق المندوب: ${delegateName})`
+            });
+        }
+
         function savePrintOrder(e) {
             e.preventDefault();
             if (currentPoItems.length === 0) {
@@ -1307,14 +1451,18 @@
             }
 
             const type = document.getElementById('poClientType').value;
-            let clientName = document.getElementById('poClientName').value;
+            const rawClientName = (document.getElementById('poClientName').value || '').trim();
+            let clientName = rawClientName;
             let delegateId = null;
+            let delegateName = '';
 
             if (type === 'مندوب') {
                 delegateId = document.getElementById('poDelegateSelect').value;
                 const del = db.delegates.find(d => d.id === delegateId);
                 if (!del) return alert('يرجى إضافة مندوب أولاً من قسم المندوبين!');
-                clientName = del.name;
+                if (!rawClientName) return alert('يرجى كتابة اسم الزبون ليظهر في الوصل وتُرسل له الأرباح تلقائياً!');
+                delegateName = del.name;
+                clientName = rawClientName;
             }
 
             const subtotal = Number(document.getElementById('poSubtotal').value) || 0;
@@ -1324,14 +1472,24 @@
             const remaining = total - paid;
             const summaryText = currentPoItems.map(i => `${i.name} (${i.qty})`).join(' + ');
 
+            const totalClientProfit = 0;
+
             const order = {
                 id: 'PO-' + Date.now().toString().slice(-5),
                 date: new Date().toLocaleDateString('ar-IQ'),
                 clientType: type,
                 clientName,
                 delegateId,
+                delegateName,
+                clientProfit: totalClientProfit,
                 phone: document.getElementById('poPhone').value,
-                items: [...currentPoItems],
+                items: currentPoItems.map(i => ({
+                    invId: i.invId,
+                    name: i.name,
+                    qty: i.qty,
+                    price: i.price,
+                    total: i.total
+                })),
                 details: summaryText,
                 subtotal,
                 discount,
@@ -1351,18 +1509,21 @@
 
             db.printOrders.unshift(order);
 
-            if (type === 'مندوب' && delegateId) {
-                const del = db.delegates.find(d => d.id === delegateId);
-                if (del) {
-                    del.transactions.unshift({
-                        id: 'tx_' + Date.now(),
-                        date: order.date,
-                        type: 'طلب طباعة صور / ألبوم',
-                        amount: remaining,
-                        profit: 0,
-                        status: remaining === 0 ? 'تم التسديد بالكامل' : (paid > 0 ? 'تسديد جزئي' : 'آجل / بالذمة'),
-                        notes: `وصل ${order.id}: ${summaryText} (الصافي: ${total.toLocaleString()} - الواصل: ${paid.toLocaleString()})`
-                    });
+            if (type === 'مندوب') {
+
+                if (delegateId) {
+                    const del = db.delegates.find(d => d.id === delegateId);
+                    if (del) {
+                        del.transactions.unshift({
+                            id: 'tx_' + Date.now(),
+                            date: order.date,
+                            type: 'طلب طباعة صور / ألبوم',
+                            amount: remaining,
+                            profit: 0,
+                            status: remaining === 0 ? 'تم التسديد بالكامل' : (paid > 0 ? 'تسديد جزئي' : 'آجل / بالذمة'),
+                            notes: `وصل ${order.id} • الزبون: ${clientName}: ${summaryText} (الواصل: ${paid.toLocaleString()})`
+                        });
+                    }
                 }
             }
 
@@ -1387,13 +1548,22 @@
             tbody.innerHTML = '';
 
             db.printOrders
-                .filter(o => o.clientName.toLowerCase().includes(q) || o.details.toLowerCase().includes(q) || o.id.toLowerCase().includes(q))
+                .filter(o =>
+                    o.clientName.toLowerCase().includes(q) ||
+                    (o.delegateName || '').toLowerCase().includes(q) ||
+                    o.details.toLowerCase().includes(q) ||
+                    o.id.toLowerCase().includes(q)
+                )
                 .forEach(o => {
+                    const partyDisplay = o.clientType === 'مندوب' && o.delegateName
+                        ? `${o.clientName}<br><span class="text-xs text-fuchsia-300">المندوب: ${o.delegateName}</span>`
+                        : o.clientName;
+
                     tbody.innerHTML += `
                         <tr class="hover:bg-pink-950/35 transition">
                             <td class="p-3 text-pink-300 font-black">${o.id}</td>
                             <td class="p-3"><span class="px-2.5 py-1 rounded-xl text-xs sm:text-sm ${o.clientType === 'مندوب' ? 'bg-fuchsia-900/70 text-fuchsia-200' : 'bg-pink-900/70 text-pink-200'}">${o.clientType}</span></td>
-                            <td class="p-3 text-pink-100">${o.clientName}</td>
+                            <td class="p-3 text-pink-100">${partyDisplay}</td>
                             <td class="p-3 text-pink-200/80">${o.details}</td>
                             <td class="p-3 text-rose-300">${formatMoney(o.discount)}</td>
                             <td class="p-3 text-pink-200">${formatMoney(o.total)}</td>
@@ -1408,6 +1578,72 @@
                 });
 
             bindDynamicRowActions(tbody);
+        }
+
+        function renderClientProfitsPage() {
+            const container = document.getElementById('clientProfitsPageContainer');
+            if (!container) return;
+            const q = (document.getElementById('searchClientProfits')?.value || '').trim().toLowerCase();
+
+            const accounts = Array.isArray(db.clientAccounts) ? db.clientAccounts : [];
+            const filtered = accounts.filter(acc => {
+                if (!q) return true;
+                const nameMatch = (acc.name || '').toLowerCase().includes(q);
+                const entryMatch = (acc.entries || []).some(e =>
+                    (e.delegateName || '').toLowerCase().includes(q) ||
+                    (e.notes || '').toLowerCase().includes(q)
+                );
+                return nameMatch || entryMatch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="md:col-span-2 bg-[#18060f] border border-pink-500/20 rounded-2xl p-5 text-center text-pink-300/60 font-bold">
+                        لا توجد أرباح محولة للزبائن حتى الآن. عند حجز طلب طباعة باختيار «مندوب» وتحديد اسم الزبون سيتم إرسال الأرباح تلقائياً هنا.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(acc => {
+                const entries = Array.isArray(acc.entries) ? acc.entries : [];
+                const totalProfit = entries.reduce((sum, e) => sum + (Number(e.profit) || 0), 0);
+                const rowsHtml = entries.map(entry => `
+                    <tr class="border-t border-pink-500/15 text-xs sm:text-sm">
+                        <td class="p-2.5 text-pink-300/75">${entry.date}</td>
+                        <td class="p-2.5 text-pink-100">${entry.notes}<br><span class="text-xs text-fuchsia-300">وصل: ${entry.orderId}</span></td>
+                        <td class="p-2.5 font-black text-fuchsia-300">${formatMoney(entry.profit)}</td>
+                    </tr>
+                `).join('');
+
+                return `
+                    <div class="bg-[#18060f] border border-fuchsia-500/30 rounded-3xl p-4 sm:p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-pink-500/20 pb-3 mb-3">
+                                <div>
+                                    <h4 class="text-lg sm:text-xl font-black text-pink-100">👤 ${acc.name}</h4>
+                                    <p class="text-xs text-pink-300/70 font-bold mt-0.5">عدد عمليات الأرباح: ${entries.length}</p>
+                                </div>
+                                <span class="bg-fuchsia-950/90 text-fuchsia-200 border border-fuchsia-400/35 px-3 py-1 rounded-2xl text-sm font-black">
+                                    إجمالي الأرباح: ${formatMoney(totalProfit)}
+                                </span>
+                            </div>
+                            <div class="max-h-52 overflow-y-auto overflow-x-auto border border-pink-500/20 rounded-2xl">
+                                <table class="w-full min-w-[380px] text-right">
+                                    <thead class="bg-pink-950/90 text-pink-200 text-xs">
+                                        <tr>
+                                            <th class="p-2">التاريخ</th>
+                                            <th class="p-2">التفاصيل والمندوب</th>
+                                            <th class="p-2">الربح</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>${rowsHtml}</tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function populateSessionPackageDropdown() {
@@ -1590,21 +1826,27 @@
             if (sourceType === 'print') {
                 const o = db.printOrders.find(x => x.id === id);
                 if (!o) return;
+                // في الوصل تظهر أسعار الزبون فقط دون أسعار المندوب
                 const rows = (o.items && o.items.length > 0)
                     ? o.items.map(i => ({ desc: i.name, qty: i.qty, total: i.total }))
                     : [{ desc: o.details, qty: 1, total: o.subtotal || o.total }];
+
+                const delegateInfo = (o.clientType === 'مندوب' && o.delegateName)
+                    ? `<div>اسم المندوب: <span class="font-black text-xs">${o.delegateName}</span></div>`
+                    : '';
 
                 contentBox.innerHTML = buildReceiptHTML({
                     voucherNo: o.id,
                     printDate: new Date().toLocaleDateString('ar-IQ'),
                     clientName: o.clientName,
+                    delegateLine: delegateInfo,
                     rows: rows,
                     subtotal: o.subtotal || o.total,
                     discount: o.discount || 0,
                     total: o.total,
                     paid: o.paid,
                     remaining: o.remaining,
-                    extraLine: `${o.clientType === 'مندوب' ? 'مندوب' : 'زبون'} • هاتف: ${o.phone || '-'} • التسليم: ${o.deliveryDate}`,
+                    extraLine: `هاتف: ${o.phone || '-'} • التسليم: ${o.deliveryDate}`,
                     notes: o.notes
                 });
             } else {
@@ -1664,6 +1906,7 @@
 
                         <div class="flex flex-wrap justify-between items-center gap-1.5 mb-1.5 text-[11px] font-bold bg-gray-50 px-2 py-1 border border-black">
                             <div>اسم الزبون: <span class="font-black text-xs">${data.clientName}</span></div>
+                            ${data.delegateLine || ''}
                             <div>تاريخ الطباعة: <span class="font-black">${data.printDate}</span></div>
                         </div>
 
@@ -2101,6 +2344,7 @@
 
         function saveInventoryItem(e) {
             e.preventDefault();
+            calculateInventoryCostFromBatch();
             db.inventory.unshift({
                 id: 'inv_' + Date.now(),
                 name: document.getElementById('invName').value,
@@ -2111,6 +2355,9 @@
             });
             saveDB();
             e.target.reset();
+            document.getElementById('invQty').value = 1;
+            document.getElementById('invTotalBatchPrice').value = 0;
+            calculateInventoryCostFromBatch();
         }
 
         function updateInvQty(id, delta) {
@@ -2245,6 +2492,7 @@
 
         function refreshAllUI() {
             renderPrintOrders();
+            renderClientProfitsPage();
             renderSessions();
             renderDelegates();
             renderInventory();
@@ -2269,10 +2517,19 @@
 
             document.getElementById('poClientType')?.addEventListener('change', togglePoDelegate);
             document.getElementById('poItemSelect')?.addEventListener('change', onPoItemSelectChange);
+            document.getElementById('poItemQty')?.addEventListener('input', () => {
+                updatePoDelegateLiveBanner();
+                renderCurrentPoItems();
+            });
+            document.getElementById('poItemPrice')?.addEventListener('input', () => {
+                updatePoDelegateLiveBanner();
+                renderCurrentPoItems();
+            });
             document.getElementById('btnAddPoItem')?.addEventListener('click', addPoItem);
             document.getElementById('poDiscount')?.addEventListener('input', calcPoRemaining);
             document.getElementById('poPaid')?.addEventListener('input', calcPoRemaining);
             document.getElementById('searchPo')?.addEventListener('input', renderPrintOrders);
+            document.getElementById('searchClientProfits')?.addEventListener('input', renderClientProfitsPage);
             document.querySelectorAll('#formPrintOrder button[type="submit"]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     autoPrintFlag = btn.getAttribute('data-auto-print') === 'true';
@@ -2304,6 +2561,15 @@
             document.getElementById('btnCloseDelegateModal')?.addEventListener('click', closeDelegateModal);
             document.getElementById('btnCancelDelegateTx')?.addEventListener('click', closeDelegateModal);
 
+            document.getElementById('invQty')?.addEventListener('input', () => {
+                const tp = document.getElementById('invTotalBatchPrice');
+                if (tp) tp.dataset.touched = '1';
+                calculateInventoryCostFromBatch();
+            });
+            document.getElementById('invTotalBatchPrice')?.addEventListener('input', (ev) => {
+                ev.target.dataset.touched = '1';
+                calculateInventoryCostFromBatch();
+            });
             document.getElementById('formInventory')?.addEventListener('submit', saveInventoryItem);
             document.getElementById('formEquipment')?.addEventListener('submit', saveEquipmentLog);
 
@@ -2315,6 +2581,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             bindStaticEvents();
             loadDB();
+            calculateInventoryCostFromBatch();
             populateSessionPackageDropdown();
             onSesPkgSelectChange();
             refreshAllUI();
