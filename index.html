@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ستوديو الطف - نظام الإدارة (واجهة iOS)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #fff1f6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* خلفية داكنة مستوحاة من iOS */
+        .ios-wallpaper {
+            background-color: #12060c;
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(236, 72, 153, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(190, 24, 93, 0.26) 0%, transparent 50%),
+                radial-gradient(circle at 50% 90%, rgba(131, 24, 67, 0.32) 0%, transparent 55%);
+            background-attachment: fixed;
+        }
+
+        /* أزرار التطبيقات بنمط iOS */
+        .ios-app-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 24px;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            background: transparent;
+            border: none;
+        }
+        .ios-app-tile:hover { transform: translateY(-4px); }
+        .ios-app-tile:active { transform: scale(0.94); }
+
+        .ios-app-icon {
+            position: relative;
+            width: 78px;
+            height: 78px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.35rem;
+            box-shadow:
+                0 14px 28px -10px rgba(0, 0, 0, 0.65),
+                inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .ios-app-icon {
+                width: 92px;
+                height: 92px;
+                border-radius: 25px;
+                font-size: 2.75rem;
+            }
+        }
+        .ios-app-icon::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(165deg, rgba(255,255,255,0.22) 0%, transparent 48%);
+            pointer-events: none;
+        }
+
+        .ios-app-label {
+            font-size: 0.9rem;
+            font-weight: 900;
+            color: #fff1f6;
+            text-align: center;
+            line-height: 1.25;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+            max-width: 112px;
+        }
+        @media (min-width: 768px) {
+            .ios-app-label { font-size: 1rem; }
+        }
+
+        /* شريط Dock السفلي العائم */
+        .ios-dock {
+            background: rgba(36, 10, 24, 0.68);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(244, 114, 182, 0.25);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+        }
+
+        /* بطاقات الأقسام الفرعية */
+        .glass-panel {
+            background: rgba(24, 8, 16, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(244, 114, 182, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* تنسيق الطباعة (A5 / حراري) نص أسود على خلفية بيضاء */
+        @media print {
+            body, .ios-wallpaper {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+                color: #000000 !important;
+                background: #ffffff !important;
+            }
+        }
+        .print-only { display: none; }
+    </style>
+</head>
+<body class="ios-wallpaper flex flex-col justify-between min-h-screen">
+
+    <!-- الشريط العلوي -->
+    <header class="no-print w-full px-5 pt-5 pb-3 flex items-center justify-between max-w-5xl mx-auto">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-700 flex items-center justify-center text-2xl shadow-lg border border-white/20">
+                📸
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">ستوديو الطف</h1>
+                <p class="text-xs font-bold text-pink-200/80" id="liveClock">--:--</p>
+            </div>
+        </div>
+        <button type="button" id="backHomeBtn" data-go-home class="hidden px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-black transition flex items-center gap-2">
+            <span>🏠</span>
+            <span>الرئيسية</span>
+        </button>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 flex flex-col w-full max-w-5xl mx-auto px-4 py-4">
+
+        <!-- الشاشة الرئيسية بنمط iOS -->
+        <section id="home-dashboard" class="w-full my-auto pb-28">
+            <div class="max-w-4xl mx-auto grid grid-cols-3 sm:grid-cols-4 gap-y-8 gap-x-4 sm:gap-x-8 justify-items-center">
+
+                <button type="button" data-section="priceLookup" class="ios-app-tile">
+                    <div class="ios-app-icon bg-gradient-to-br from-pink-500 via-rose-500 to-fuchsia-700">🏷️</div>
+                    <span class="ios-app-label">عرض السعر</span>
+                </button>
+
+                <button type="button" data-section="printOrders" class="ios-app-tile">
+                    <div class="ios-app-icon bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-700">🖼️</div>
+                    <span class="ios-app-label">حجز طباعة صور</span>
+                </button>
+
+                <button type="button" data-section="sessions" class="ios-app-tile">
+                    <div class="ios-app-icon bg-gradient-to-br from-rose-400 via-pink-600 to-purple-800">💍</div>
+                    <span class="ios-app-label">حجز جلسة تصوير</span>
+                </button>
+
+                <button type="button" data-section="quotes" class="ios-app-tile">
+                    <div class="ios-app-icon bg-gradient-to-br from-fuchsia-400 via-purple-600 to-violet-800">📄</div>
+                    <span class="ios-app-label">عرض الأسعار</span>
+                </button>
+
+                <button type="button" data-section="delegates" class="ios-app-tile">
+                    <div class="ios-app-icon bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600">🤝</div>
+                    <span class="ios-app-label">المندوبين</span>
+                </button>
+
+                <button type="button" data-section="inventory" class="ios-app-tile">
+                    <div class="ios-app-icon bg-gradient-to-br from-emerald-400 via-teal-600 to-cyan-800">📦</div>
+                    <span class="ios-app-label">المخزن</span>
+                </button>
+
+                <button type="button" data-section="equipment" class="ios-app-tile">
+                    <div class="ios-app-icon bg-gradient-to-br from-red-500 via-rose-600 to-pink-800">🎥</div>
+                    <span class="ios-app-label">المواد المسلمة</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- قسم عرض السعر السريع -->
+        <section id="section-priceLookup" class="app-section hidden w-full pb-10">
+            <div class="glass-panel rounded-3xl p-6 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-black mb-4 flex items-center gap-2">🏷️ عرض السعر السريع</h2>
+                <input type="text" id="priceSearch" placeholder="ابحث عن خدمة أو قياس صورة..." class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-pink-400/30 text-white font-bold focus:outline-none focus:border-pink-400 mb-4">
+                <div id="priceList" class="space-y-2.5 text-sm font-bold"></div>
+            </div>
+        </section>
+
+        <!-- قسم حجز طباعة صور -->
+        <section id="section-printOrders" class="app-section hidden w-full pb-10">
+            <div class="glass-panel rounded-3xl p-6 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-black mb-4 flex items-center gap-2">🖼️ حجز طباعة صور</h2>
+                <form id="printOrderForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-black mb-1 text-pink-100">اسم الزبون</label>
+                        <input type="text" id="printCustomer" required class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-pink-400/30 text-white font-bold">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-black mb-1 text-pink-100">القياس</label>
+                            <select id="printSize" class="w-full px-4 py-3 rounded-2xl bg-black/60 border border-pink-400/30 text-white font-bold">
+                                <option value="10x15">10 × 15</option>
+                                <option value="15x21">15 × 21 (A5)</option>
+                                <option value="21x30">21 × 30 (A4)</option>
+                                <option value="30x40">30 × 40</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-black mb-1 text-pink-100">العدد</label>
+                            <input type="number" id="printQty" value="1" min="1" class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-pink-400/30 text-white font-bold">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-black mb-1 text-pink-100">المبلغ الكلي (د.ع)</label>
+                        <input type="number" id="printTotal" required class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-pink-400/30 text-white font-bold">
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button type="submit" class="flex-1 py-3 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-600 font-black shadow-lg hover:opacity-95 transition">حفظ الحجز</button>
+                        <button type="button" onclick="window.print()" class="px-5 py-3 rounded-2xl bg-white/15 border border-white/25 font-black hover:bg-white/25 transition">🖨️ طباعة وصل</button>
+                    </div>
+                </form>
+                <div id="printOrdersList" class="mt-6 space-y-2 text-sm font-bold"></div>
+            </div>
+        </section>
+
+        <!-- قسم حجز جلسة تصوير -->
+        <section id="section-sessions" class="app-section hidden w-full pb-10">
+            <div class="glass-panel rounded-3xl p-6 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-black mb-4 flex items-center gap-2">💍 حجز جلسة تصوير</h2>
+                <p class="text-pink-100/80 text-sm font-bold mb-4">قم بإدارة مواعيد الأعراس، التخرج، والبورتريه بسهولة.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-4 rounded-2xl bg-black/30 border border-white/10">
+                        <div class="font-black text-pink-300">جلسة أعراس</div>
+                        <div class="text-xs text-white/70 mt-1">جاهز لإضافة بيانات العرسان وتحديد المصور</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/30 border border-white/10">
+                        <div class="font-black text-pink-300">جلسة تخرج / بورتريه</div>
+                        <div class="text-xs text-white/70 mt-1">تحديد اليوم والساعة والعربون</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم عرض الأسعار -->
+        <section id="section-quotes" class="app-section hidden w-full pb-10">
+            <div class="glass-panel rounded-3xl p-6 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-black mb-4 flex items-center gap-2">📄 عرض الأسعار</h2>
+                <p class="text-pink-100/80 text-sm font-bold">إنشاء عروض أسعار رسمية وطباعتها للزبائن بصيغة A4 أو A5.</p>
+            </div>
+        </section>
+
+        <!-- قسم المندوبين -->
+        <section id="section-delegates" class="app-section hidden w-full pb-10">
+            <div class="glass-panel rounded-3xl p-6 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-black mb-4 flex items-center gap-2">🤝 المندوبين</h2>
+                <p class="text-pink-100/80 text-sm font-bold">متابعة حسابات وعمولات المندوبين والمصورين.</p>
+            </div>
+        </section>
+
+        <!-- قسم المخزن -->
+        <section id="section-inventory" class="app-section hidden w-full pb-10">
+            <div class="glass-panel rounded-3xl p-6 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-black mb-4 flex items-center gap-2">📦 المخزن</h2>
+                <p class="text-pink-100/80 text-sm font-bold">جرد الورق، الأحبار، الألبومات، والإطارات.</p>
+            </div>
+        </section>
+
+        <!-- قسم المواد المسلمة -->
+        <section id="section-equipment" class="app-section hidden w-full pb-10">
+            <div class="glass-panel rounded-3xl p-6 max-w-2xl mx-auto">
+                <h2 class="text-2xl font-black mb-4 flex items-center gap-2">🎥 المواد المسلمة</h2>
+                <p class="text-pink-100/80 text-sm font-bold">تسجيل تسليم واستلام الكاميرات، العدسات، والفلاشات.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- منطقة الطباعة المخصصة (A5 / حراري) -->
+    <div class="print-only p-6 text-right" dir="rtl">
+        <h2 style="font-size: 20px; font-weight: 900; text-align: center; margin-bottom: 12px;">ستوديو الطف - وصل حجز</h2>
+        <hr style="border: 1px solid #000; margin-bottom: 12px;">
+        <div id="printReceiptBody" style="font-size: 14px; font-weight: 700; line-height: 1.9;"></div>
+        <hr style="border: 1px solid #000; margin-top: 16px;">
+        <p style="text-align: center; font-size: 12px; margin-top: 8px;">شكراً لتعاملكم معنا</p>
+    </div>
+
+    <!-- شريط Dock السفلي العائم -->
+    <nav id="iosDock" class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-40 ios-dock rounded-[28px] px-4 py-2.5 flex items-center gap-3 sm:gap-5">
+        <button type="button" data-go-home class="flex flex-col items-center gap-1 text-pink-100 hover:scale-105 transition bg-transparent border-0 cursor-pointer">
+            <span class="w-12 h-12 rounded-2xl bg-pink-600/80 flex items-center justify-center text-2xl shadow">🏠</span>
+            <span class="text-[11px] font-black">الرئيسية</span>
+        </button>
+        <button type="button" data-section="priceLookup" class="flex flex-col items-center gap-1 text-pink-100 hover:scale-105 transition bg-transparent border-0 cursor-pointer">
+            <span class="w-12 h-12 rounded-2xl bg-rose-600/80 flex items-center justify-center text-2xl shadow">🏷️</span>
+            <span class="text-[11px] font-black">السعر</span>
+        </button>
+        <button type="button" data-section="printOrders" class="flex flex-col items-center gap-1 text-pink-100 hover:scale-105 transition bg-transparent border-0 cursor-pointer">
+            <span class="w-12 h-12 rounded-2xl bg-sky-600/80 flex items-center justify-center text-2xl shadow">🖼️</span>
+            <span class="text-[11px] font-black">الطباعة</span>
+        </button>
+        <button type="button" data-section="inventory" class="flex flex-col items-center gap-1 text-pink-100 hover:scale-105 transition bg-transparent border-0 cursor-pointer">
+            <span class="w-12 h-12 rounded-2xl bg-emerald-600/80 flex items-center justify-center text-2xl shadow">📦</span>
+            <span class="text-[11px] font-black">المخزن</span>
+        </button>
+    </nav>
+
+    <script>
+        // الساعة الحية
+        function updateClock() {
+            const now = new Date();
+            const clockEl = document.getElementById('liveClock');
+            if (clockEl) {
+                clockEl.textContent = now.toLocaleString('ar-IQ', {
+                    weekday: 'long',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        // التنقل بين الرئيسية والأقسام
+        function openSection(sectionId) {
+            document.getElementById('home-dashboard')?.classList.add('hidden');
+            document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('section-' + sectionId);
+            if (target) target.classList.remove('hidden');
+
+            document.getElementById('iosDock')?.classList.add('hidden');
+            document.getElementById('backHomeBtn')?.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('home-dashboard')?.classList.remove('hidden');
+            document.getElementById('iosDock')?.classList.remove('hidden');
+            document.getElementById('backHomeBtn')?.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ربط أزرار الرئيسية والـ Dock
+        document.querySelectorAll('[data-section]').forEach(btn => {
+            btn.addEventListener('click', () => openSection(btn.getAttribute('data-section')));
+        });
+        document.querySelectorAll('[data-go-home]').forEach(btn => {
+            btn.addEventListener('click', goHome);
+        });
+
+        // بيانات تجريبية لقسم عرض السعر
+        const samplePrices = [
+            { name: 'طباعة صورة 10×15', price: '1,000 د.ع' },
+            { name: 'طباعة صورة 15×21 (A5)', price: '2,500 د.ع' },
+            { name: 'طباعة صورة 21×30 (A4)', price: '5,000 د.ع' },
+            { name: 'تصوير بورتريه (4 صور)', price: '15,000 د.ع' }
+        ];
+        function renderPrices(filter = '') {
+            const list = document.getElementById('priceList');
+            if (!list) return;
+            list.innerHTML = samplePrices
+                .filter(item => item.name.includes(filter))
+                .map(item => `
+                    <div class="flex justify-between items-center p-3.5 rounded-2xl bg-black/35 border border-white/10">
+                        <span>${item.name}</span>
+                        <span class="text-pink-300 font-black">${item.price}</span>
+                    </div>
+                `).join('');
+        }
+        renderPrices();
+        document.getElementById('priceSearch')?.addEventListener('input', (e) => renderPrices(e.target.value));
+
+        // حفظ وعرض حجوزات الطباعة محلياً
+        const printOrders = JSON.parse(localStorage.getItem('altuff_print_orders') || '[]');
+        function renderPrintOrders() {
+            const container = document.getElementById('printOrdersList');
+            if (!container) return;
+            container.innerHTML = printOrders.map(o => `
+                <div class="p-3 rounded-2xl bg-black/35 border border-white/10 flex justify-between items-center">
+                    <div>
+                        <div class="font-black text-white">${o.customer}</div>
+                        <div class="text-xs text-pink-200/80">${o.size} — العدد: ${o.qty}</div>
+                    </div>
+                    <div class="text-sky-300 font-black">${Number(o.total).toLocaleString()} د.ع</div>
+                </div>
+            `).join('');
+        }
+        renderPrintOrders();
+
+        document.getElementById('printOrderForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const order = {
+                customer: document.getElementById('printCustomer').value.trim(),
+                size: document.getElementById('printSize').value,
+                qty: document.getElementById('printQty').value,
+                total: document.getElementById('printTotal').value,
+                date: new Date().toLocaleDateString('ar-IQ')
+            };
+            printOrders.unshift(order);
+            localStorage.setItem('altuff_print_orders', JSON.stringify(printOrders));
+            document.getElementById('printReceiptBody').innerHTML = `
+                <div>الزبون: ${order.customer}</div>
+                <div>القياس: ${order.size}</div>
+                <div>العدد: ${order.qty}</div>
+                <div>المبلغ الكلي: ${Number(order.total).toLocaleString()} د.ع</div>
+                <div>التاريخ: ${order.date}</div>
+            `;
+            renderPrintOrders();
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
