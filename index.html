@@ -200,7 +200,10 @@
                     </div>
                     <div class="leading-tight">
                         <div class="text-sm sm:text-base font-black text-pink-100">إدارة ستوديو الطف للتصوير</div>
-                        <div class="text-[11px] sm:text-xs font-bold text-pink-300/80">النظام الإداري الكامل</div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-[11px] sm:text-xs font-bold text-pink-300/80">النظام الإداري الكامل</span>
+                            <span id="firebaseSyncStatus" class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">⏳ جاري الربط السحابي...</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -424,6 +427,13 @@
                     <span class="text-sm sm:text-base font-black text-pink-100 leading-snug">المندوبين</span>
                 </button>
 
+                <button type="button" data-section="photographers" class="ios-tab-tile px-3 py-5 sm:py-6 flex flex-col items-center justify-center text-center gap-3">
+                    <div class="ios-icon-squircle bg-gradient-to-br from-violet-600 to-fuchsia-800">
+                        📸
+                    </div>
+                    <span class="text-sm sm:text-base font-black text-fuchsia-100 leading-snug">المصورين</span>
+                </button>
+
                 <button type="button" data-section="inventory" class="ios-tab-tile px-3 py-5 sm:py-6 flex flex-col items-center justify-center text-center gap-3">
                     <div class="ios-icon-squircle bg-gradient-to-br from-amber-500 to-rose-700">
                         📦
@@ -448,9 +458,14 @@
                     <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-pink-300 flex items-center gap-2">
                         <span>🏷️</span> عرض السعر
                     </h2>
-                    <button type="button" data-go-admin class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-4 py-2 rounded-2xl font-bold text-sm cursor-pointer">
-                        ⬅️ رجوع للإدارة
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btnOpenDelegatesApplicantsLog" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 px-4 py-2 rounded-2xl font-black text-sm cursor-pointer">
+                            📋 السجل (المتقدمين)
+                        </button>
+                        <button type="button" data-go-admin class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-4 py-2 rounded-2xl font-bold text-sm cursor-pointer">
+                            ⬅️ رجوع للإدارة
+                        </button>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -1103,6 +1118,28 @@
             </div>
         </footer>
 
+    
+        <!-- قسم المصورين -->
+        <section id="tab-photographers" class="tab-content hidden space-y-5 sm:space-y-6 w-full">
+            <div class="dark-pink-surface border-2 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-5 border-b border-pink-500/20 pb-4">
+                    <h2 class="text-xl sm:text-2xl font-black text-fuchsia-300 flex items-center gap-2">
+                        <span>📸</span> المصورين
+                    </h2>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btnOpenPhotographersApplicantsLog" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 px-4 py-2 rounded-2xl font-black text-sm cursor-pointer">
+                            📋 السجل (المتقدمين)
+                        </button>
+                        <button type="button" data-go-admin class="bg-pink-950 hover:bg-pink-900 text-pink-200 border border-pink-500/30 px-4 py-2 rounded-2xl font-bold text-sm cursor-pointer">
+                            ⬅️ رجوع للإدارة
+                        </button>
+                    </div>
+                </div>
+                <p class="text-sm text-pink-200/80 mb-4">قائمة المتقدمين لوظيفة مصورة أو مصور — اضغط على الاسم أو الصورة لعرض كامل التفاصيل والصورة بحجم كبير.</p>
+                <div id="photographersApplicantsBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </section>
+
     </main>
 
     <!-- نافذة تعديل رابط منصة تواصل واحدة عند الضغط على علامة القلم -->
@@ -1306,10 +1343,44 @@
             function saveDB() {
                 try {
                     localStorage.setItem(DB_KEY, JSON.stringify(db));
+                    if (typeof window.syncToFirebase === 'function') {
+                        window.syncToFirebase(db);
+                    }
                 } catch (e) {
                     console.warn('Could not save DB:', e);
                 }
             }
+
+            window.applyRemoteStudioData = function (remoteData) {
+                if (!remoteData || typeof remoteData !== 'object') return;
+                db = Object.assign({
+                    printOrders: [],
+                    sessions: [],
+                    delegates: [],
+                    inventory: [],
+                    equipment: [],
+                    clientAccounts: [],
+                    applicants: [],
+                    socialLinks: { ...DEFAULT_SOCIAL_LINKS }
+                }, remoteData);
+                db.socialLinks = Object.assign({ ...DEFAULT_SOCIAL_LINKS }, remoteData.socialLinks || {});
+                try {
+                    localStorage.setItem(DB_KEY, JSON.stringify(db));
+                } catch (e) {}
+
+                applySocialLinks();
+                refreshAllDropdowns();
+                renderInventory();
+                renderDelegates();
+                renderPrintOrders();
+                renderSessions();
+                renderEquipment();
+                updateApplicantsBadge();
+                if (typeof renderApplicants === 'function') renderApplicants();
+                if (typeof renderPhotographersBox === 'function') renderPhotographersBox();
+                if ($('tab-quotes') && !$('tab-quotes').classList.contains('hidden')) renderQuotePreview();
+                if ($('tab-priceLookup') && !$('tab-priceLookup').classList.contains('hidden')) populateQuickPriceSelect();
+            };
 
             function applySocialLinks() {
                 const links = db.socialLinks || DEFAULT_SOCIAL_LINKS;
@@ -2431,6 +2502,147 @@
                 renderEquipment();
             });
 
+
+            function getApplicantsList() {
+                return Array.isArray(db.applicants) ? db.applicants : [];
+            }
+
+            function openApplicantModalById(id) {
+                const app = getApplicantsList().find(a => String(a.id) === String(id));
+                if (!app) return;
+                const modal = $('applicantDetailModal');
+                if (!modal) return;
+                $('appModalTitle').textContent = `تفاصيل المتقدم: ${app.fullName || ''}`;
+                const photoEl = $('appModalPhoto');
+                if (photoEl) {
+                    photoEl.src = app.photo || '';
+                    photoEl.style.display = app.photo ? 'block' : 'none';
+                }
+                const rows = [
+                    ['نوع التقديم', app.role],
+                    ['الاسم الثلاثي واللقب', app.fullName],
+                    ['رقم الهاتف', app.phone],
+                    ['المواليد', app.birthDate],
+                    ['الجنس', app.gender],
+                    ['المحافظة', app.governorate],
+                    ['تاريخ التقديم', app.createdAt]
+                ];
+                $('appModalDetails').innerHTML = rows.map(([label, val]) => `
+                    <div class="bg-[#18060f] border border-pink-500/25 rounded-2xl p-3">
+                        <div class="text-xs text-pink-300/80 mb-1">${label}</div>
+                        <div class="text-pink-100">${val || '---'}</div>
+                    </div>
+                `).join('');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function renderApplicantsTable() {
+                const tbody = $('tableApplicants');
+                if (!tbody) return;
+                const filterVal = $('filterAppRole')?.value || 'all';
+                const list = getApplicantsList().filter(a => filterVal === 'all' || a.role === filterVal);
+                if (!list.length) {
+                    tbody.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-pink-300/60">لا توجد طلبات تقديم مطابقة</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = list.map((app, idx) => `
+                    <tr class="hover:bg-pink-950/40">
+                        <td class="p-3">${idx + 1}</td>
+                        <td class="p-3">
+                            ${app.photo ? `<img src="${app.photo}" alt="${app.fullName || ''}" data-open-applicant="${app.id}" class="w-12 h-12 rounded-xl object-cover border border-pink-400/40 cursor-pointer">` : '---'}
+                        </td>
+                        <td class="p-3">${app.role || '---'}</td>
+                        <td class="p-3">
+                            <button type="button" data-open-applicant="${app.id}" class="text-amber-300 hover:underline font-black cursor-pointer text-right">
+                                ${app.fullName || '---'}
+                            </button>
+                        </td>
+                        <td class="p-3">${app.phone || '---'}</td>
+                        <td class="p-3">${app.birthDate || '---'}</td>
+                        <td class="p-3">${app.gender || '---'}</td>
+                        <td class="p-3">${app.governorate || '---'}</td>
+                        <td class="p-3">${app.createdAt || '---'}</td>
+                        <td class="p-3 text-center">
+                            <button type="button" data-delete-applicant="${app.id}" class="bg-rose-700 hover:bg-rose-600 text-white px-3 py-1 rounded-xl text-xs cursor-pointer">حذف</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            function renderPhotographersBox() {
+                const box = $('photographersApplicantsBox');
+                if (!box) return;
+                const list = getApplicantsList().filter(a => (a.role || '').includes('مصور'));
+                if (!list.length) {
+                    box.innerHTML = `<div class="col-span-full text-center text-pink-300/70 py-6 bg-[#18060f] rounded-2xl border border-pink-500/20">لا يوجد متقدمون لقسم المصورين حالياً</div>`;
+                    return;
+                }
+                box.innerHTML = list.map(app => `
+                    <div class="bg-[#18060f] border border-pink-500/30 rounded-2xl p-4 flex items-center gap-4">
+                        ${app.photo ? `<img src="${app.photo}" alt="${app.fullName || ''}" data-open-applicant="${app.id}" class="w-16 h-16 rounded-2xl object-cover border border-fuchsia-400/50 cursor-pointer shrink-0">` : '<div class="w-16 h-16 rounded-2xl bg-pink-950 flex items-center justify-center text-2xl shrink-0">📸</div>'}
+                        <div class="min-w-0 flex-1">
+                            <button type="button" data-open-applicant="${app.id}" class="text-base font-black text-amber-300 hover:underline cursor-pointer block truncate text-right">
+                                ${app.fullName || '---'}
+                            </button>
+                            <div class="text-xs text-pink-200/80 mt-1">${app.phone || ''} • ${app.governorate || ''}</div>
+                            <div class="text-[11px] text-pink-300/60 mt-0.5">${app.createdAt || ''}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function openApplicantsLogForRole(role) {
+                if (typeof showTab === 'function') showTab('applicationForm');
+                $('appAdminSubTabs')?.classList.remove('hidden');
+                $('appFormContainer')?.classList.add('hidden');
+                $('appLogContainer')?.classList.remove('hidden');
+                const filterEl = $('filterAppRole');
+                if (filterEl) filterEl.value = role || 'all';
+                renderApplicantsTable();
+            }
+
+            $('btnOpenDelegatesApplicantsLog')?.addEventListener('click', () => openApplicantsLogForRole('مندوب'));
+            $('btnOpenPhotographersApplicantsLog')?.addEventListener('click', () => openApplicantsLogForRole('مصورة أو مصور'));
+            $('filterAppRole')?.addEventListener('change', renderApplicantsTable);
+
+            $('btnCloseApplicantModal')?.addEventListener('click', () => {
+                const modal = $('applicantDetailModal');
+                modal?.classList.add('hidden');
+                modal?.classList.remove('flex');
+            });
+
+            $('applicantDetailModal')?.addEventListener('click', (e) => {
+                if (e.target.id === 'applicantDetailModal') {
+                    e.target.classList.add('hidden');
+                    e.target.classList.remove('flex');
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                const openBtn = e.target.closest('[data-open-applicant]');
+                if (openBtn) {
+                    openApplicantModalById(openBtn.getAttribute('data-open-applicant'));
+                    return;
+                }
+                const delBtn = e.target.closest('[data-delete-applicant]');
+                if (delBtn) {
+                    const id = delBtn.getAttribute('data-delete-applicant');
+                    db.applicants = getApplicantsList().filter(a => String(a.id) !== String(id));
+                    saveDB();
+                    renderApplicantsTable();
+                    renderPhotographersBox();
+                    updateApplicantsBadge();
+                }
+            });
+
+            // Hook section navigation for photographers
+            document.querySelectorAll('[data-section="photographers"]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    renderPhotographersBox();
+                });
+            });
+
             loadDB();
             applySocialLinks();
             syncSocialEditBadges();
@@ -2444,6 +2656,93 @@
             updateApplicantsBadge();
             showPublicHome();
         })();
+    </script>
+
+    <!-- نافذة عرض تفاصيل المتقدم والصورة بحجم كبير -->
+    <div id="applicantDetailModal" class="no-print fixed inset-0 bg-[#14040c]/90 backdrop-blur-xs hidden items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="dark-pink-surface border-2 border-pink-400/50 rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-5 my-auto">
+            <div class="flex justify-between items-center border-b border-pink-500/20 pb-3">
+                <h3 id="appModalTitle" class="text-xl font-black text-pink-200">تفاصيل المتقدم</h3>
+                <button type="button" id="btnCloseApplicantModal" class="text-pink-300 hover:text-white text-2xl font-black cursor-pointer">×</button>
+            </div>
+            <div class="flex flex-col items-center gap-3">
+                <img id="appModalPhoto" src="" alt="صورة المتقدم" class="w-full max-w-md max-h-[60vh] object-contain rounded-2xl border-2 border-pink-400/50 bg-[#18060f]">
+            </div>
+            <div id="appModalDetails" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base font-bold"></div>
+        </div>
+    </div>
+
+
+    <!-- الربط السحابي الفوري مع Firebase Realtime Database -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBqboWyXvh_Dhbx0EfCRc2bSTcrX2X0hqw",
+            authDomain: "studio-f3068.firebaseapp.com",
+            databaseURL: "https://studio-f3068-default-rtdb.firebaseio.com",
+            projectId: "studio-f3068",
+            storageBucket: "studio-f3068.firebasestorage.app",
+            messagingSenderId: "188433777643",
+            appId: "1:188433777643:web:0618c0b2bc03107429cfae",
+            measurementId: "G-0WQ6JE1T6H"
+        };
+
+        const statusBadge = document.getElementById('firebaseSyncStatus');
+
+        function setSyncBadge(text, classes) {
+            if (!statusBadge) return;
+            statusBadge.textContent = text;
+            statusBadge.className = 'text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full ' + classes;
+        }
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            try { getAnalytics(app); } catch (e) {}
+            const rtdb = getDatabase(app);
+            const studioDbRef = ref(rtdb, 'AltafStudioDB_v12');
+            let isInitialSyncDone = false;
+
+            window.syncToFirebase = function (dataObject) {
+                setSyncBadge('⏳ جاري المزامنة...', 'bg-amber-500/20 text-amber-200 border border-amber-400/30');
+                set(studioDbRef, dataObject)
+                    .then(() => {
+                        setSyncBadge('🟢 متصل ومزامن سحابياً', 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30');
+                    })
+                    .catch((err) => {
+                        console.error('Firebase Write Error:', err);
+                        setSyncBadge('🔴 تعذر الرفع (محفوظ محلياً)', 'bg-rose-500/20 text-rose-200 border border-rose-400/30');
+                    });
+            };
+
+            onValue(studioDbRef, (snapshot) => {
+                setSyncBadge('🟢 متصل ومزامن سحابياً', 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30');
+                const remoteData = snapshot.val();
+                if (remoteData) {
+                    if (typeof window.applyRemoteStudioData === 'function') {
+                        window.applyRemoteStudioData(remoteData);
+                    }
+                } else if (!isInitialSyncDone) {
+                    // إذا كانت قاعدة البيانات السحابية فارغة أول مرة، ارفع البيانات المحلية الحالية إن وجدت
+                    const localRaw = localStorage.getItem('AltafStudioDB_v12');
+                    if (localRaw) {
+                        try {
+                            const localParsed = JSON.parse(localRaw);
+                            set(studioDbRef, localParsed);
+                        } catch (e) {}
+                    }
+                }
+                isInitialSyncDone = true;
+            }, (error) => {
+                console.error('Firebase Read Error:', error);
+                setSyncBadge('🟡 وضع عدم الاتصال (محلي)', 'bg-amber-500/20 text-amber-200 border border-amber-400/30');
+            });
+        } catch (initErr) {
+            console.error('Firebase Init Error:', initErr);
+            setSyncBadge('🟡 وضع محلي فقط', 'bg-amber-500/20 text-amber-200 border border-amber-400/30');
+        }
     </script>
 </body>
 </html>
