@@ -194,7 +194,7 @@
                 </button>
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-black p-0.5 border border-amber-400/60 overflow-hidden shrink-0 hidden sm:flex items-center justify-center">
-                        <img id="headerStudioLogo" src="1.png" alt="الشعار" class="w-full h-full object-contain">
+                        <img id="headerStudioLogo" src="png.jpg" alt="الشعار" class="w-full h-full object-contain">
                     </div>
                     <div class="leading-tight">
                         <div class="text-sm sm:text-base font-black text-pink-100">إدارة ستوديو الطف للتصوير</div>
@@ -221,8 +221,8 @@
         <section id="public-home" class="w-full my-auto flex flex-col items-center justify-center space-y-8 sm:space-y-10 py-4">
             <!-- الشعار في الوسط -->
             <div class="flex flex-col items-center text-center space-y-3">
-                <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl bg-black p-2 border-2 border-amber-400/70 shadow-2xl overflow-hidden flex items-center justify-center">
-                    <img id="mainStudioLogo" src="1.png" alt="شعار ستوديو الطف" class="w-full h-full object-contain">
+                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-black p-2 border-2 border-amber-400/70 shadow-2xl overflow-hidden flex items-center justify-center">
+                    <img id="mainStudioLogo" src="png.jpg" alt="شعار ستوديو الطف" class="w-full h-full object-contain">
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-black text-pink-200 tracking-wide pt-1">
                     ستوديو الطف
@@ -385,7 +385,6 @@
 
         <!-- 3. لوحة الإدارة الرئيسية (بدون شريط الروابط وبدون زر الخروج) -->
         <section id="admin-dashboard" class="tab-content hidden w-full my-auto space-y-6">
-            <!-- أيقونات النظام الأصلية كما هي بدون أي تغيير -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
 
                 <button type="button" data-section="priceLookup" class="ios-tab-tile px-3 py-5 sm:py-6 flex flex-col items-center justify-center text-center gap-3">
@@ -1341,7 +1340,6 @@
                 }
             });
 
-            // --- إدارة التنقل بين الواجهة العامة والتقديم والإدارة ---
             function showPublicHome() {
                 $('public-home').classList.remove('hidden');
                 $('public-footer').classList.remove('hidden');
@@ -1384,7 +1382,6 @@
                 currentAppPhotoBase64 = '';
                 $('appPhotoPreviewBox').classList.add('hidden');
 
-                // إظهار تبويب سجل المتقدمين في الأعلى فقط إذا كانت الإدارة مفتوحة بالرمز
                 $('appAdminSubTabs').classList.toggle('hidden', !isAdminUnlocked);
                 if (isAdminUnlocked) {
                     $('filterAppRole').value = role;
@@ -1447,7 +1444,6 @@
                 }
             }
 
-            // --- تعديل روابط التواصل الفردي من علامة القلم ---
             function openSocialEditModal(key) {
                 if (!isAdminUnlocked) {
                     openPinModal();
@@ -1490,7 +1486,6 @@
                 closeSocialEditModal();
             });
 
-            // --- بوابة رمز الإدارة 1993 ---
             function openPinModal() {
                 if (isAdminUnlocked) {
                     showAdminDashboard();
@@ -1525,7 +1520,6 @@
                 }
             });
 
-            // أحداث التنقل
             document.querySelectorAll('[data-apply-role]').forEach((btn) => {
                 btn.addEventListener('click', () => showApplicationForm(btn.dataset.applyRole));
             });
@@ -1542,7 +1536,6 @@
             });
             $('btnBackAdmin')?.addEventListener('click', showAdminDashboard);
 
-            // --- استمارة التقديم وسجل المتقدمين ---
             $('appPhoto')?.addEventListener('change', (e) => {
                 const file = e.target.files && e.target.files[0];
                 if (!file) {
@@ -1645,7 +1638,6 @@
             }
             $('filterAppRole')?.addEventListener('change', renderApplicants);
 
-            // --- بناء قالب الوصل (A5) ---
             function buildReceiptHTML({ title, clientName, phone, date, items, discount = 0, paid = 0, notes = '' }) {
                 const subtotal = items.reduce((s, it) => s + (Number(it.qty) * Number(it.price)), 0);
                 const total = Math.max(0, subtotal - Number(discount || 0));
@@ -1667,9 +1659,9 @@
                                 <div style="font-size:5.5mm;font-weight:900;">ستوديو الطف للتصوير</div>
                                 <div style="font-size:3mm;opacity:.9;">تصوير فوتوغرافي • فيديو • ألبومات • طباعة صور</div>
                             </div>
-                            <div style="text-align:left;font-size:3.2mm;font-weight:800;">
+                            <div style="text-align:left;font-size:3.1mm;font-weight:800;">
                                 <div style="background:#fff;color:#47468a;padding:1mm 3mm;border-radius:2mm;margin-bottom:1mm;">${title}</div>
-                                <div dir="ltr">📞 07860001700</div>
+                                <div dir="ltr">📞 07860001700 - 07733890993</div>
                             </div>
                         </div>
                         <div class="rc-body">
@@ -2445,7 +2437,6 @@
                 renderEquipment();
             });
 
-            // --- تهيئة النظام عند التشغيل ---
             loadDB();
             applySocialLinks();
             syncSocialEditBadges();
