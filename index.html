@@ -269,29 +269,301 @@
   .toast.ok { border-color: var(--green); }
   .toast.err { border-color: var(--red); }
 
-  /* Unified Official Print Area */
+  /* ==================== تصميم الوصل (مطابق لغلاف الظرف - نصف ورقة A4 في الأعلى) ==================== */
   #print-area { display: none; }
   @media print {
-    @page { size: A5 portrait; margin: 6mm; }
+    @page { size: A4 portrait; margin: 0; }
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      overflow: hidden !important;
+    }
     body * { visibility: hidden !important; }
     #print-area, #print-area * { visibility: visible !important; }
     #print-area {
-      display: block !important; position: absolute; inset: 0; width: 100%;
-      background: #fff !important; color: #111 !important; direction: rtl; padding: 10px;
+      display: block !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 210mm !important;
+      height: 148.5mm !important; /* نصف ورقة A4 بالضبط في الأعلى */
+      background: #fff !important;
+      color: #1e293b !important;
+      direction: rtl;
+      padding: 5mm 6mm 4mm 6mm !important;
       font-family: "Tajawal", "Cairo", Tahoma, Arial, sans-serif;
+      overflow: hidden !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
-    .v-box { border: 2.5px solid #b45309; border-radius: 14px; padding: 16px; background: #fff !important; }
-    .v-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #d97706; padding-bottom: 10px; margin-bottom: 12px; gap: 10px; }
-    .v-logo { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid #b45309; background: #000; }
-    .v-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #fef3c7 !important; border: 1px solid #f59e0b; border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; font-size: 13px; font-weight: 800; }
-    .v-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 13px; }
-    .v-table th { background: #1e293b !important; color: #fbbf24 !important; border: 1.5px solid #334155; padding: 8px; text-align: center; }
-    .v-table td { border: 1.5px solid #64748b; padding: 8px; text-align: center; font-weight: 700; color: #0f172a !important; }
-    .v-table td.right { text-align: right; }
-    .v-note { background: #f1f5f9 !important; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
-    .v-foot { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #d97706; padding-top: 10px; gap: 10px; flex-wrap: wrap; }
-    .v-total { border: 2px solid #b45309; background: #fffbeb !important; border-radius: 10px; padding: 7px 14px; font-size: 15px; font-weight: 900; color: #78350f !important; }
-    .v-phones { font-size: 13px; font-weight: 800; direction: ltr; color: #0f172a !important; }
+
+    .env-voucher {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px dashed #94a3b8;
+      padding-bottom: 2mm;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 52%, #ffffff 100%) !important;
+    }
+
+    /* رأس الوصل */
+    .env-head {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 36mm;
+      border-bottom: 1.5px solid #cbd5e1;
+      overflow: hidden;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(148, 163, 184, 0.14) 0px,
+        rgba(148, 163, 184, 0.14) 1px,
+        transparent 1px,
+        transparent 6mm
+      ) !important;
+    }
+    .env-brand-box {
+      position: relative;
+      z-index: 2;
+      padding: 1.5mm 4mm 1mm 2mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 78mm;
+    }
+    .env-brand-title {
+      font-size: 27pt;
+      line-height: 0.95;
+      font-weight: 900;
+      color: #2e2a72 !important;
+      text-shadow:
+        -1.5px -1.5px 0 #facc15,
+         1.5px -1.5px 0 #facc15,
+        -1.5px  1.5px 0 #facc15,
+         1.5px  1.5px 0 #facc15,
+         0 3px 6px rgba(15,23,42,.22);
+      letter-spacing: -0.5px;
+    }
+    .env-brand-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1mm;
+    }
+    .env-title-pill {
+      background: #2e2a72 !important;
+      color: #fde047 !important;
+      font-size: 8.5pt;
+      font-weight: 900;
+      padding: 1px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .env-desc {
+      font-size: 9pt;
+      font-weight: 800;
+      color: #1e293b !important;
+      line-height: 1.35;
+    }
+    .env-art {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .env-art-img {
+      width: 96mm;
+      height: 36mm;
+      object-fit: cover;
+      border-radius: 0 0 0 18px;
+      opacity: 0.92;
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to left, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%);
+    }
+    .env-logo-badge {
+      position: absolute;
+      left: 38mm;
+      bottom: 1.5mm;
+      width: 13mm;
+      height: 13mm;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.8px solid #facc15;
+      background: #0f172a;
+      box-shadow: 0 2px 6px rgba(0,0,0,.25);
+    }
+
+    /* شريط حضرة السيد/ة والتاريخ */
+    .env-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border: 2px solid #2e2a72;
+      border-radius: 999px;
+      padding: 1.6mm 5mm;
+      margin: 2.2mm 0;
+      background: #ffffff !important;
+      font-size: 10.5pt;
+      font-weight: 900;
+      color: #1e293b !important;
+    }
+    .env-meta-part {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .env-meta-val {
+      color: #2e2a72 !important;
+      border-bottom: 1.5px dotted #2e2a72;
+      min-width: 26mm;
+      text-align: center;
+      padding: 0 3px;
+    }
+
+    /* جدول التفاصيل */
+    .env-table-wrap {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      margin-bottom: 1.5mm;
+    }
+    .env-table {
+      width: 100%;
+      height: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 2.2px solid #2e2a72;
+      border-radius: 7mm;
+      overflow: hidden;
+      background: #fff !important;
+    }
+    .env-table th {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border-bottom: 2px solid #2e2a72;
+      border-left: 1.6px solid #2e2a72;
+      padding: 1.8mm 2mm;
+      font-size: 11.5pt;
+      font-weight: 900;
+      text-align: center;
+    }
+    .env-table th:last-child { border-left: none; }
+    .env-table td {
+      border-bottom: 1.4px solid #2e2a72;
+      border-left: 1.6px solid #2e2a72;
+      padding: 1.2mm 2.5mm;
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #0f172a !important;
+      text-align: center;
+      vertical-align: middle;
+      background: #fff !important;
+    }
+    .env-table tr:last-child td { border-bottom: none; }
+    .env-table td:last-child { border-left: none; }
+    .env-table td.desc { text-align: right; padding-right: 4mm; }
+    .env-idx-cell {
+      width: 13mm;
+      background: #f8fafc !important;
+      position: relative;
+    }
+    .env-idx-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 9.5mm;
+      height: 4.8mm;
+      border-radius: 999px;
+      background: #433c7a !important;
+      color: #ffffff !important;
+      font-size: 9pt;
+      font-weight: 900;
+    }
+
+    /* الملاحظة والمجموع */
+    .env-mid-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 1.5mm;
+      font-size: 9.5pt;
+      font-weight: 800;
+    }
+    .env-note {
+      color: #334155 !important;
+      background: #f1f5f9 !important;
+      border-radius: 6px;
+      padding: 1mm 3mm;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .env-total-box {
+      text-align: center;
+      min-width: 48mm;
+      line-height: 1.2;
+    }
+    .env-total-lbl {
+      font-size: 10.5pt;
+      font-weight: 900;
+      color: #1e293b !important;
+    }
+    .env-total-val {
+      font-size: 12pt;
+      font-weight: 900;
+      color: #2e2a72 !important;
+    }
+
+    /* شريط الأرقام السفلي */
+    .env-phones-bar {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      height: 10.5mm;
+      background: #3d3573 !important;
+      border-radius: 3mm;
+      overflow: hidden;
+      color: #ffffff !important;
+    }
+    .env-phone-side {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13pt;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      direction: ltr;
+    }
+    .env-phone-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 5mm;
+      height: 7.5mm;
+      border: 1.6px solid #fde047;
+      border-radius: 1.2mm;
+      font-size: 8pt;
+      color: #fde047;
+    }
+    .env-phone-divider {
+      width: 14mm;
+      background: #ffffff !important;
+      clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+    }
   }
 </style>
 </head>
@@ -880,6 +1152,26 @@
     '<text x="150" y="136" text-anchor="middle" fill="url(#g)" font-size="38" font-weight="900" font-family="Arial">استوديو</text>' +
     '<text x="150" y="196" text-anchor="middle" fill="url(#g)" font-size="58" font-weight="900" font-family="Arial">الطف</text>' +
     '<text x="150" y="278" text-anchor="middle" fill="#eab308" font-size="14" font-weight="700" font-family="Arial">07860001700 - 07733890993</text>' +
+    '</svg>'
+  );
+
+  var ENVELOPE_ART_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200">' +
+    '<defs>' +
+    '<linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">' +
+    '<stop offset="0%" stop-color="#f5e6d3"/><stop offset="55%" stop-color="#e5c7a8"/><stop offset="100%" stop-color="#c99e7a"/>' +
+    '</linearGradient>' +
+    '</defs>' +
+    '<rect width="520" height="200" fill="url(#bg)"/>' +
+    '<ellipse cx="380" cy="95" rx="140" ry="110" fill="#ffffff" opacity="0.28"/>' +
+    '<path d="M120 200 C135 120 185 88 235 90 C285 92 330 128 345 200 Z" fill="#3a3357" opacity="0.82"/>' +
+    '<path d="M210 200 C225 110 295 45 390 36 C450 32 492 78 520 135 L520 200 Z" fill="#f8fafc" opacity="0.92"/>' +
+    '<path d="M245 145 Q360 110 515 150 L515 200 L245 200 Z" fill="#e2e8f0" opacity="0.75"/>' +
+    '<circle cx="220" cy="72" r="24" fill="#edd3be"/>' +
+    '<circle cx="315" cy="64" r="22" fill="#f5e1d0"/>' +
+    '<circle cx="285" cy="142" r="10" fill="#e11d48" opacity="0.85"/>' +
+    '<circle cx="270" cy="152" r="8" fill="#fb7185" opacity="0.85"/>' +
+    '<circle cx="300" cy="153" r="8" fill="#16a34a" opacity="0.85"/>' +
     '</svg>'
   );
 
@@ -1525,22 +1817,80 @@
   window.deleteEquipment = function(id) { db.equipment = db.equipment.filter(function(x) { return x.id !== id; }); saveDB(); renderAll(); };
 
   function buildVoucher(opts) {
-    var rows = opts.rows && opts.rows.length ? opts.rows : [], totalRows = Math.max(4, rows.length), bodyHtml = "";
+    var rows = opts.rows && opts.rows.length ? opts.rows : [];
+    var totalRows = Math.max(4, rows.length);
+    var bodyHtml = "";
     for (var i = 0; i < totalRows; i++) {
       var r = rows[i];
-      bodyHtml += "<tr><td>" + (i + 1) + "</td><td class='right'>" + (r ? esc(r.details) : "") + "</td><td>" + (r && r.qty !== "" ? r.qty : "") + "</td><td>" + (r && r.price !== "" ? fmt(r.price) : "") + "</td><td>" + (r && r.total !== "" ? fmt(r.total) : "") + "</td></tr>";
+      bodyHtml += "<tr>" +
+        "<td class='desc'>" + (r ? esc(r.details) : "") + "</td>" +
+        "<td>" + (r && r.qty !== "" ? r.qty : "") + "</td>" +
+        "<td>" + (r && r.price !== "" ? fmt(r.price) : "") + "</td>" +
+        "<td>" + (r && r.total !== "" ? fmt(r.total) : "") + "</td>" +
+        "<td class='env-idx-cell'><span class='env-idx-pill'>" + (i + 1) + "</span></td>" +
+      "</tr>";
     }
-    return '<div class="v-box"><div class="v-head"><div><div style="font-size:24px;font-weight:900;color:#78350f;">استوديو الطف</div><div style="font-size:12px;font-weight:700;color:#334155;">تصوير بأحدث المعدات وبكادر نسائي ورجالي</div><div style="font-size:12px;font-weight:700;color:#334155;">طباعة الصور بكل الأنواع والأحجام</div><div style="display:inline-block;margin-top:4px;padding:2px 10px;border:1px solid #d97706;background:#fef3c7;border-radius:6px;font-size:11px;font-weight:800;color:#92400e;">' + esc(opts.title) + '</div></div><img class="v-logo" src="' + (db.logo || DEFAULT_LOGO) + '" alt="شعار"></div><div class="v-meta"><div>حضرة / السيد/ة: <span style="color:#78350f;">' + esc(opts.recipient || "—") + '</span> المحترم/ة</div><div>التاريخ: <span dir="ltr">' + esc(opts.date || todayAR()) + '</span></div></div><table class="v-table"><thead><tr><th style="width:40px;">ت</th><th>التفاصيل</th><th style="width:65px;">العدد</th><th style="width:95px;">السعر</th><th style="width:105px;">السعر الكلي</th></tr></thead><tbody>' + bodyHtml + '</tbody></table>' + (opts.note ? '<div class="v-note">' + esc(opts.note) + '</div>' : '') + '<div class="v-foot"><div class="v-total">' + esc(opts.totalLabel || "المجموع") + ': ' + fmt(opts.totalAmount) + ' دينار</div><div class="v-phones">07733890993 - 07860001700</div></div></div>';
+
+    var totalAmt = Number(opts.totalAmount || 0);
+    var totalText = (totalAmt >= 1000 && totalAmt % 1000 === 0)
+      ? (fmt(totalAmt / 1000) + " الف دينار")
+      : (fmt(totalAmt) + " دينار");
+
+    return '<div class="env-voucher">' +
+      '<div class="env-head">' +
+        '<div class="env-brand-box">' +
+          '<div class="env-brand-title">ستوديو<br>الطف</div>' +
+          '<div class="env-brand-sub-row"><span class="env-title-pill">' + esc(opts.title || "وصل") + '</span></div>' +
+          '<div class="env-desc">تصوير باحدث المعدات و بكادر نسائي و رجالي<br>طباعه الصور بكل الانواع و الاحجام</div>' +
+        '</div>' +
+        '<div class="env-art">' +
+          '<img class="env-art-img" src="' + ENVELOPE_ART_SVG + '" alt="تصوير المناسبات">' +
+          '<img class="env-logo-badge" src="' + (db.logo || DEFAULT_LOGO) + '" alt="شعار">' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="env-meta">' +
+        '<div class="env-meta-part"><span>حضرة / السيد/ة</span><span class="env-meta-val">' + esc(opts.recipient || "—") + '</span><span>المحترم/ة</span></div>' +
+        '<div class="env-meta-part"><span>التاريخ :</span><span class="env-meta-val" dir="ltr">' + esc(opts.date || todayAR()) + '</span></div>' +
+      '</div>' +
+
+      '<div class="env-table-wrap">' +
+        '<table class="env-table">' +
+          '<thead><tr>' +
+            '<th>التفاصيل</th>' +
+            '<th style="width:14%;">العدد</th>' +
+            '<th style="width:17%;">السعر</th>' +
+            '<th style="width:20%;">السعر الكلي</th>' +
+            '<th style="width:10%;">ت</th>' +
+          '</tr></thead>' +
+          '<tbody>' + bodyHtml + '</tbody>' +
+        '</table>' +
+      '</div>' +
+
+      '<div class="env-mid-foot">' +
+        '<div class="env-note">' + esc(opts.note || "استوديو الطف لتصوير المناسبات وطباعة الصور") + '</div>' +
+        '<div class="env-total-box">' +
+          '<div class="env-total-lbl">' + esc(opts.totalLabel || "المجموع") + '</div>' +
+          '<div class="env-total-val">' + esc(totalText) + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="env-phones-bar">' +
+        '<div class="env-phone-side"><span class="env-phone-icon">📱</span><span>07733890993</span></div>' +
+        '<div class="env-phone-divider"></div>' +
+        '<div class="env-phone-side"><span>07860001700</span><span class="env-phone-icon">📱</span></div>' +
+      '</div>' +
+    '</div>';
   }
 
   window.printSessionReceipt = function(id) {
     var s = db.sessions.find(function(x) { return x.id === id; }); if (!s) return;
-    $("print-area").innerHTML = buildVoucher({ title: "وصل حجز جلسة تصوير", recipient: s.customer, date: s.date, rows: (s.items || []).map(function(it) { return { details: it.name + " (" + s.eventType + " - " + s.place + ")", qty: 1, price: it.price, total: it.total }; }), totalLabel: "المجموع", totalAmount: s.total, note: "الهاتف: " + s.phone + " | الوقت: " + s.time + " | المستلم: " + fmt(s.paid) + " د.ع | المتبقي: " + fmt(s.remaining) + " د.ع" });
+    $("print-area").innerHTML = buildVoucher({ title: "وصل حجز جلسة تصوير", recipient: s.customer, date: s.date, rows: (s.items || []).map(function(it) { return { details: it.name + " (" + s.eventType + " - " + s.place + ")", qty: 1, price: it.price, total: it.total }; }), totalLabel: "المجموع", totalAmount: s.total, note: "الهاتف: " + s.phone + " | الوقت: " + s.time + " | المستلم: " + fmt(s.paid) + " | المتبقي: " + fmt(s.remaining) });
     window.print();
   };
   window.printOrderReceipt = function(id) {
     var o = db.printOrders.find(function(x) { return x.id === id; }); if (!o) return;
-    $("print-area").innerHTML = buildVoucher({ title: "وصل طباعة صور", recipient: o.customer, date: o.date, rows: (o.items || []).map(function(it) { return { details: it.name, qty: it.qty, price: it.price, total: it.total }; }), totalLabel: "المجموع", totalAmount: o.total, note: (o.phone ? "الهاتف: " + o.phone + " | " : "") + "المستلم: " + fmt(o.paid) + " د.ع | المتبقي: " + fmt(o.remaining) + " د.ع" });
+    $("print-area").innerHTML = buildVoucher({ title: "وصل طباعة صور", recipient: o.customer, date: o.date, rows: (o.items || []).map(function(it) { return { details: it.name, qty: it.qty, price: it.price, total: it.total }; }), totalLabel: "المجموع", totalAmount: o.total, note: (o.phone ? "الهاتف: " + o.phone + " | " : "") + "المستلم: " + fmt(o.paid) + " | المتبقي: " + fmt(o.remaining) });
     window.print();
   };
   window.printQuoteVoucher = function() {
