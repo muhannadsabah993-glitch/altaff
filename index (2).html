@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استوديو الطف لتصوير المناسبات وطباعة الصور</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --bg2: #0e1627;
+    --card: #131d33;
+    --card2: #182542;
+    --input: #0a101d;
+    --border: #253657;
+    --gold: #f5b942;
+    --gold-dark: #c98a16;
+    --cyan: #38bdf8;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+  button, input, select, textarea { font-family: inherit; }
+  button { cursor: pointer; border: none; outline: none; transition: transform .15s, opacity .15s, filter .15s; }
+  button:active { transform: scale(0.96); }
+  .hidden { display: none !important; }
+
+  /* Background themes */
+  .hero-bg {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: radial-gradient(circle at 50% 15%, rgba(245,185,66,.16) 0%, rgba(14,22,39,.92) 48%, #070b14 88%);
+  }
+  .ios-bg {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(245,185,66,.20) 0%, transparent 42%),
+      radial-gradient(circle at 82% 14%, rgba(56,189,248,.16) 0%, transparent 40%),
+      radial-gradient(circle at 50% 88%, rgba(16,185,129,.12) 0%, transparent 46%),
+      linear-gradient(160deg, #0b1120 0%, #111827 52%, #060913 100%);
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7,11,20,.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--gold); font-size: 1rem; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); flex-shrink: 0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 18px; border-radius: 12px; font-weight: 800; font-size: .9rem;
+    color: #fff; background: var(--card2); border: 1px solid var(--border);
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #0b1120; border: none; box-shadow: 0 8px 20px rgba(245,185,66,.22); }
+  .btn-cyan { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; border: none; }
+  .btn-green { background: linear-gradient(135deg, #34d399, #059669); color: #052e16; border: none; }
+  .btn-red { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
+  .btn-purple { background: linear-gradient(135deg, #a855f7, #7c3aed); color: #fff; border: none; }
+  .btn-sm { padding: 6px 12px; font-size: .8rem; border-radius: 10px; }
+  .btn-block { width: 100%; }
+
+  /* Landing Hero */
+  .hero-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+  .hero-card {
+    max-width: 560px; width: 100%; text-align: center;
+    background: rgba(16,24,40,.78); border: 1px solid rgba(255,255,255,.1);
+    backdrop-filter: blur(16px); border-radius: 28px; padding: 36px 26px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  }
+  .logo-ring {
+    width: 170px; height: 170px; margin: 0 auto 18px; border-radius: 50%; padding: 5px;
+    background: linear-gradient(135deg, #fde68a, #f59e0b, #92400e);
+    box-shadow: 0 0 40px rgba(245,185,66,.26);
+  }
+  .logo-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #000; display: block; }
+  .hero-title { font-size: 2.3rem; font-weight: 900; color: #fff; margin-bottom: 6px; }
+  .hero-sub { font-size: 1.15rem; font-weight: 700; color: var(--cyan); margin-bottom: 8px; }
+  .hero-phones { font-size: .95rem; font-weight: 800; color: #fde68a; letter-spacing: 1px; direction: ltr; margin-bottom: 24px; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 480px) { .hero-actions { grid-template-columns: 1fr; } .hero-title { font-size: 1.9rem; } }
+
+  /* Social footer */
+  .social-footer { text-align: center; padding: 12px 16px 28px; }
+  .social-footer p { color: var(--muted); font-size: .88rem; font-weight: 700; margin-bottom: 12px; }
+  .social-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .social-link {
+    width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #e2e8f0;
+    text-decoration: none; transition: all .2s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .social-link svg { width: 22px; height: 22px; fill: currentColor; }
+
+  /* Glass & Cards */
+  .container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 18px 16px 24px; flex: 1; }
+  .glass {
+    background: rgba(255,255,255,.065);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    margin-bottom: 18px;
+  }
+  .section-title { font-size: 1.15rem; font-weight: 900; color: var(--gold); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+  /* iOS App Grid */
+  .ios-widget { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .ios-widget-info { display: flex; align-items: center; gap: 14px; }
+  .ios-widget-logo { width: 62px; height: 62px; border-radius: 16px; object-fit: cover; border: 2px solid var(--gold); background: #000; }
+  .ios-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat-pill { background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 8px 14px; text-align: center; min-width: 78px; }
+  .stat-pill small { display: block; font-size: .72rem; color: var(--muted); font-weight: 700; }
+  .stat-pill strong { font-size: 1.15rem; font-weight: 900; color: var(--gold); }
+
+  .ios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px 14px;
+    max-width: 760px;
+    margin: 18px auto 10px;
+  }
+  @media (max-width: 520px) { .ios-grid { grid-template-columns: repeat(3, 1fr); gap: 18px 8px; } }
+  .app-tile {
+    background: transparent; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #fff;
+  }
+  .app-icon {
+    position: relative;
+    width: 76px; height: 76px; border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: #fff;
+    box-shadow: 0 12px 26px rgba(0,0,0,.45), inset 0 1px 1px rgba(255,255,255,.35);
+    transition: transform .18s cubic-bezier(.34,1.56,.64,1);
+  }
+  @media (max-width: 420px) { .app-icon { width: 64px; height: 64px; border-radius: 18px; font-size: 1.7rem; } }
+  .app-tile:hover .app-icon { transform: translateY(-4px) scale(1.06); }
+  .app-label { font-size: .84rem; font-weight: 800; text-align: center; text-shadow: 0 2px 6px rgba(0,0,0,.7); }
+  .app-badge {
+    position: absolute; top: -6px; right: -6px;
+    background: var(--red); color: #fff; font-size: .72rem; font-weight: 900;
+    min-width: 24px; height: 24px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center; padding: 0 5px;
+    border: 2px solid #0b1120;
+  }
+
+  /* iOS Dock */
+  .dock-wrap { padding: 8px 16px 18px; display: flex; justify-content: center; }
+  .ios-dock {
+    display: flex; align-items: center; justify-content: space-around; gap: 16px;
+    background: rgba(22,34,56,.78); backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.15); border-radius: 26px;
+    padding: 10px 20px; width: 100%; max-width: 420px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.5);
+  }
+  .dock-btn {
+    width: 48px; height: 48px; border-radius: 14px; font-size: 1.35rem;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    background: rgba(255,255,255,.1);
+  }
+
+  /* Forms & Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 820px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  .field label { display: block; font-size: .8rem; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
+  .input {
+    width: 100%; padding: 10px 12px; border-radius: 11px;
+    background: var(--input); border: 1.5px solid var(--border); color: var(--text);
+    font-size: .9rem; font-weight: 600; outline: none;
+  }
+  .input:focus { border-color: var(--gold); }
+  .input[readonly] { background: #131f36; color: var(--gold); }
+
+  /* Dynamic Receipt Rows */
+  .line-card {
+    background: rgba(10,16,29,.85); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px; margin-bottom: 10px;
+    display: grid; grid-template-columns: 2fr 1.6fr 1fr auto; gap: 10px; align-items: end;
+  }
+  @media (max-width: 720px) { .line-card { grid-template-columns: 1fr; } }
+  .line-info { font-size: .8rem; color: #cbd5e1; background: rgba(255,255,255,.04); border-radius: 10px; padding: 9px 10px; min-height: 40px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; min-width: 680px; }
+  th { background: #0b1323; color: var(--cyan); font-weight: 800; padding: 11px 10px; text-align: right; font-size: .84rem; border-bottom: 1px solid var(--border); }
+  td { padding: 10px; border-bottom: 1px solid rgba(37,54,87,.65); font-size: .84rem; vertical-align: middle; }
+  tr:hover td { background: rgba(255,255,255,.03); }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); background: #0b1323; display: inline-flex; align-items: center; justify-content: center; }
+
+  /* Badges */
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .74rem; font-weight: 800; }
+  .badge-gold { background: rgba(245,185,66,.2); color: #fde68a; }
+  .badge-green { background: rgba(16,185,129,.2); color: #6ee7b7; }
+  .badge-red { background: rgba(239,68,68,.2); color: #fca5a5; }
+  .badge-cyan { background: rgba(56,189,248,.2); color: #7dd3fc; }
+
+  /* Sub tabs */
+  .subtabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .subtab { padding: 10px 18px; border-radius: 12px; font-weight: 800; font-size: .88rem; background: rgba(255,255,255,.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,.12); }
+  .subtab.active { background: var(--gold); color: #0b1120; border-color: var(--gold); }
+
+  /* Quote Hero */
+  .quote-hero {
+    margin-top: 16px; text-align: center; padding: 26px 18px;
+    background: rgba(0,0,0,.38); border: 2px solid rgba(245,185,66,.65); border-radius: 20px;
+  }
+  .quote-price { font-size: 3rem; font-weight: 900; color: var(--gold); margin: 10px 0; }
+
+  /* Applicant Cards */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .applicant-card {
+    background: rgba(10,16,29,.82); border: 1px solid var(--border); border-radius: 18px;
+    padding: 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .applicant-photo { width: 86px; height: 86px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #0f172a; }
+  .applicant-meta { width: 100%; background: rgba(255,255,255,.04); border-radius: 12px; padding: 10px; text-align: right; font-size: .82rem; color: #cbd5e1; line-height: 1.7; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,.8); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+  }
+  .modal-box {
+    background: #101828; border: 1px solid #334155; border-radius: 24px;
+    padding: 22px; width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 25px 60px rgba(0,0,0,.6);
+  }
+  .modal-box.wide { max-width: 880px; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #253657; }
+  .modal-head h3 { font-size: 1.1rem; font-weight: 900; color: var(--gold); }
+
+  /* Toast */
+  #toast-box { position: fixed; bottom: 20px; left: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; max-width: 320px; pointer-events: none; }
+  .toast {
+    background: #0f172a; color: #fff; border-right: 4px solid var(--gold);
+    padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: .88rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,.5);
+  }
+  .toast.ok { border-color: var(--green); }
+  .toast.err { border-color: var(--red); }
+
+  /* Unified Official Print Area */
+  #print-area { display: none; }
+  @media print {
+    @page { size: A5 portrait; margin: 6mm; }
+    body * { visibility: hidden !important; }
+    #print-area, #print-area * { visibility: visible !important; }
+    #print-area {
+      display: block !important; position: absolute; inset: 0; width: 100%;
+      background: #fff !important; color: #111 !important; direction: rtl; padding: 10px;
+      font-family: "Tajawal", "Cairo", Tahoma, Arial, sans-serif;
+    }
+    .v-box { border: 2.5px solid #b45309; border-radius: 14px; padding: 16px; background: #fff !important; }
+    .v-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #d97706; padding-bottom: 10px; margin-bottom: 12px; gap: 10px; }
+    .v-logo { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid #b45309; background: #000; }
+    .v-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #fef3c7 !important; border: 1px solid #f59e0b; border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; font-size: 13px; font-weight: 800; }
+    .v-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 13px; }
+    .v-table th { background: #1e293b !important; color: #fbbf24 !important; border: 1.5px solid #334155; padding: 8px; text-align: center; }
+    .v-table td { border: 1.5px solid #64748b; padding: 8px; text-align: center; font-weight: 700; color: #0f172a !important; }
+    .v-table td.right { text-align: right; }
+    .v-note { background: #f1f5f9 !important; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    .v-foot { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #d97706; padding-top: 10px; gap: 10px; flex-wrap: wrap; }
+    .v-total { border: 2px solid #b45309; background: #fffbeb !important; border-radius: 10px; padding: 7px 14px; font-size: 15px; font-weight: 900; color: #78350f !important; }
+    .v-phones { font-size: 13px; font-weight: 800; direction: ltr; color: #0f172a !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toast-box"></div>
+
+<!-- ==================== 1. الواجهة الرئيسية ==================== -->
+<div id="view-home" class="hero-bg">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>استوديو الطف لتصوير المناسبات وطباعة الصور</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span id="fb-status-home" class="badge badge-cyan">Firebase: جاري الاتصال...</span>
+      <button type="button" class="btn btn-gold" onclick="openPinModal()">الإدارة 🔒</button>
+    </div>
+  </header>
+
+  <main class="hero-main">
+    <div class="hero-card">
+      <div class="logo-ring">
+        <img id="home-logo-img" alt="شعار استوديو الطف">
+      </div>
+      <h1 class="hero-title">استوديو الطف</h1>
+      <p class="hero-sub">تصوير وطباعة جميع أنواع الصور</p>
+      <p class="hero-phones">07860001700 - 07733890993</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-gold btn-block" onclick="openApplyModal('delegate')">التقديم كمندوب</button>
+        <button type="button" class="btn btn-cyan btn-block" onclick="openApplyModal('photographer')">التقديم كمصورة أو مصور</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="social-footer">
+    <p>للتواصل والحجز المباشر</p>
+    <div class="social-row">
+      <a class="social-link" href="https://facebook.com" target="_blank" rel="noopener" title="فيسبوك">
+        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+      </a>
+      <a class="social-link" href="https://instagram.com" target="_blank" rel="noopener" title="إنستغرام">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+      </a>
+      <a class="social-link" href="https://wa.me/9647860001700" target="_blank" rel="noopener" title="واتساب">
+        <svg viewBox="0 0 24 24"><path d="M16.75 13.96c.25.13.41.2.46.3.06.11.04.61-.21 1.18-.2.56-1.24 1.1-1.7 1.12-.46.02-.47.36-2.96-.73-2.49-1.09-3.99-3.75-4.11-3.92-.12-.17-.96-1.38-.92-2.61.05-1.22.69-1.8.95-2.04.24-.26.51-.29.68-.26h.47c.15 0 .36-.06.55.45l.69 1.87c.06.13.1.28.01.44l-.27.41-.39.42c-.12.12-.26.25-.12.5.12.26.62 1.09 1.32 1.78.91.88 1.71 1.17 1.95 1.3.24.14.39.12.54-.04l.81-.94c.19-.25.35-.19.58-.11l1.67.88M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10c-1.97 0-3.8-.57-5.35-1.55L2 22l1.55-4.65A9.97 9.97 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8c0 1.72.54 3.31 1.46 4.61L4.5 19.5l2.89-.96A7.95 7.95 0 0 0 12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8z"/></svg>
+      </a>
+      <a class="social-link" href="https://tiktok.com" target="_blank" rel="noopener" title="تيك توك">
+        <svg viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+      </a>
+      <a class="social-link" href="https://t.me" target="_blank" rel="noopener" title="تليجرام">
+        <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      </a>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== 2. لوحة الإدارة (واجهة Apple iOS) ==================== -->
+<div id="view-admin" class="ios-bg hidden">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button id="btn-back-ios" type="button" class="btn btn-sm hidden" onclick="showIosHome()">← رجوع للشاشة الرئيسية</button>
+      <span id="admin-title" style="font-weight:900;color:#fff;">إدارة استوديو الطف</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span id="fb-status-admin" class="badge badge-cyan">Firebase: جاري الاتصال...</span>
+      <span id="ios-clock" style="font-size:.82rem;color:var(--muted);font-weight:700;"></span>
+      <button type="button" class="btn btn-sm btn-cyan" onclick="exportBackup()">نسخ احتياطي</button>
+      <button type="button" class="btn btn-sm btn-red" onclick="exitAdmin()">خروج وقفل</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="ios-home">
+      <div class="glass ios-widget">
+        <div class="ios-widget-info">
+          <img id="admin-logo-img" class="ios-widget-logo" alt="الشعار">
+          <div>
+            <h2 style="font-size:1.2rem;font-weight:900;">مرحباً بك في إدارة استوديو الطف</h2>
+            <p style="font-size:.82rem;color:var(--muted);">اختر التطبيق المطلوب من الأيقونات بالأسفل</p>
+          </div>
+        </div>
+        <div class="ios-stats">
+          <div class="stat-pill"><small>الجلسات</small><strong id="stat-sessions">0</strong></div>
+          <div class="stat-pill"><small>الطباعة</small><strong id="stat-prints" style="color:var(--cyan);">0</strong></div>
+          <div class="stat-pill"><small>المتقدمين</small><strong id="stat-applicants" style="color:var(--green);">0</strong></div>
+        </div>
+      </div>
+
+      <div class="ios-grid">
+        <button type="button" class="app-tile" onclick="openApp('app-sessions','حجز جلسة تصوير')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#fbbf24,#ea580c);">📷</div>
+          <span class="app-label">حجز جلسة تصوير</span>
+        </button>
+        <button type="button" class="app-tile" onclick="openApp('app-prints','حجز طباعة صور')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#38bdf8,#1d4ed8);">🖨️</div>
+          <span class="app-label">حجز طباعة صور</span>
+        </button>
+        <button type="button" class="app-tile" onclick="openApp('app-quotes','عرض السعر')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#34d399,#0f766e);">💰</div>
+          <span class="app-label">عرض السعر</span>
+        </button>
+        <button type="button" class="app-tile" onclick="openApp('app-delegates','المندوبين')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#a855f7,#6d28d9);">🧑‍💼</div>
+          <span class="app-label">المندوبين</span>
+        </button>
+        <button type="button" class="app-tile" onclick="openApp('app-photographers','المصورين')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#ec4899,#be123c);">🎥</div>
+          <span class="app-label">المصورين</span>
+        </button>
+        <button type="button" class="app-tile" onclick="openApp('app-inventory','المخزن والباقات')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#64748b,#334155);">📦</div>
+          <span class="app-label">المخزن</span>
+        </button>
+        <button type="button" class="app-tile" onclick="openApp('app-equipment','المواد المستلمة')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#06b6d4,#0e7490);">📋</div>
+          <span class="app-label">المواد المستلمة</span>
+        </button>
+        <button type="button" class="app-tile" onclick="openApp('app-applicants','سجل المتقدمين')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#facc15,#b45309);color:#0b1120;">
+            🪪<span id="badge-applicants" class="app-badge hidden">0</span>
+          </div>
+          <span class="app-label" style="color:#fde68a;">سجل المتقدمين</span>
+        </button>
+        <button type="button" class="app-tile" onclick="openApp('app-logo','تغيير الشعار')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#f59e0b,#78350f);">🖼️</div>
+          <span class="app-label">تغيير الشعار</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="app-sessions" class="app-panel hidden">
+      <div class="glass">
+        <div class="section-title"><span>تسجيل حجز جلسة تصوير (وصل كامل)</span></div>
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="field">
+            <label>نوع الحجز</label>
+            <select id="sess-type" class="input" onchange="toggleSessType()">
+              <option value="direct">زبون مباشر</option>
+              <option value="delegate">مندوب</option>
+            </select>
+          </div>
+          <div class="field hidden" id="sess-del-wrap">
+            <label>اختر المندوب</label>
+            <select id="sess-del-id" class="input"></select>
+          </div>
+          <div class="field"><label>اسم الزبون</label><input id="sess-customer" class="input" placeholder="الاسم الكامل"></div>
+          <div class="field"><label>رقم الهاتف</label><input id="sess-phone" class="input" type="tel" placeholder="07XXXXXXXXX"></div>
+          <div class="field">
+            <label>نوع المناسبة</label>
+            <select id="sess-event" class="input">
+              <option value="زفاف">زفاف</option><option value="حنة">حنة</option><option value="تخرج">تخرج</option>
+              <option value="أطفال / مواليد">أطفال / مواليد</option><option value="خطوبة">خطوبة</option><option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div class="field"><label>تاريخ المناسبة</label><input id="sess-date" class="input" type="date"></div>
+          <div class="field"><label>وقت المناسبة</label><input id="sess-time" class="input" type="time"></div>
+          <div class="field">
+            <label>مكان التصوير</label>
+            <select id="sess-place" class="input">
+              <option value="قاعة">قاعة</option><option value="بيت">بيت</option><option value="حديقة عامة">حديقة عامة</option><option value="أخرى">أخرى</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <span>الوصل الكامل (باقات وعروض التصوير)</span>
+          <button type="button" class="btn btn-gold btn-sm" onclick="addSessLine()">+ إضافة</button>
+        </div>
+        <div id="sess-lines"></div>
+
+        <div class="grid-4" style="margin:14px 0;">
+          <div class="field"><label>المجموع الكلي للزبون (د.ع)</label><input id="sess-total" class="input" readonly value="0"></div>
+          <div class="field hidden" id="sess-profit-wrap"><label style="color:var(--green);">ربح المندوب الداخلي (د.ع)</label><input id="sess-profit" class="input" readonly value="0" style="color:var(--green);"></div>
+          <div class="field"><label>المبلغ المستلم (د.ع)</label><input id="sess-paid" class="input" type="number" min="0" value="0" oninput="recalcSess()"></div>
+          <div class="field"><label>المبلغ المتبقي (د.ع)</label><input id="sess-rem" class="input" readonly value="0" style="color:#f87171;"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" onclick="saveSession(false)">حفظ الوصل</button>
+          <button type="button" class="btn btn-green" onclick="saveSession(true)">حفظ وطباعة الوصل</button>
+        </div>
+      </div>
+
+      <div class="glass">
+        <div class="section-title">سجل حجوزات جلسات التصوير</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>النوع</th><th>الزبون / الهاتف</th><th>المناسبة</th><th>التاريخ</th><th>الباقات</th><th>سعر الزبون</th><th>ربح المندوب</th><th>المتبقي</th><th>إجراءات</th></tr></thead>
+            <tbody id="tbody-sessions"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="app-prints" class="app-panel hidden">
+      <div class="glass">
+        <div class="section-title"><span>تسجيل طلب طباعة صور (وصل كامل)</span></div>
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="field">
+            <label>الطلب عن طريق</label>
+            <select id="print-type" class="input" onchange="togglePrintType()">
+              <option value="direct">زبون مباشر</option>
+              <option value="delegate">مندوب</option>
+            </select>
+          </div>
+          <div class="field hidden" id="print-del-wrap">
+            <label>اختر المندوب</label>
+            <select id="print-del-id" class="input"></select>
+          </div>
+          <div class="field"><label>اسم الزبون الكامل</label><input id="print-customer" class="input" placeholder="الاسم الكامل"></div>
+          <div class="field"><label>رقم الهاتف</label><input id="print-phone" class="input" type="tel" placeholder="07XXXXXXXXX"></div>
+        </div>
+
+        <div class="section-title">
+          <span>الوصل الكامل (أنواع الصور والقياسات)</span>
+          <button type="button" class="btn btn-cyan btn-sm" onclick="addPrintLine()">+ إضافة</button>
+        </div>
+        <div id="print-lines"></div>
+
+        <div class="grid-4" style="margin:14px 0;">
+          <div class="field"><label>المجموع الكلي للزبون (د.ع)</label><input id="print-total" class="input" readonly value="0"></div>
+          <div class="field hidden" id="print-profit-wrap"><label style="color:var(--green);">ربح المندوب الداخلي (د.ع)</label><input id="print-profit" class="input" readonly value="0" style="color:var(--green);"></div>
+          <div class="field"><label>المبلغ المستلم (د.ع)</label><input id="print-paid" class="input" type="number" min="0" value="0" oninput="recalcPrint()"></div>
+          <div class="field"><label>المبلغ المتبقي (د.ع)</label><input id="print-rem" class="input" readonly value="0" style="color:#f87171;"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-cyan" onclick="savePrintOrder(false)">حفظ الوصل</button>
+          <button type="button" class="btn btn-green" onclick="savePrintOrder(true)">حفظ وطباعة الوصل</button>
+        </div>
+      </div>
+
+      <div class="glass">
+        <div class="section-title">سجل طلبات طباعة الصور</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>التاريخ</th><th>الطلب عن طريق</th><th>الزبون</th><th>التفاصيل</th><th>سعر الزبون</th><th>ربح المندوب</th><th>المتبقي</th><th>إجراءات</th></tr></thead>
+            <tbody id="tbody-prints"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="app-quotes" class="app-panel hidden">
+      <div class="glass">
+        <div class="section-title">عرض السعر السريع وطباعة عرض الأسعار</div>
+        <div class="grid-3">
+          <div class="field"><label>اختر مادة أو باقة من المخزن</label><select id="quote-select" class="input" onchange="onQuoteSelect()"></select></div>
+          <div class="field"><label>العدد</label><input id="quote-qty" class="input" type="number" min="1" value="1"></div>
+          <div class="field" style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-green btn-block" onclick="addQuoteItem()">+ إضافة لقائمة عرض السعر</button></div>
+        </div>
+
+        <div class="quote-hero">
+          <span id="quote-badge" class="badge badge-gold">اختر عنصراً لعرض سعره</span>
+          <div id="quote-name" style="font-size:1.3rem;font-weight:900;margin-top:8px;">—</div>
+          <div id="quote-price" class="quote-price">0 د.ع</div>
+          <div id="quote-details" style="font-size:.9rem;color:var(--muted);">—</div>
+        </div>
+      </div>
+
+      <div class="glass">
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="field"><label>اسم الزبون / الجهة</label><input id="quote-customer" class="input" placeholder="مثال: فاطمة المحترمة"></div>
+          <div class="field" style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-gold btn-block" onclick="printQuoteVoucher()">طباعة عرض السعر</button></div>
+          <div class="field" style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-red btn-block" onclick="clearQuoteItems()">تفريغ القائمة</button></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>التفاصيل</th><th>العدد</th><th>السعر</th><th>السعر الكلي</th><th>حذف</th></tr></thead>
+            <tbody id="tbody-quotes"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;text-align:left;font-size:1.1rem;font-weight:900;color:var(--gold);">
+          المجموع الكلي: <span id="quote-total">0 د.ع</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="app-delegates" class="app-panel hidden">
+      <div class="glass">
+        <div class="section-title">إضافة مندوب يدوياً</div>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="field"><label>اسم المندوب</label><input id="del-name" class="input" placeholder="الاسم الكامل"></div>
+          <div class="field"><label>رقم الهاتف</label><input id="del-phone" class="input" type="tel" placeholder="07XXXXXXXXX"></div>
+          <div class="field"><label>المحافظة / ملاحظات</label><input id="del-notes" class="input" placeholder="كربلاء المقدسة"></div>
+        </div>
+        <button type="button" class="btn btn-purple" onclick="addDelegate()">إضافة مندوب</button>
+      </div>
+      <div class="glass">
+        <div class="section-title">قائمة المندوبين والأرباح</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الصورة</th><th>الاسم</th><th>الهاتف</th><th>الملاحظات</th><th>العمليات</th><th>إجمالي الأرباح</th><th>المتبقي</th><th>إجراءات</th></tr></thead>
+            <tbody id="tbody-delegates"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="app-photographers" class="app-panel hidden">
+      <div class="glass">
+        <div class="section-title">إضافة مصور / مصورة يدوياً</div>
+        <div class="grid-4" style="margin-bottom:12px;">
+          <div class="field"><label>الاسم الكامل</label><input id="ph-name" class="input"></div>
+          <div class="field"><label>رقم الهاتف</label><input id="ph-phone" class="input" type="tel"></div>
+          <div class="field"><label>التخصص</label><input id="ph-spec" class="input" placeholder="أعراس / فيديو"></div>
+          <div class="field"><label>المحافظة / ملاحظات</label><input id="ph-notes" class="input"></div>
+        </div>
+        <button type="button" class="btn btn-cyan" onclick="addPhotographer()">إضافة مصور</button>
+      </div>
+      <div class="glass">
+        <div class="section-title">قائمة المصورين والمصورات</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الصورة</th><th>الاسم</th><th>الهاتف</th><th>التخصص</th><th>ملاحظات</th><th>إجراءات</th></tr></thead>
+            <tbody id="tbody-photographers"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="app-inventory" class="app-panel hidden">
+      <div class="subtabs">
+        <button type="button" id="inv-btn-items" class="subtab active" onclick="switchInvTab('items')">المواد الموجودة في المخزن</button>
+        <button type="button" id="inv-btn-pkgs" class="subtab" onclick="switchInvTab('pkgs')">الباقات الخاصة بجلسات التصوير</button>
+      </div>
+
+      <div id="inv-sec-items">
+        <div class="glass">
+          <div class="section-title">إضافة / تعديل مادة في المخزن</div>
+          <input type="hidden" id="item-edit-id">
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div class="field"><label>اسم المادة</label><input id="item-name" class="input" placeholder="طباعة صور 10x15"></div>
+            <div class="field"><label>الكمية</label><input id="item-qty" class="input" type="number" min="1" oninput="calcItemUnit()"></div>
+            <div class="field"><label>السعر الإجمالي (د.ع)</label><input id="item-total" class="input" type="number" min="0" oninput="calcItemUnit()"></div>
+            <div class="field"><label style="color:var(--cyan);">الكلفة تلقائياً للقطعة (د.ع)</label><input id="item-unit" class="input" readonly value="0"></div>
+            <div class="field"><label>سعر المندوب للقطعة (د.ع)</label><input id="item-agent" class="input" type="number" min="0"></div>
+            <div class="field"><label>سعر الزبون للقطعة (د.ع)</label><input id="item-cust" class="input" type="number" min="0"></div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-gold" onclick="saveInvItem()">حفظ المادة</button>
+            <button type="button" class="btn" onclick="resetInvItemForm()">مسح</button>
+          </div>
+        </div>
+        <div class="glass">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>اسم المادة</th><th>الكمية</th><th>الإجمالي</th><th>الكلفة/قطعة</th><th>سعر المندوب</th><th>سعر الزبون</th><th>إجراءات</th></tr></thead>
+              <tbody id="tbody-items"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="inv-sec-pkgs" class="hidden">
+        <div class="glass">
+          <div class="section-title">إضافة / تعديل باقة تصوير</div>
+          <input type="hidden" id="pkg-edit-id">
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div class="field"><label>اسم الباقة</label><input id="pkg-name" class="input" placeholder="الباقة الملكية"></div>
+            <div class="field"><label>سعر المندوب (د.ع)</label><input id="pkg-agent" class="input" type="number" min="0"></div>
+            <div class="field"><label>سعر الزبون (د.ع)</label><input id="pkg-cust" class="input" type="number" min="0"></div>
+          </div>
+          <div class="field" style="margin-bottom:12px;"><label>تفاصيل التصوير</label><textarea id="pkg-details" class="input" rows="2"></textarea></div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-gold" onclick="savePackage()">حفظ الباقة</button>
+            <button type="button" class="btn" onclick="resetPkgForm()">مسح</button>
+          </div>
+        </div>
+        <div class="glass">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>اسم الباقة</th><th>التفاصيل</th><th>سعر المندوب</th><th>سعر الزبون</th><th>إجراءات</th></tr></thead>
+              <tbody id="tbody-packages"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="app-equipment" class="app-panel hidden">
+      <div class="glass">
+        <div class="section-title">تسجيل تسليم مواد لمصور</div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="field"><label>اسم المصور</label><select id="eq-ph" class="input"></select></div>
+          <div class="field"><label>تاريخ التسليم</label><input id="eq-date" class="input" type="date"></div>
+        </div>
+        <div class="field" style="margin-bottom:12px;"><label>تفاصيل المواد المسلمة</label><textarea id="eq-details" class="input" rows="2" placeholder="كاميرا + عدسة + فلاش + بطاريات..."></textarea></div>
+        <button type="button" class="btn btn-cyan" onclick="addEquipment()">تسجيل التسليم</button>
+      </div>
+      <div class="glass">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>اسم المصور</th><th>التاريخ</th><th>تفاصيل المواد</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+            <tbody id="tbody-equipment"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="app-applicants" class="app-panel hidden">
+      <div class="subtabs">
+        <button type="button" id="app-tab-del" class="subtab active" onclick="switchApplicantsTab('delegate')">متقدمو المندوبين</button>
+        <button type="button" id="app-tab-ph" class="subtab" onclick="switchApplicantsTab('photographer')">متقدمو المصورين والمصورات</button>
+      </div>
+      <div id="applicants-grid" class="cards-grid"></div>
+    </div>
+
+    <div id="app-logo" class="app-panel hidden">
+      <div class="glass" style="text-align:center;max-width:480px;margin:0 auto;">
+        <div class="section-title" style="justify-content:center;">تغيير شعار استوديو الطف</div>
+        <div class="logo-ring" style="width:150px;height:150px;margin-bottom:16px;">
+          <img id="settings-logo-img" alt="الشعار الحالي">
+        </div>
+        <p style="font-size:.86rem;color:var(--muted);margin-bottom:16px;">ارفع صورة الشعار الجديدة (سيتم حفظها تلقائياً ومزامنتها مع Firebase).</p>
+        <input type="file" id="logo-upload-input" accept="image/*" class="input" style="margin-bottom:12px;" onchange="handleLogoUpload(this)">
+        <button type="button" class="btn btn-red" onclick="resetDefaultLogo()">استعادة الشعار الذهبي الافتراضي</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dock-wrap">
+    <div class="ios-dock">
+      <button type="button" class="dock-btn" onclick="showIosHome()" title="الشاشة الرئيسية">🏠</button>
+      <button type="button" class="dock-btn" style="background:linear-gradient(135deg,#fbbf24,#ea580c);" onclick="openApp('app-sessions','حجز جلسة تصوير')" title="حجز جلسة">📷</button>
+      <button type="button" class="dock-btn" style="background:linear-gradient(135deg,#38bdf8,#1d4ed8);" onclick="openApp('app-prints','حجز طباعة صور')" title="طباعة صور">🖨️</button>
+      <button type="button" class="dock-btn" style="background:linear-gradient(135deg,#facc15,#b45309);color:#0b1120;" onclick="openApp('app-applicants','سجل المتقدمين')" title="سجل المتقدمين">🪪</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== نافذة الرمز السري ==================== -->
+<div id="modal-pin" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:360px;text-align:center;">
+    <h3 style="font-size:1.25rem;font-weight:900;margin-bottom:6px;">الدخول إلى الإدارة</h3>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px;">أدخل الرمز السري الخاص بإدارة استوديو الطف</p>
+    <input id="pin-input" type="password" inputmode="numeric" maxlength="6" class="input" style="text-align:center;font-size:1.6rem;letter-spacing:.35em;margin-bottom:14px;" placeholder="••••••" onkeydown="if(event.key==='Enter')verifyPin()">
+    <div style="display:flex;gap:10px;">
+      <button type="button" class="btn btn-gold btn-block" onclick="verifyPin()">دخول</button>
+      <button type="button" class="btn btn-block" onclick="closeModal('modal-pin')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== نافذة استمارة التقديم ==================== -->
+<div id="modal-apply" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="apply-title">استمارة التقديم</h3>
+      <button type="button" class="btn btn-sm" onclick="closeModal('modal-apply')">✕</button>
+    </div>
+    <input type="hidden" id="apply-role">
+    <div style="text-align:center;margin-bottom:12px;">
+      <img id="apply-preview" class="applicant-photo hidden" alt="معاينة" style="margin:0 auto 8px;">
+      <label class="btn btn-sm btn-cyan" style="cursor:pointer;">
+        اختيار صورة شخصية
+        <input type="file" id="apply-photo" accept="image/*" class="hidden" onchange="previewApplicantPhoto(this)">
+      </label>
+    </div>
+    <div class="field" style="margin-bottom:10px;"><label>اسم المتقدم الكامل</label><input id="apply-name" class="input" placeholder="الاسم الثلاثي"></div>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="field"><label>تاريخ الميلاد</label><input id="apply-dob" class="input" type="date"></div>
+      <div class="field"><label>رقم الهاتف</label><input id="apply-phone" class="input" type="tel" placeholder="07XXXXXXXXX"></div>
+    </div>
+    <div class="field" style="margin-bottom:14px;">
+      <label>المحافظة</label>
+      <select id="apply-gov" class="input">
+        <option value="بغداد">بغداد</option><option value="كربلاء المقدسة">كربلاء المقدسة</option><option value="النجف الأشرف">النجف الأشرف</option>
+        <option value="البصرة">البصرة</option><option value="بابل">بابل</option><option value="ذي قار">ذي قار</option>
+        <option value="ميسان">ميسان</option><option value="المثنى">المثنى</option><option value="القادسية">القادسية</option>
+        <option value="واسط">واسط</option><option value="ديالى">ديالى</option><option value="الأنبار">الأنبار</option>
+        <option value="صلاح الدين">صلاح الدين</option><option value="نينوى">نينوى</option><option value="كركوك">كركوك</option>
+        <option value="أربيل">أربيل</option><option value="السليمانية">السليمانية</option><option value="دهوك">دهوك</option>
+      </select>
+    </div>
+    <button type="button" class="btn btn-gold btn-block" onclick="submitApplication()">إرسال الاستمارة</button>
+  </div>
+</div>
+
+<!-- ==================== نافذة تفاصيل المندوب وصرف المبلغ ==================== -->
+<div id="modal-delegate" class="modal-backdrop hidden">
+  <div class="modal-box wide">
+    <div class="modal-head">
+      <h3 id="del-modal-title">تفاصيل المندوب</h3>
+      <button type="button" class="btn btn-sm" onclick="closeModal('modal-delegate')">✕</button>
+    </div>
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div class="stat-pill"><small>إجمالي الأرباح</small><strong id="del-total-profit" style="color:var(--green);">0 د.ع</strong></div>
+      <div class="stat-pill"><small>المصروف سابقاً</small><strong id="del-total-paid" style="color:var(--gold);">0 د.ع</strong></div>
+      <div class="stat-pill"><small>الرصيد المتبقي للصرف</small><strong id="del-balance" style="color:var(--cyan);">0 د.ع</strong></div>
+    </div>
+
+    <div class="glass" style="margin-bottom:14px;background:rgba(0,0,0,.3);">
+      <div class="section-title">صرف مبلغ للمندوب</div>
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div class="field"><label>مبلغ الصرف (د.ع)</label><input id="payout-amount" class="input" type="number" min="1"></div>
+        <div class="field" style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-cyan btn-block" onclick="fillFullPayout()">صرف الكل</button></div>
+        <div class="field"><label>ملاحظة / بيان الصرف</label><input id="payout-note" class="input" placeholder="صرف أرباح مندوب"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-green" onclick="savePayout(false)">صرف المبلغ</button>
+        <button type="button" class="btn btn-gold" onclick="savePayout(true)">صرف وطباعة الوصل</button>
+      </div>
+    </div>
+
+    <div class="section-title" style="font-size:1rem;">سجل الصرفيات السابقة</div>
+    <div class="table-wrap" style="margin-bottom:16px;">
+      <table>
+        <thead><tr><th>التاريخ</th><th>المبلغ المصروف</th><th>البيان</th><th>المتبقي بعد الصرف</th><th>طباعة</th></tr></thead>
+        <tbody id="tbody-del-payouts"></tbody>
+      </table>
+    </div>
+
+    <div class="section-title" style="font-size:1rem;">الحجوزات والأرباح المرحّلة</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>النوع</th><th>التاريخ</th><th>الزبون</th><th>التفاصيل</th><th>سعر الزبون</th><th>صافي الربح</th></tr></thead>
+        <tbody id="tbody-del-ledger"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== منطقة الطباعة الرسمية الموحّدة ==================== -->
+<div id="print-area"></div>
+
+<!-- ==================== Firebase SDK (ESM) ==================== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getDatabase, ref, set, onValue, get } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+  import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBqboWyXvh_Dhbx0EfCRc2bSTcrX2X0hqw",
+    authDomain: "studio-f3068.firebaseapp.com",
+    databaseURL: "https://studio-f3068-default-rtdb.firebaseio.com",
+    projectId: "studio-f3068",
+    storageBucket: "studio-f3068.firebasestorage.app",
+    messagingSenderId: "188433777643",
+    appId: "1:188433777643:web:0618c0b2bc03107429cfae",
+    measurementId: "G-0WQ6JE1T6H"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const rtdb = getDatabase(app);
+  const dbRef = ref(rtdb, "altaf_studio/db");
+
+  isSupported().then((ok) => {
+    if (ok) {
+      try { getAnalytics(app); } catch (_) {}
+    }
+  }).catch(() => {});
+
+  window.__ALTAF_FIREBASE__ = {
+    dbRef,
+    set,
+    onValue,
+    get,
+    setStatus(text, cls) {
+      ["fb-status-home", "fb-status-admin"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text;
+        el.className = "badge " + (cls || "badge-cyan");
+      });
+    }
+  };
+</script>
+
+<!-- ==================== منطق النظام الكامل ==================== -->
+<script>
+(function() {
+  "use strict";
+
+  var ADMIN_PIN = "199362";
+  var STORAGE_KEY = "altaf_studio_clean_v1";
+
+  var DEFAULT_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">' +
+    '<defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">' +
+    '<stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#f5b942"/><stop offset="100%" stop-color="#b45309"/>' +
+    '</linearGradient></defs>' +
+    '<rect width="300" height="300" fill="#000"/>' +
+    '<path d="M150 26 C150 26 226 116 226 174 C226 220 192 252 150 252 C108 252 74 220 74 174 C74 116 150 26 150 26 Z" fill="none" stroke="url(#g)" stroke-width="6"/>' +
+    '<text x="150" y="136" text-anchor="middle" fill="url(#g)" font-size="38" font-weight="900" font-family="Arial">استوديو</text>' +
+    '<text x="150" y="196" text-anchor="middle" fill="url(#g)" font-size="58" font-weight="900" font-family="Arial">الطف</text>' +
+    '<text x="150" y="278" text-anchor="middle" fill="#eab308" font-size="14" font-weight="700" font-family="Arial">07860001700 - 07733890993</text>' +
+    '</svg>'
+  );
+
+  var defaultDB = {
+    logo: DEFAULT_LOGO,
+    items: [
+      { id: 1, name: "طباعة صور قياس 10x15", qty: 100, totalCost: 25000, unitCost: 250, agentPrice: 500, customerPrice: 1000 },
+      { id: 2, name: "طباعة صور قياس 15x21", qty: 50, totalCost: 50000, unitCost: 1000, agentPrice: 2000, customerPrice: 3500 }
+    ],
+    packages: [
+      { id: 101, name: "الباقة الفضية (مناسبات)", details: "تصوير فوتوغرافي مفتوح + تعديل 50 صورة + فلاش", agentPrice: 120000, customerPrice: 150000 },
+      { id: 102, name: "الباقة الملكية (أعراس)", details: "تصوير فوتو وفيديو كامل + ألبوم حراري فاخر + لوحة جدارية", agentPrice: 380000, customerPrice: 450000 }
+    ],
+    delegates: [
+      { id: 201, name: "أحمد علي", phone: "07701234567", notes: "كربلاء المقدسة", photo: "" }
+    ],
+    photographers: [
+      { id: 301, name: "حسين محمد", phone: "07801234567", spec: "أعراس وفيديو", notes: "كربلاء المقدسة", photo: "" }
+    ],
+    applicants: [],
+    sessions: [],
+    printOrders: [],
+    equipment: [],
+    payouts: []
+  };
+
+  function normalizeDB(parsed) {
+    var base = JSON.parse(JSON.stringify(defaultDB));
+    var merged = Object.assign({}, base, parsed || {});
+    ["items","packages","delegates","photographers","applicants","sessions","printOrders","equipment","payouts"].forEach(function(k) {
+      if (!Array.isArray(merged[k])) merged[k] = [];
+    });
+    if (!merged.logo) merged.logo = DEFAULT_LOGO;
+    return merged;
+  }
+
+  function loadDB() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaultDB));
+      return normalizeDB(JSON.parse(raw));
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultDB));
+    }
+  }
+
+  var db = loadDB();
+  var isAuthed = false;
+  var isRemoteSync = false;
+  var tempAppPhoto = "";
+  var appFilter = "delegate";
+  var sessLines = [{ id: 1, pkgId: "" }];
+  var printLines = [{ id: 1, itemId: "", qty: 1 }];
+  var quoteItems = [];
+  var activeDelId = null;
+
+  function saveDB() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+    if (isRemoteSync) return;
+    var fb = window.__ALTAF_FIREBASE__;
+    if (!fb) return;
+    fb.setStatus("Firebase: جاري الحفظ...", "badge-gold");
+    fb.set(fb.dbRef, db).then(function() {
+      fb.setStatus("Firebase: متصل ومزامَن", "badge-green");
+    }).catch(function() {
+      fb.setStatus("Firebase: خطأ في المزامنة (محلي)", "badge-red");
+    });
+  }
+
+  function initFirebaseSync() {
+    var fb = window.__ALTAF_FIREBASE__;
+    if (!fb) {
+      setTimeout(initFirebaseSync, 250);
+      return;
+    }
+    fb.get(fb.dbRef).then(function(snap) {
+      if (!snap.exists()) {
+        return fb.set(fb.dbRef, db);
+      }
+    }).catch(function() {
+      fb.setStatus("Firebase: وضع محلي", "badge-red");
+    });
+
+    fb.onValue(fb.dbRef, function(snap) {
+      if (!snap.exists()) return;
+      var remote = snap.val();
+      if (!remote || typeof remote !== "object") return;
+      isRemoteSync = true;
+      db = normalizeDB(remote);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+      applyLogo();
+      if (isAuthed) renderAll();
+      isRemoteSync = false;
+      fb.setStatus("Firebase: متصل ومزامَن", "badge-green");
+    }, function() {
+      fb.setStatus("Firebase: وضع محلي", "badge-red");
+    });
+  }
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function esc(s) {
+    return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function todayISO() { return new Date().toISOString().split("T")[0]; }
+  function todayAR() {
+    var d = new Date();
+    return d.getDate() + " / " + (d.getMonth() + 1) + " / " + d.getFullYear();
+  }
+
+  function toast(msg, type) {
+    try {
+      var box = $("toast-box");
+      if (!box) return;
+      var el = document.createElement("div");
+      el.className = "toast " + (type === "ok" ? "ok" : type === "err" ? "err" : "");
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 3000);
+    } catch (e) {}
+  }
+
+  function applyLogo() {
+    var src = db.logo || DEFAULT_LOGO;
+    ["home-logo-img", "admin-logo-img", "settings-logo-img"].forEach(function(id) {
+      var img = $(id);
+      if (img) img.src = src;
+    });
+  }
+
+  window.openPinModal = function() {
+    var inp = $("pin-input");
+    if (inp) inp.value = "";
+    $("modal-pin").classList.remove("hidden");
+    setTimeout(function() { if (inp) inp.focus(); }, 80);
+  };
+
+  window.closeModal = function(id) {
+    var el = $(id);
+    if (el) el.classList.add("hidden");
+  };
+
+  window.verifyPin = function() {
+    try {
+      var val = ($("pin-input").value || "").trim();
+      if (val === ADMIN_PIN) {
+        isAuthed = true;
+        closeModal("modal-pin");
+        $("view-home").classList.add("hidden");
+        $("view-admin").classList.remove("hidden");
+        showIosHome();
+        renderAll();
+        toast("مرحباً بك في لوحة الإدارة", "ok");
+      } else {
+        toast("الرمز السري غير صحيح", "err");
+        $("pin-input").value = "";
+      }
+    } catch (e) { toast("خطأ أثناء الدخول", "err"); }
+  };
+
+  window.exitAdmin = function() {
+    isAuthed = false;
+    $("view-admin").classList.add("hidden");
+    $("view-home").classList.remove("hidden");
+    toast("تم قفل الإدارة والعودة للواجهة الرئيسية");
+  };
+
+  window.showIosHome = function() {
+    if (!isAuthed) return;
+    var panels = document.querySelectorAll(".app-panel");
+    for (var i = 0; i < panels.length; i++) panels[i].classList.add("hidden");
+    $("ios-home").classList.remove("hidden");
+    $("btn-back-ios").classList.add("hidden");
+    $("admin-title").textContent = "إدارة استوديو الطف";
+  };
+
+  window.openApp = function(panelId, title) {
+    try {
+      if (!isAuthed) { openPinModal(); return; }
+      var panel = $(panelId);
+      if (!panel) return;
+      $("ios-home").classList.add("hidden");
+      var panels = document.querySelectorAll(".app-panel");
+      for (var i = 0; i < panels.length; i++) panels[i].classList.add("hidden");
+      panel.classList.remove("hidden");
+      $("btn-back-ios").classList.remove("hidden");
+      $("admin-title").textContent = title || "الإدارة";
+      window.scrollTo(0, 0);
+    } catch (e) { toast("تعذر فتح التبويب", "err"); }
+  };
+
+  window.handleLogoUpload = function(input) {
+    if (!input.files || !input.files[0]) return;
+    var r = new FileReader();
+    r.onload = function(e) {
+      db.logo = e.target.result;
+      saveDB();
+      applyLogo();
+      toast("تم تحديث شعار الاستوديو ومزامنته", "ok");
+    };
+    r.readAsDataURL(input.files[0]);
+  };
+
+  window.resetDefaultLogo = function() {
+    db.logo = DEFAULT_LOGO;
+    saveDB();
+    applyLogo();
+    toast("تمت استعادة الشعار الافتراضي", "ok");
+  };
+
+  window.exportBackup = function() {
+    try {
+      var blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "altaf-studio-backup-" + todayISO() + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("تم تحميل النسخة الاحتياطية", "ok");
+    } catch (e) { toast("تعذر التصدير", "err"); }
+  };
+
+  window.openApplyModal = function(role) {
+    tempAppPhoto = "";
+    $("apply-role").value = role;
+    $("apply-title").textContent = role === "delegate" ? "استمارة التقديم كمندوب" : "استمارة التقديم كمصورة أو مصور";
+    $("apply-name").value = ""; $("apply-dob").value = ""; $("apply-phone").value = "";
+    $("apply-preview").classList.add("hidden"); $("apply-preview").src = ""; $("apply-photo").value = "";
+    $("modal-apply").classList.remove("hidden");
+  };
+
+  window.previewApplicantPhoto = function(input) {
+    if (!input.files || !input.files[0]) return;
+    var r = new FileReader();
+    r.onload = function(e) {
+      tempAppPhoto = e.target.result;
+      var img = $("apply-preview");
+      img.src = tempAppPhoto;
+      img.classList.remove("hidden");
+    };
+    r.readAsDataURL(input.files[0]);
+  };
+
+  window.submitApplication = function() {
+    var name = $("apply-name").value.trim();
+    var phone = $("apply-phone").value.trim();
+    var dob = $("apply-dob").value;
+    if (!name || !phone) { toast("يرجى إدخال الاسم ورقم الهاتف", "err"); return; }
+    db.applicants.unshift({
+      id: Date.now(), role: $("apply-role").value, name: name, dob: dob || "—",
+      phone: phone, gov: $("apply-gov").value, photo: tempAppPhoto, appliedAt: todayAR()
+    });
+    saveDB();
+    closeModal("modal-apply");
+    toast("تم إرسال استمارة التقديم بنجاح", "ok");
+    if (isAuthed) renderAll();
+  };
+
+  window.switchApplicantsTab = function(role) {
+    appFilter = role;
+    $("app-tab-del").className = role === "delegate" ? "subtab active" : "subtab";
+    $("app-tab-ph").className = role === "photographer" ? "subtab active" : "subtab";
+    renderApplicants();
+  };
+
+  window.acceptApplicant = function(id) {
+    var a = db.applicants.find(function(x) { return x.id === id; });
+    if (!a) return;
+    if (a.role === "delegate") db.delegates.push({ id: Date.now(), name: a.name, phone: a.phone, notes: a.gov, photo: a.photo || "" });
+    else db.photographers.push({ id: Date.now(), name: a.name, phone: a.phone, spec: "مصور / مصورة", notes: a.gov, photo: a.photo || "" });
+    db.applicants = db.applicants.filter(function(x) { return x.id !== id; });
+    saveDB(); renderAll(); toast("تم قبول وترحيل المتقدم بنجاح", "ok");
+  };
+
+  window.deleteApplicant = function(id) {
+    db.applicants = db.applicants.filter(function(x) { return x.id !== id; });
+    saveDB(); renderAll();
+  };
+
+  function renderApplicants() {
+    var grid = $("applicants-grid");
+    if (!grid) return;
+    var list = db.applicants.filter(function(a) { return a.role === appFilter; });
+    if (!list.length) {
+      grid.innerHTML = '<div class="glass" style="grid-column:1/-1;text-align:center;color:var(--muted);font-weight:700;">لا توجد طلبات تقديم في هذا القسم</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function(a) {
+      return '<div class="applicant-card">' +
+        (a.photo ? '<img class="applicant-photo" src="' + a.photo + '">' : '<div class="applicant-photo" style="display:flex;align-items:center;justify-content:center;font-size:2rem;">👤</div>') +
+        '<strong style="font-size:1.05rem;">' + esc(a.name) + '</strong>' +
+        '<span class="badge badge-gold">' + (a.role === "delegate" ? "مندوب" : "مصور / مصورة") + '</span>' +
+        '<div class="applicant-meta">' +
+          '<div><b>تاريخ الميلاد:</b> ' + esc(a.dob) + '</div>' +
+          '<div><b>الهاتف:</b> ' + esc(a.phone) + '</div>' +
+          '<div><b>المحافظة:</b> ' + esc(a.gov) + '</div>' +
+          '<div><b>تاريخ التقديم:</b> ' + esc(a.appliedAt) + '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;width:100%;">' +
+          '<button type="button" class="btn btn-green btn-sm btn-block" onclick="acceptApplicant(' + a.id + ')">قبول وترحيل</button>' +
+          '<button type="button" class="btn btn-red btn-sm btn-block" onclick="deleteApplicant(' + a.id + ')">حذف</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  window.switchInvTab = function(tab) {
+    var isItems = tab === "items";
+    $("inv-sec-items").classList.toggle("hidden", !isItems);
+    $("inv-sec-pkgs").classList.toggle("hidden", isItems);
+    $("inv-btn-items").className = isItems ? "subtab active" : "subtab";
+    $("inv-btn-pkgs").className = !isItems ? "subtab active" : "subtab";
+  };
+
+  window.calcItemUnit = function() {
+    var q = Number($("item-qty").value) || 0;
+    var t = Number($("item-total").value) || 0;
+    $("item-unit").value = q > 0 ? Math.round(t / q) : 0;
+  };
+
+  window.saveInvItem = function() {
+    var name = $("item-name").value.trim();
+    var qty = Number($("item-qty").value) || 1;
+    var totalCost = Number($("item-total").value) || 0;
+    var agentPrice = Number($("item-agent").value) || 0;
+    var customerPrice = Number($("item-cust").value) || 0;
+    if (!name) { toast("يرجى إدخال اسم المادة", "err"); return; }
+    var editId = Number($("item-edit-id").value);
+    var obj = { id: editId || Date.now(), name: name, qty: qty, totalCost: totalCost, unitCost: Math.round(totalCost / qty), agentPrice: agentPrice, customerPrice: customerPrice };
+    if (editId) db.items = db.items.map(function(x) { return x.id === editId ? obj : x; });
+    else db.items.push(obj);
+    saveDB(); resetInvItemForm(); renderAll(); toast("تم حفظ المادة بنجاح", "ok");
+  };
+
+  window.editInvItem = function(id) {
+    var i = db.items.find(function(x) { return x.id === id; });
+    if (!i) return;
+    $("item-edit-id").value = i.id; $("item-name").value = i.name; $("item-qty").value = i.qty;
+    $("item-total").value = i.totalCost; $("item-unit").value = i.unitCost; $("item-agent").value = i.agentPrice; $("item-cust").value = i.customerPrice;
+    switchInvTab("items");
+  };
+
+  window.resetInvItemForm = function() {
+    ["item-edit-id","item-name","item-qty","item-total","item-agent","item-cust"].forEach(function(id) { $(id).value = ""; });
+    $("item-unit").value = "0";
+  };
+
+  window.deleteInvItem = function(id) { db.items = db.items.filter(function(x) { return x.id !== id; }); saveDB(); renderAll(); };
+
+  window.savePackage = function() {
+    var name = $("pkg-name").value.trim();
+    var details = $("pkg-details").value.trim();
+    var agentPrice = Number($("pkg-agent").value) || 0;
+    var customerPrice = Number($("pkg-cust").value) || 0;
+    if (!name) { toast("يرجى إدخال اسم الباقة", "err"); return; }
+    var editId = Number($("pkg-edit-id").value);
+    var obj = { id: editId || Date.now(), name: name, details: details, agentPrice: agentPrice, customerPrice: customerPrice };
+    if (editId) db.packages = db.packages.map(function(x) { return x.id === editId ? obj : x; });
+    else db.packages.push(obj);
+    saveDB(); resetPkgForm(); renderAll(); toast("تم حفظ الباقة بنجاح", "ok");
+  };
+
+  window.editPackage = function(id) {
+    var p = db.packages.find(function(x) { return x.id === id; });
+    if (!p) return;
+    $("pkg-edit-id").value = p.id; $("pkg-name").value = p.name; $("pkg-details").value = p.details;
+    $("pkg-agent").value = p.agentPrice; $("pkg-cust").value = p.customerPrice;
+    switchInvTab("pkgs");
+  };
+
+  window.resetPkgForm = function() { ["pkg-edit-id","pkg-name","pkg-details","pkg-agent","pkg-cust"].forEach(function(id) { $(id).value = ""; }); };
+  window.deletePackage = function(id) { db.packages = db.packages.filter(function(x) { return x.id !== id; }); saveDB(); renderAll(); };
+
+  window.toggleSessType = function() {
+    var isDel = $("sess-type").value === "delegate";
+    $("sess-del-wrap").classList.toggle("hidden", !isDel);
+    $("sess-profit-wrap").classList.toggle("hidden", !isDel);
+    renderSessLines();
+  };
+  window.addSessLine = function() { sessLines.push({ id: Date.now() + Math.random(), pkgId: "" }); renderSessLines(); };
+  window.removeSessLine = function(id) {
+    if (sessLines.length <= 1) { toast("يجب أن يحتوي الوصل على بند واحد على الأقل", "err"); return; }
+    sessLines = sessLines.filter(function(l) { return String(l.id) !== String(id); });
+    renderSessLines();
+  };
+  window.onSessPkgChange = function(id, val) {
+    var line = sessLines.find(function(l) { return String(l.id) === String(id); });
+    if (line) line.pkgId = val;
+    renderSessLines();
+  };
+
+  function renderSessLines() {
+    var box = $("sess-lines");
+    if (!box) return;
+    var isDel = $("sess-type").value === "delegate";
+    box.innerHTML = sessLines.map(function(l, idx) {
+      var pkg = db.packages.find(function(p) { return p.id === Number(l.pkgId); });
+      var opts = '<option value="">-- اختر باقة من المخزن --</option>' + db.packages.map(function(p) {
+        return '<option value="' + p.id + '" ' + (Number(l.pkgId) === p.id ? "selected" : "") + '>' + esc(p.name) + ' (' + fmt(p.customerPrice) + ' د.ع)</option>';
+      }).join("");
+      return '<div class="line-card">' +
+        '<div class="field"><label>العرض / الباقة #' + (idx + 1) + '</label><select class="input" onchange="onSessPkgChange(\'' + l.id + '\', this.value)">' + opts + '</select></div>' +
+        '<div class="line-info">' + (pkg ? esc(pkg.details) : 'اختر باقة لعرض التفاصيل تلقائياً') + '</div>' +
+        '<div style="text-align:center;"><div style="font-size:.72rem;color:var(--muted);">سعر الزبون</div><strong style="color:var(--gold);">' + (pkg ? fmt(pkg.customerPrice) : 0) + ' د.ع</strong>' +
+          (isDel && pkg ? '<div style="font-size:.72rem;color:var(--green);">ربح: ' + fmt(Math.max(0, pkg.customerPrice - pkg.agentPrice)) + '</div>' : '') +
+        '</div>' +
+        '<button type="button" class="btn btn-red btn-sm" onclick="removeSessLine(\'' + l.id + '\')">✕</button>' +
+      '</div>';
+    }).join("");
+    recalcSess();
+  }
+
+  window.recalcSess = function() {
+    var isDel = $("sess-type").value === "delegate";
+    var total = 0, profit = 0;
+    sessLines.forEach(function(l) {
+      var pkg = db.packages.find(function(p) { return p.id === Number(l.pkgId); });
+      if (pkg) { total += pkg.customerPrice; if (isDel) profit += Math.max(0, pkg.customerPrice - pkg.agentPrice); }
+    });
+    var paid = Number($("sess-paid").value) || 0;
+    $("sess-total").value = total; $("sess-profit").value = profit; $("sess-rem").value = Math.max(0, total - paid);
+  };
+
+  window.saveSession = function(printAfter) {
+    var isDel = $("sess-type").value === "delegate";
+    var delId = isDel ? Number($("sess-del-id").value) : null;
+    if (isDel && !delId) { toast("يرجى اختيار المندوب", "err"); return; }
+    var customer = $("sess-customer").value.trim(), phone = $("sess-phone").value.trim();
+    var date = $("sess-date").value || todayISO(), time = $("sess-time").value || "18:00";
+    if (!customer || !phone) { toast("يرجى إدخال اسم الزبون ورقم الهاتف", "err"); return; }
+    var items = sessLines.map(function(l) { return db.packages.find(function(p) { return p.id === Number(l.pkgId); }); }).filter(Boolean).map(function(p) {
+      return { name: p.name, qty: 1, price: p.customerPrice, total: p.customerPrice, profit: isDel ? Math.max(0, p.customerPrice - p.agentPrice) : 0 };
+    });
+    if (!items.length) { toast("يرجى اختيار باقة واحدة على الأقل", "err"); return; }
+    var del = delId ? db.delegates.find(function(d) { return d.id === delId; }) : null;
+    var total = items.reduce(function(a, b) { return a + b.total; }, 0);
+    var profit = isDel ? items.reduce(function(a, b) { return a + b.profit; }, 0) : 0;
+    var paid = Number($("sess-paid").value) || 0;
+    var rec = {
+      id: Date.now(), bookingType: isDel ? "delegate" : "direct", delegateId: delId, delegateName: del ? del.name : "",
+      customer: customer, phone: phone, eventType: $("sess-event").value, date: date, time: time, place: $("sess-place").value,
+      items: items, summary: items.map(function(i) { return i.name; }).join(" + "),
+      total: total, profit: profit, paid: paid, remaining: Math.max(0, total - paid)
+    };
+    db.sessions.unshift(rec);
+    saveDB();
+    $("sess-customer").value = ""; $("sess-phone").value = ""; $("sess-paid").value = "0";
+    sessLines = [{ id: Date.now(), pkgId: "" }];
+    renderAll();
+    toast(isDel ? "تم الحفظ وترحيل ربح المندوب (" + fmt(profit) + " د.ع)" : "تم حفظ وصل حجز جلسة التصوير", "ok");
+    if (printAfter) printSessionReceipt(rec.id);
+  };
+
+  window.deleteSession = function(id) { db.sessions = db.sessions.filter(function(x) { return x.id !== id; }); saveDB(); renderAll(); };
+
+  window.togglePrintType = function() {
+    var isDel = $("print-type").value === "delegate";
+    $("print-del-wrap").classList.toggle("hidden", !isDel);
+    $("print-profit-wrap").classList.toggle("hidden", !isDel);
+    renderPrintLines();
+  };
+  window.addPrintLine = function() { printLines.push({ id: Date.now() + Math.random(), itemId: "", qty: 1 }); renderPrintLines(); };
+  window.removePrintLine = function(id) {
+    if (printLines.length <= 1) { toast("يجب أن يحتوي الوصل على بند واحد على الأقل", "err"); return; }
+    printLines = printLines.filter(function(l) { return String(l.id) !== String(id); });
+    renderPrintLines();
+  };
+  window.onPrintItemChange = function(id, val) { var l = printLines.find(function(x) { return String(x.id) === String(id); }); if (l) l.itemId = val; renderPrintLines(); };
+  window.onPrintQtyChange = function(id, val) { var l = printLines.find(function(x) { return String(x.id) === String(id); }); if (l) l.qty = Math.max(1, Number(val) || 1); renderPrintLines(); };
+
+  function renderPrintLines() {
+    var box = $("print-lines");
+    if (!box) return;
+    var isDel = $("print-type").value === "delegate";
+    box.innerHTML = printLines.map(function(l, idx) {
+      var item = db.items.find(function(i) { return i.id === Number(l.itemId); });
+      var qty = Math.max(1, Number(l.qty) || 1);
+      var sub = item ? item.customerPrice * qty : 0;
+      var prof = (item && isDel) ? Math.max(0, (item.customerPrice - item.agentPrice) * qty) : 0;
+      var opts = '<option value="">-- اختر نوع الصورة / المادة --</option>' + db.items.map(function(i) {
+        return '<option value="' + i.id + '" ' + (Number(l.itemId) === i.id ? "selected" : "") + '>' + esc(i.name) + ' (' + fmt(i.customerPrice) + ' د.ع)</option>';
+      }).join("");
+      return '<div class="line-card">' +
+        '<div class="field"><label>نوع الصورة / المادة #' + (idx + 1) + '</label><select class="input" onchange="onPrintItemChange(\'' + l.id + '\', this.value)">' + opts + '</select></div>' +
+        '<div class="field"><label>الكمية</label><input class="input" type="number" min="1" value="' + qty + '" onchange="onPrintQtyChange(\'' + l.id + '\', this.value)"></div>' +
+        '<div style="text-align:center;"><div style="font-size:.72rem;color:var(--muted);">المجموع الفرعي</div><strong style="color:var(--cyan);">' + fmt(sub) + ' د.ع</strong>' +
+          (isDel && item ? '<div style="font-size:.72rem;color:var(--green);">ربح: ' + fmt(prof) + '</div>' : '') +
+        '</div>' +
+        '<button type="button" class="btn btn-red btn-sm" onclick="removePrintLine(\'' + l.id + '\')">✕</button>' +
+      '</div>';
+    }).join("");
+    recalcPrint();
+  }
+
+  window.recalcPrint = function() {
+    var isDel = $("print-type").value === "delegate";
+    var total = 0, profit = 0;
+    printLines.forEach(function(l) {
+      var item = db.items.find(function(i) { return i.id === Number(l.itemId); });
+      var qty = Math.max(1, Number(l.qty) || 1);
+      if (item) { total += item.customerPrice * qty; if (isDel) profit += Math.max(0, (item.customerPrice - item.agentPrice) * qty); }
+    });
+    var paid = Number($("print-paid").value) || 0;
+    $("print-total").value = total; $("print-profit").value = profit; $("print-rem").value = Math.max(0, total - paid);
+  };
+
+  window.savePrintOrder = function(printAfter) {
+    var isDel = $("print-type").value === "delegate";
+    var delId = isDel ? Number($("print-del-id").value) : null;
+    if (isDel && !delId) { toast("يرجى اختيار المندوب", "err"); return; }
+    var customer = $("print-customer").value.trim();
+    if (!customer) { toast("يرجى إدخال اسم الزبون", "err"); return; }
+    var items = printLines.map(function(l) {
+      var item = db.items.find(function(i) { return i.id === Number(l.itemId); });
+      if (!item) return null;
+      var qty = Math.max(1, Number(l.qty) || 1);
+      return { name: item.name, qty: qty, price: item.customerPrice, total: item.customerPrice * qty, profit: isDel ? Math.max(0, (item.customerPrice - item.agentPrice) * qty) : 0 };
+    }).filter(Boolean);
+    if (!items.length) { toast("يرجى اختيار نوع صورة واحد على الأقل", "err"); return; }
+    var del = delId ? db.delegates.find(function(d) { return d.id === delId; }) : null;
+    var total = items.reduce(function(a, b) { return a + b.total; }, 0);
+    var profit = isDel ? items.reduce(function(a, b) { return a + b.profit; }, 0) : 0;
+    var paid = Number($("print-paid").value) || 0;
+    var rec = {
+      id: Date.now(), date: todayAR(), source: isDel ? "delegate" : "direct", delegateId: delId, delegateName: del ? del.name : "",
+      customer: customer, phone: $("print-phone").value.trim(), items: items,
+      summary: items.map(function(i) { return i.name + " (" + i.qty + ")"; }).join(" + "),
+      total: total, profit: profit, paid: paid, remaining: Math.max(0, total - paid)
+    };
+    db.printOrders.unshift(rec);
+    saveDB();
+    $("print-customer").value = ""; $("print-phone").value = ""; $("print-paid").value = "0";
+    printLines = [{ id: Date.now(), itemId: "", qty: 1 }];
+    renderAll();
+    toast(isDel ? "تم الحفظ وترحيل ربح المندوب (" + fmt(profit) + " د.ع)" : "تم حفظ وصل طباعة الصور", "ok");
+    if (printAfter) printOrderReceipt(rec.id);
+  };
+
+  window.deletePrintOrder = function(id) { db.printOrders = db.printOrders.filter(function(x) { return x.id !== id; }); saveDB(); renderAll(); };
+
+  window.onQuoteSelect = function() {
+    var val = $("quote-select").value;
+    if (!val) { $("quote-badge").textContent = "اختر عنصراً لعرض سعره"; $("quote-name").textContent = "—"; $("quote-price").textContent = "0 د.ع"; $("quote-details").textContent = "—"; return; }
+    var parts = val.split(":"), type = parts[0], id = Number(parts[1]);
+    var obj = type === "item" ? db.items.find(function(x) { return x.id === id; }) : db.packages.find(function(x) { return x.id === id; });
+    if (!obj) return;
+    $("quote-badge").textContent = type === "item" ? "مادة من المخزن" : "باقة تصوير";
+    $("quote-name").textContent = obj.name;
+    $("quote-price").textContent = fmt(obj.customerPrice) + " د.ع";
+    $("quote-details").textContent = type === "item" ? ("سعر المندوب: " + fmt(obj.agentPrice) + " د.ع | المتوفر: " + obj.qty) : obj.details;
+  };
+  window.addQuoteItem = function() {
+    var val = $("quote-select").value;
+    if (!val) { toast("يرجى اختيار مادة أو باقة أولاً", "err"); return; }
+    var parts = val.split(":"), type = parts[0], id = Number(parts[1]);
+    var obj = type === "item" ? db.items.find(function(x) { return x.id === id; }) : db.packages.find(function(x) { return x.id === id; });
+    if (!obj) return;
+    var qty = Math.max(1, Number($("quote-qty").value) || 1);
+    quoteItems.push({ id: Date.now() + Math.random(), name: obj.name, qty: qty, price: obj.customerPrice, total: obj.customerPrice * qty });
+    renderQuoteTable();
+  };
+  window.removeQuoteItem = function(id) { quoteItems = quoteItems.filter(function(q) { return String(q.id) !== String(id); }); renderQuoteTable(); };
+  window.clearQuoteItems = function() { quoteItems = []; renderQuoteTable(); };
+  function renderQuoteTable() {
+    var tb = $("tbody-quotes");
+    if (!tb) return;
+    tb.innerHTML = quoteItems.length ? quoteItems.map(function(q, i) {
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(q.name) + '</b></td><td>' + q.qty + '</td><td>' + fmt(q.price) + '</td><td style="color:var(--gold);font-weight:900;">' + fmt(q.total) + ' د.ع</td><td><button type="button" class="btn btn-red btn-sm" onclick="removeQuoteItem(\'' + q.id + '\')">حذف</button></td></tr>';
+    }).join("") : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">لم تتم إضافة بنود بعد</td></tr>';
+    $("quote-total").textContent = fmt(quoteItems.reduce(function(a, b) { return a + b.total; }, 0)) + " د.ع";
+  }
+
+  window.addDelegate = function() {
+    var name = $("del-name").value.trim(), phone = $("del-phone").value.trim();
+    if (!name || !phone) { toast("يرجى إدخال اسم المندوب ورقم الهاتف", "err"); return; }
+    db.delegates.push({ id: Date.now(), name: name, phone: phone, notes: $("del-notes").value.trim(), photo: "" });
+    $("del-name").value = ""; $("del-phone").value = ""; $("del-notes").value = "";
+    saveDB(); renderAll(); toast("تمت إضافة المندوب", "ok");
+  };
+  window.deleteDelegate = function(id) { db.delegates = db.delegates.filter(function(x) { return x.id !== id; }); saveDB(); renderAll(); };
+
+  function getDelSummary(id) {
+    var s = db.sessions.filter(function(x) { return x.delegateId === id; }).map(function(x) { return { type: "جلسة تصوير", date: x.date, customer: x.customer, desc: x.summary, total: x.total, profit: x.profit }; });
+    var p = db.printOrders.filter(function(x) { return x.delegateId === id; }).map(function(x) { return { type: "طباعة صور", date: x.date, customer: x.customer, desc: x.summary, total: x.total, profit: x.profit }; });
+    var all = s.concat(p);
+    var payouts = (db.payouts || []).filter(function(x) { return x.delegateId === id; });
+    var totalProfit = all.reduce(function(a, b) { return a + b.profit; }, 0);
+    var totalPaid = payouts.reduce(function(a, b) { return a + b.amount; }, 0);
+    return { all: all, payouts: payouts, totalProfit: totalProfit, totalPaid: totalPaid, balance: Math.max(0, totalProfit - totalPaid) };
+  }
+
+  window.openDelegateModal = function(id) {
+    var d = db.delegates.find(function(x) { return x.id === id; });
+    if (!d) return;
+    activeDelId = id;
+    var sum = getDelSummary(id);
+    $("del-modal-title").textContent = "تفاصيل المندوب: " + d.name;
+    $("del-total-profit").textContent = fmt(sum.totalProfit) + " د.ع";
+    $("del-total-paid").textContent = fmt(sum.totalPaid) + " د.ع";
+    $("del-balance").textContent = fmt(sum.balance) + " د.ع";
+    $("payout-amount").value = sum.balance > 0 ? sum.balance : "";
+    $("payout-note").value = "";
+    $("tbody-del-payouts").innerHTML = sum.payouts.length ? sum.payouts.map(function(p) {
+      return '<tr><td>' + esc(p.date) + '</td><td style="color:var(--gold);font-weight:900;">' + fmt(p.amount) + ' د.ع</td><td>' + esc(p.note) + '</td><td style="color:var(--cyan);">' + fmt(p.remainingAfter) + ' د.ع</td><td><button type="button" class="btn btn-gold btn-sm" onclick="printPayoutReceipt(' + p.id + ')">إعادة طباعة</button></td></tr>';
+    }).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--muted);">لا توجد صرفيات سابقة</td></tr>';
+    $("tbody-del-ledger").innerHTML = sum.all.length ? sum.all.map(function(x) {
+      return '<tr><td>' + x.type + '</td><td>' + esc(x.date) + '</td><td>' + esc(x.customer) + '</td><td>' + esc(x.desc) + '</td><td>' + fmt(x.total) + ' د.ع</td><td style="color:var(--green);font-weight:900;">' + fmt(x.profit) + ' د.ع</td></tr>';
+    }).join("") : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">لا توجد عمليات مرحّلة</td></tr>';
+    $("modal-delegate").classList.remove("hidden");
+  };
+  window.fillFullPayout = function() { if (activeDelId) $("payout-amount").value = getDelSummary(activeDelId).balance; };
+  window.savePayout = function(printAfter) {
+    if (!activeDelId) return;
+    var d = db.delegates.find(function(x) { return x.id === activeDelId; });
+    if (!d) return;
+    var sum = getDelSummary(activeDelId);
+    var amount = Number($("payout-amount").value) || 0;
+    if (amount <= 0) { toast("يرجى إدخال مبلغ صحيح", "err"); return; }
+    if (amount > sum.balance) { toast("المبلغ أكبر من الرصيد المتبقي (" + fmt(sum.balance) + " د.ع)", "err"); return; }
+    var rec = { id: Date.now(), delegateId: d.id, delegateName: d.name, date: todayAR(), amount: amount, note: $("payout-note").value.trim() || "صرف أرباح مندوب", remainingAfter: Math.max(0, sum.balance - amount) };
+    db.payouts.unshift(rec);
+    saveDB(); openDelegateModal(d.id); renderAll();
+    toast("تم صرف " + fmt(amount) + " د.ع للمندوب", "ok");
+    if (printAfter) printPayoutReceipt(rec.id);
+  };
+
+  window.addPhotographer = function() {
+    var name = $("ph-name").value.trim(), phone = $("ph-phone").value.trim();
+    if (!name || !phone) { toast("يرجى إدخال الاسم ورقم الهاتف", "err"); return; }
+    db.photographers.push({ id: Date.now(), name: name, phone: phone, spec: $("ph-spec").value.trim(), notes: $("ph-notes").value.trim(), photo: "" });
+    $("ph-name").value = ""; $("ph-phone").value = ""; $("ph-spec").value = ""; $("ph-notes").value = "";
+    saveDB(); renderAll(); toast("تمت إضافة المصور", "ok");
+  };
+  window.deletePhotographer = function(id) { db.photographers = db.photographers.filter(function(x) { return x.id !== id; }); saveDB(); renderAll(); };
+  window.addEquipment = function() {
+    var phId = Number($("eq-ph").value), ph = db.photographers.find(function(x) { return x.id === phId; }), details = $("eq-details").value.trim();
+    if (!ph || !details) { toast("يرجى اختيار المصور وكتابة تفاصيل المواد", "err"); return; }
+    db.equipment.unshift({ id: Date.now(), photographerName: ph.name, date: $("eq-date").value || todayISO(), details: details, returned: false });
+    $("eq-details").value = ""; saveDB(); renderAll(); toast("تم تسجيل تسليم المواد", "ok");
+  };
+  window.markEqReturned = function(id) { var r = db.equipment.find(function(x) { return x.id === id; }); if (r) r.returned = true; saveDB(); renderAll(); toast("تم تحديث الحالة إلى: تم التسليم", "ok"); };
+  window.deleteEquipment = function(id) { db.equipment = db.equipment.filter(function(x) { return x.id !== id; }); saveDB(); renderAll(); };
+
+  function buildVoucher(opts) {
+    var rows = opts.rows && opts.rows.length ? opts.rows : [], totalRows = Math.max(4, rows.length), bodyHtml = "";
+    for (var i = 0; i < totalRows; i++) {
+      var r = rows[i];
+      bodyHtml += "<tr><td>" + (i + 1) + "</td><td class='right'>" + (r ? esc(r.details) : "") + "</td><td>" + (r && r.qty !== "" ? r.qty : "") + "</td><td>" + (r && r.price !== "" ? fmt(r.price) : "") + "</td><td>" + (r && r.total !== "" ? fmt(r.total) : "") + "</td></tr>";
+    }
+    return '<div class="v-box"><div class="v-head"><div><div style="font-size:24px;font-weight:900;color:#78350f;">استوديو الطف</div><div style="font-size:12px;font-weight:700;color:#334155;">تصوير بأحدث المعدات وبكادر نسائي ورجالي</div><div style="font-size:12px;font-weight:700;color:#334155;">طباعة الصور بكل الأنواع والأحجام</div><div style="display:inline-block;margin-top:4px;padding:2px 10px;border:1px solid #d97706;background:#fef3c7;border-radius:6px;font-size:11px;font-weight:800;color:#92400e;">' + esc(opts.title) + '</div></div><img class="v-logo" src="' + (db.logo || DEFAULT_LOGO) + '" alt="شعار"></div><div class="v-meta"><div>حضرة / السيد/ة: <span style="color:#78350f;">' + esc(opts.recipient || "—") + '</span> المحترم/ة</div><div>التاريخ: <span dir="ltr">' + esc(opts.date || todayAR()) + '</span></div></div><table class="v-table"><thead><tr><th style="width:40px;">ت</th><th>التفاصيل</th><th style="width:65px;">العدد</th><th style="width:95px;">السعر</th><th style="width:105px;">السعر الكلي</th></tr></thead><tbody>' + bodyHtml + '</tbody></table>' + (opts.note ? '<div class="v-note">' + esc(opts.note) + '</div>' : '') + '<div class="v-foot"><div class="v-total">' + esc(opts.totalLabel || "المجموع") + ': ' + fmt(opts.totalAmount) + ' دينار</div><div class="v-phones">07733890993 - 07860001700</div></div></div>';
+  }
+
+  window.printSessionReceipt = function(id) {
+    var s = db.sessions.find(function(x) { return x.id === id; }); if (!s) return;
+    $("print-area").innerHTML = buildVoucher({ title: "وصل حجز جلسة تصوير", recipient: s.customer, date: s.date, rows: (s.items || []).map(function(it) { return { details: it.name + " (" + s.eventType + " - " + s.place + ")", qty: 1, price: it.price, total: it.total }; }), totalLabel: "المجموع", totalAmount: s.total, note: "الهاتف: " + s.phone + " | الوقت: " + s.time + " | المستلم: " + fmt(s.paid) + " د.ع | المتبقي: " + fmt(s.remaining) + " د.ع" });
+    window.print();
+  };
+  window.printOrderReceipt = function(id) {
+    var o = db.printOrders.find(function(x) { return x.id === id; }); if (!o) return;
+    $("print-area").innerHTML = buildVoucher({ title: "وصل طباعة صور", recipient: o.customer, date: o.date, rows: (o.items || []).map(function(it) { return { details: it.name, qty: it.qty, price: it.price, total: it.total }; }), totalLabel: "المجموع", totalAmount: o.total, note: (o.phone ? "الهاتف: " + o.phone + " | " : "") + "المستلم: " + fmt(o.paid) + " د.ع | المتبقي: " + fmt(o.remaining) + " د.ع" });
+    window.print();
+  };
+  window.printQuoteVoucher = function() {
+    if (!quoteItems.length) { toast("يرجى إضافة بند واحد على الأقل لعرض السعر", "err"); return; }
+    $("print-area").innerHTML = buildVoucher({ title: "عرض سعر", recipient: $("quote-customer").value.trim() || "الزبون الكريم", date: todayAR(), rows: quoteItems.map(function(q) { return { details: q.name, qty: q.qty, price: q.price, total: q.total }; }), totalLabel: "المجموع", totalAmount: quoteItems.reduce(function(a, b) { return a + b.total; }, 0), note: "هذا العرض صادر من استوديو الطف" });
+    window.print();
+  };
+  window.printPayoutReceipt = function(id) {
+    var p = (db.payouts || []).find(function(x) { return x.id === id; }); if (!p) return;
+    $("print-area").innerHTML = buildVoucher({ title: "وصل صرف مبلغ للمندوب", recipient: p.delegateName, date: p.date, rows: [{ details: p.note || "صرف أرباح مندوب", qty: 1, price: p.amount, total: p.amount }], totalLabel: "المبلغ المصروف", totalAmount: p.amount, note: "الرصيد المتبقي للمندوب بعد الصرف: " + fmt(p.remainingAfter) + " د.ع" });
+    window.print();
+  };
+
+  function renderAll() {
+    applyLogo();
+    $("stat-sessions").textContent = db.sessions.length;
+    $("stat-prints").textContent = db.printOrders.length;
+    $("stat-applicants").textContent = db.applicants.length;
+    var badge = $("badge-applicants");
+    if (db.applicants.length > 0) { badge.textContent = db.applicants.length; badge.classList.remove("hidden"); } else { badge.classList.add("hidden"); }
+
+    var delOpts = '<option value="">-- اختر المندوب --</option>' + db.delegates.map(function(d) { return '<option value="' + d.id + '">' + esc(d.name) + '</option>'; }).join("");
+    $("sess-del-id").innerHTML = delOpts; $("print-del-id").innerHTML = delOpts;
+    $("eq-ph").innerHTML = '<option value="">-- اختر المصور --</option>' + db.photographers.map(function(p) { return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join("");
+
+    var prevQ = $("quote-select").value;
+    $("quote-select").innerHTML = '<option value="">-- اختر مادة أو باقة --</option>' + db.items.map(function(i) { return '<option value="item:' + i.id + '">[مادة] ' + esc(i.name) + '</option>'; }).join("") + db.packages.map(function(p) { return '<option value="pkg:' + p.id + '">[باقة] ' + esc(p.name) + '</option>'; }).join("");
+    if (prevQ) $("quote-select").value = prevQ;
+
+    renderSessLines(); renderPrintLines(); renderQuoteTable(); renderApplicants();
+
+    $("tbody-sessions").innerHTML = db.sessions.length ? db.sessions.map(function(s) {
+      return '<tr><td>' + (s.bookingType === "delegate" ? '<span class="badge badge-gold">مندوب: ' + esc(s.delegateName) + '</span>' : 'زبون مباشر') + '</td><td><b>' + esc(s.customer) + '</b><div style="font-size:.75rem;color:var(--muted);">' + esc(s.phone) + '</div></td><td>' + esc(s.eventType) + ' - ' + esc(s.place) + '</td><td>' + esc(s.date) + '</td><td>' + esc(s.summary) + '</td><td><b>' + fmt(s.total) + '</b></td><td style="color:var(--green);font-weight:800;">' + fmt(s.profit) + '</td><td style="color:#f87171;">' + fmt(s.remaining) + '</td><td style="white-space:nowrap;"><button type="button" class="btn btn-gold btn-sm" onclick="printSessionReceipt(' + s.id + ')">طباعة</button> <button type="button" class="btn btn-red btn-sm" onclick="deleteSession(' + s.id + ')">حذف</button></td></tr>';
+    }).join("") : '<tr><td colspan="9" style="text-align:center;color:var(--muted);">لا توجد حجوزات جلسات بعد</td></tr>';
+
+    $("tbody-prints").innerHTML = db.printOrders.length ? db.printOrders.map(function(o) {
+      return '<tr><td>' + esc(o.date) + '</td><td>' + (o.source === "delegate" ? '<span class="badge badge-gold">مندوب: ' + esc(o.delegateName) + '</span>' : 'زبون مباشر') + '</td><td><b>' + esc(o.customer) + '</b></td><td>' + esc(o.summary) + '</td><td><b>' + fmt(o.total) + '</b></td><td style="color:var(--green);font-weight:800;">' + fmt(o.profit) + '</td><td style="color:#f87171;">' + fmt(o.remaining) + '</td><td style="white-space:nowrap;"><button type="button" class="btn btn-gold btn-sm" onclick="printOrderReceipt(' + o.id + ')">طباعة</button> <button type="button" class="btn btn-red btn-sm" onclick="deletePrintOrder(' + o.id + ')">حذف</button></td></tr>';
+    }).join("") : '<tr><td colspan="8" style="text-align:center;color:var(--muted);">لا توجد طلبات طباعة بعد</td></tr>';
+
+    $("tbody-items").innerHTML = db.items.map(function(i) {
+      return '<tr><td><b>' + esc(i.name) + '</b></td><td>' + i.qty + '</td><td>' + fmt(i.totalCost) + '</td><td style="color:var(--cyan);font-weight:800;">' + fmt(i.unitCost) + '</td><td>' + fmt(i.agentPrice) + '</td><td style="color:var(--gold);font-weight:800;">' + fmt(i.customerPrice) + '</td><td style="white-space:nowrap;"><button type="button" class="btn btn-cyan btn-sm" onclick="editInvItem(' + i.id + ')">تعديل</button> <button type="button" class="btn btn-red btn-sm" onclick="deleteInvItem(' + i.id + ')">حذف</button></td></tr>';
+    }).join("");
+
+    $("tbody-packages").innerHTML = db.packages.map(function(p) {
+      return '<tr><td><b>' + esc(p.name) + '</b></td><td>' + esc(p.details) + '</td><td>' + fmt(p.agentPrice) + '</td><td style="color:var(--gold);font-weight:800;">' + fmt(p.customerPrice) + '</td><td style="white-space:nowrap;"><button type="button" class="btn btn-cyan btn-sm" onclick="editPackage(' + p.id + ')">تعديل</button> <button type="button" class="btn btn-red btn-sm" onclick="deletePackage(' + p.id + ')">حذف</button></td></tr>';
+    }).join("");
+
+    $("tbody-delegates").innerHTML = db.delegates.map(function(d) {
+      var sum = getDelSummary(d.id);
+      return '<tr><td>' + (d.photo ? '<img class="avatar" src="' + d.photo + '">' : '<span class="avatar">👤</span>') + '</td><td><b>' + esc(d.name) + '</b></td><td>' + esc(d.phone) + '</td><td>' + esc(d.notes || "—") + '</td><td>' + sum.all.length + '</td><td style="color:var(--green);font-weight:800;">' + fmt(sum.totalProfit) + ' د.ع</td><td style="color:var(--cyan);font-weight:800;">' + fmt(sum.balance) + ' د.ع</td><td style="white-space:nowrap;"><button type="button" class="btn btn-cyan btn-sm" onclick="openDelegateModal(' + d.id + ')">التفاصيل والصرف</button> <button type="button" class="btn btn-red btn-sm" onclick="deleteDelegate(' + d.id + ')">حذف</button></td></tr>';
+    }).join("");
+
+    $("tbody-photographers").innerHTML = db.photographers.map(function(p) {
+      return '<tr><td>' + (p.photo ? '<img class="avatar" src="' + p.photo + '">' : '<span class="avatar">📷</span>') + '</td><td><b>' + esc(p.name) + '</b></td><td>' + esc(p.phone) + '</td><td>' + esc(p.spec || "—") + '</td><td>' + esc(p.notes || "—") + '</td><td><button type="button" class="btn btn-red btn-sm" onclick="deletePhotographer(' + p.id + ')">حذف</button></td></tr>';
+    }).join("");
+
+    $("tbody-equipment").innerHTML = db.equipment.length ? db.equipment.map(function(r) {
+      return '<tr><td><b>' + esc(r.photographerName) + '</b></td><td>' + esc(r.date) + '</td><td>' + esc(r.details) + '</td><td>' + (r.returned ? '<span class="badge badge-green">تم التسليم</span>' : '<span class="badge badge-red">لم يتم التسليم</span>') + '</td><td style="white-space:nowrap;">' + (!r.returned ? '<button type="button" class="btn btn-green btn-sm" onclick="markEqReturned(' + r.id + ')">تم التسليم</button> ' : '') + '<button type="button" class="btn btn-red btn-sm" onclick="deleteEquipment(' + r.id + ')">حذف</button></td></tr>';
+    }).join("") : '<tr><td colspan="5" style="text-align:center;color:var(--muted);">لا توجد سجلات تسليم بعد</td></tr>';
+  }
+
+  function updateClock() {
+    var el = $("ios-clock");
+    if (el) el.textContent = new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  window.addEventListener("DOMContentLoaded", function() {
+    applyLogo();
+    updateClock();
+    setInterval(updateClock, 30000);
+    if ($("sess-date")) $("sess-date").value = todayISO();
+    if ($("eq-date")) $("eq-date").value = todayISO();
+    initFirebaseSync();
+  });
+})();
+</script>
+</body>
+</html>
